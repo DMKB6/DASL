@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সাজেশন লাইব্রেরি</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-dark: #141210;
+    --gold: #d4af37;
+    --text: #f2ece1;
+    --muted: #b5a99a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--text);
+    font-family: 'Hind Siliguri', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.header-btn {
+    background: #e8dfd1;
+    color: #141210;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.header-btn:hover {
+    background: var(--gold);
+    transform: translateY(-2px);
+}
+
+.page-subtitle {
+    text-align: center;
+    margin: 25px 10px 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.library-wrapper {
+    width: 95%;
+    max-width: 1150px;
+    margin: 35px auto;
+    background: radial-gradient(circle at top, #362920 0%, #1c1510 100%);
+    border: 12px solid #59402a;
+    border-radius: 8px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.85),
+                inset 0 0 80px rgba(0,0,0,.7);
+    padding-top: 40px;
+}
+
+.shelf-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 25px;
+    padding: 0 35px;
+    align-items: end;
+}
+
+.wooden-plank {
+    width: 100%;
+    height: 24px;
+    background: linear-gradient(
+        to bottom,
+        #9e7b56 0%,
+        #6e5034 40%,
+        #47321f 100%
+    );
+    box-shadow: 0 15px 25px rgba(0,0,0,.85);
+    margin: 0 0 48px;
+    border-top: 2px solid #bfa07a;
+}
+
+.book {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    min-width: 0;
+    border-radius: 3px 8px 8px 3px;
+    position: relative;
+    cursor: pointer;
+    transition: transform .35s ease, box-shadow .35s ease;
+    box-shadow: -6px 8px 15px rgba(0,0,0,.75),
+                inset 4px 0 10px rgba(255,255,255,.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 12px;
+    text-align: center;
+    overflow: hidden;
+    color: white;
+    user-select: none;
+}
+
+.book::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(0,0,0,.6),
+        rgba(255,255,255,.25),
+        rgba(0,0,0,.4)
+    );
+    z-index: 3;
+}
+
+.book:hover {
+    transform: translateY(-12px) scale(1.04);
+    box-shadow: -10px 22px 30px rgba(0,0,0,.9),
+                0 0 20px rgba(212,175,55,.3);
+    z-index: 10;
+}
+
+.book-edition {
+    font-size: 10px;
+    letter-spacing: 1px;
+    opacity: .8;
+    border-bottom: 1px solid rgba(255,255,255,.25);
+    padding-bottom: 5px;
+}
+
+.book-title {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-shadow: 0 2px 6px rgba(0,0,0,.8);
+    z-index: 2;
+}
+
+.book-sub {
+    font-size: 12px;
+    opacity: .9;
+    background: rgba(0,0,0,.45);
+    padding: 5px 4px;
+    border-radius: 4px;
+}
+
+/* বইয়ের আলাদা রং */
+
+.b1  { background:linear-gradient(135deg,#1e2d3b,#0f171e); border:1px solid #3a536b; }
+.b2  { background:linear-gradient(135deg,#5c2318,#2b0f0a); border:1px solid #8f3b2b; }
+.b3  { background:linear-gradient(135deg,#273c2c,#111c14); border:1px solid #456b4e; }
+.b4  { background:linear-gradient(135deg,#4a3b18,#211a09); border:1px solid #856b2e; }
+.b5  { background:linear-gradient(135deg,#2e243b,#15101c); border:1px solid #56446e; }
+.b6  { background:linear-gradient(135deg,#3b1c2c,#1a0b13); border:1px solid #6e3552; }
+.b7  { background:linear-gradient(135deg,#1b3b36,#0c1c19); border:1px solid #336e65; }
+.b8  { background:linear-gradient(135deg,#2b2b2b,#121212); border:1px solid #525252; }
+.b9  { background:linear-gradient(135deg,#472c18,#211309); border:1px solid #82522e; }
+.b10 { background:linear-gradient(135deg,#1d3540,#0c181d); border:1px solid #376378; }
+.b11 { background:linear-gradient(135deg,#423020,#1c100b); border:1px solid #967044; }
+.b12 { background:linear-gradient(135deg,#30244c,#150d24); border:1px solid #7256a5; }
+.b13 { background:linear-gradient(135deg,#12413f,#071d20); border:1px solid #368a85; }
+.b14 { background:linear-gradient(135deg,#273b50,#101b2b); border:1px solid #527ba3; }
+.b15 { background:linear-gradient(135deg,#50321d,#241309); border:1px solid #a27442; }
+
+/* মডাল */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    backdrop-filter: blur(6px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 15px;
+}
+
+.modal-box {
+    background: #1f1b18;
+    border: 1px solid var(--gold);
+    width: 100%;
+    max-width: 650px;
+    border-radius: 10px;
+    padding: 28px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,.9);
+    animation: popIn .3s ease;
+}
+
+@keyframes popIn {
+    from {transform:scale(.9);opacity:0;}
+    to {transform:scale(1);opacity:1;}
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 28px;
+    color: var(--muted);
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.close-btn:hover {
+    color: white;
+}
+
+.modal-title {
+    font-size: 23px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    padding-bottom: 12px;
+    padding-right: 25px;
+}
+
+.modal-content {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #e6dfd5;
+    margin-top: 15px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.modal-content ul {
+    padding-left: 22px;
+    margin-top: 10px;
+}
+
+.modal-content li {
+    margin-bottom: 8px;
+}
+
+.modal-content b {
+    color: var(--gold);
+}
+
+/* মোবাইল ও ট্যাবলেট */
+
+@media(max-width:900px) {
+    .shelf-row {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 18px;
+        padding: 0 20px;
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px 12px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .header-btn {
+        font-size: 12px;
+        padding: 9px 10px;
+    }
+
+    .library-wrapper {
+        width: 96%;
+        border-width: 7px;
+        padding-top: 25px;
+        margin-top: 25px;
+    }
+
+    .shelf-row {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 18px;
+        padding: 0 15px;
+    }
+
+    .book {
+        padding: 14px 9px;
+    }
+
+    .book-title {
+        font-size: 17px;
+    }
+
+    .book-edition {
+        font-size: 9px;
+    }
+
+    .wooden-plank {
+        margin-bottom: 35px;
+    }
+
+    .modal-box {
+        padding: 22px 17px;
+    }
+
+    .modal-title {
+        font-size: 20px;
+    }
+
+    .modal-content {
+        font-size: 15px;
+    }
+}
+
+@media(max-width:350px) {
+    .book-title {
+        font-size: 15px;
+    }
+
+    .book-sub {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📚 <span>SUGGESTION</span> LIBRARY</div>
+    <button class="header-btn" onclick="window.location.href='all-suggestions.html'">
+        সব সাজেশন
+    </button>
+</header>
+
+<div class="page-subtitle">
+    নিজ নিজ বিষয়ের আলাদা পেজে যেতে পছন্দের বইয়ের ওপর ক্লিক করো
+</div>
+
+<div class="library-wrapper" id="library"></div>
+
+<script>
+
+// ===================================
+// সকল বিষয়ের তালিকা
+// ===================================
+
+const subjects = [
+
+{
+    id:"quran",
+    name:"কুরআন",
+    sub:"চূড়ান্ত সাজেশন",
+    link:"quran.html", // এখানে নিজের HTML পেজের লিংক বসাও
+},
+
+{
+    id:"hadith",
+    name:"হাদীস ও উসূলুল হাদীস",
+    sub:"চূড়ান্ত সাজেশন",
+    link:"", // এখানে নিজের HTML পেজের লিংক বসাও
+},
+
+{
+    id:"fiqh1",
+    name:"আল ফিকহ প্রথম পত্র",
+    sub:"গুরুত্বপূর্ণ অধ্যায়",
+    link:"", // এখানে নিজের HTML পেজের লিংক বসাও
+},
+
+{
+    id:"fiqh2",
+    name:"আল ফিকহ দ্বিতীয় পত্র",
+    sub:"গুরুত্বপূর্ণ অধ্যায়",
+    link:"", // এখানে নিজের HTML পেজের লিংক বসাও
+},
+
+{
+    id:"arabic1",
+    name:"আরবি প্রথম পত্র",
+    sub:"সৃজনশীল ও MCQ",
+    link:"", // এখানে নিজের HTML পেজের লিংক বসাও
+},
+
+{
+    id:"arabic2",
+    name:"আরবি দ্বিতীয় পত্র",
+    sub:"গুরুত্বপূর্ণ অধ্যায়",
+    link:"", // এখানে নিজের HTML পেজের লিংক বসাও
+},
+
+{
+    id:"bangla1",
+    name:"বাংলা প্রথম পত্র",
+    sub:"গদ্য ও পদ্য",
+    link:"", // এখানে নিজের HTML পেজের লিংক বসাও
+},
+
+{
+    id:"bangla2",
+    name:"বাংলা দ্বিতীয় পত্র",
+    sub:"ব্যাকরণ ও নির্মিতি",
+    link:"", // এখানে নিজের HTML পেজের লিংক বসাও
+},
+
+{
+    id:"english1",
+    name:"ইংরেজি প্রথম পত্র",
+    sub:"বোর্ড প্রশ্ন বিশ্লেষণ",
+    link:"", // এখানে নিজের HTML পেজের লিংক বসাও
+},
+
+{
+    id:"english2",
+    name:"ইংরেজি দ্বিতীয় পত্র",
+    sub:"Grammar & Writing",
+    link:"", // এখানে নিজের HTML পেজের লিংক বসাও
+},
+
+{
+    id:"history",
+    name:"ইসলামের ইতিহাস",
+    sub:"ঐতিহাসিক বিষয়াবলি",
+    link:"", // এখানে নিজের HTML পেজের লিংক বসাও
+},
+
+{
+    id:"balagat",
+    name:"বালাগাত ও মানতিক",
+    sub:"আরবি সাহিত্য ও যুক্তিবিদ্যা",
+    link:"", // এখানে নিজের HTML পেজের লিংক বসাও
+},
+
+{
+    id:"ict",
+    name:"তথ্য ও যোগাযোগ প্রযুক্তি",
+    sub:"আইসিটি সাজেশন",
+    link:"", // এখানে নিজের HTML পেজের লিংক বসাও
+},
+
+{
+    id:"civics1",
+    name:"পৌরনীতি প্রথম পত্র",
+    sub:"রাষ্ট্র ও নাগরিকতা",
+    link:"", // এখানে নিজের HTML পেজের লিংক বসাও
+},
+
+{
+    id:"civics2",
+    name:"পৌরনীতি দ্বিতীয় পত্র",
+    sub:"বাংলাদেশ ও বিশ্ব",
+    link:"", // এখানে নিজের HTML পেজের লিংক বসাও
+}
+
+];
+
+// ===================================
+// বই তৈরি করার সিস্টেম
+// ===================================
+
+const library = document.getElementById("library");
+
+function renderLibrary() {
+
+    library.innerHTML = "";
+
+    for (let i = 0; i < subjects.length; i += 5) {
+
+        const row = document.createElement("div");
+        row.className = "shelf-row";
+
+        const group = subjects.slice(i, i + 5);
+
+        group.forEach((subject, index) => {
+
+            const book = document.createElement("div");
+
+            book.className = `book b${i + index + 1}`;
+
+            book.innerHTML = `
+                <span class="book-edition">
+                    বিষয় ${String(i + index + 1).padStart(2,"0")}
+                </span>
+
+                <div class="book-title">
+                    ${subject.name}
+                </div>
+
+                <span class="book-sub">
+                    ${subject.sub}
+                </span>
+            `;
+
+            book.addEventListener("click", () => {
+                if (subject.link && subject.link.trim() !== "") {
+                    window.location.href = subject.link;
+                } else {
+                    alert("এই বইয়ের পেজের লিংক এখনো যোগ করা হয়নি।");
+                }
+            });
+
+            row.appendChild(book);
+        });
+
+        library.appendChild(row);
+
+        const plank = document.createElement("div");
+        plank.className = "wooden-plank";
+
+        library.appendChild(plank);
+    }
+}
+
+renderLibrary();
+
+// প্রতিটি বইয়ের link ঘরে আলাদা HTML পেজের লিংক বসালেই হবে।
+// উদাহরণ: link:"quran.html"
+
+</script>
+
+</body>
+</html>
