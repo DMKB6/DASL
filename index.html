@@ -208,6 +208,104 @@
                         <!-- Subjects will be injected here via JS -->
                     </div>
                 </section>
+                <!-- SUBJECT HUB SECTION (ছবির মতো ৪টি বক্স ও চ্যাপ্টার ওয়াইজ লিস্ট) -->
+                <section id="sec-subject-hub" class="hidden space-y-6">
+                    <!-- Top Back Header -->
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-5 rounded-2xl shadow-sm flex items-center gap-4">
+                        <button onclick="switchTab('home')" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <div>
+                            <h2 id="hubSubjectTitle" class="text-xl font-bold">বিষয়ের নাম</h2>
+                            <p class="text-xs text-blue-100 flex items-center gap-1 mt-0.5"><i class="fas fa-home"></i> হোম / বিষয়ভিত্তিক প্রস্তুতি</p>
+                        </div>
+                    </div>
+
+                    <!-- 4 Colorful Boxes (বোর্ড প্রশ্ন, কলেজ প্রশ্ন, সাজেশন, মক টেস্ট) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4">
+                        <div onclick="openSubjectPractice('board')" class="bg-gradient-to-br from-blue-500 to-blue-700 text-white p-4 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer flex flex-col items-center text-center justify-center gap-2.5 min-h-[120px]">
+                            <div class="w-12 h-12 rounded-xl bg-white text-blue-600 flex items-center justify-center text-xl shadow-sm">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <span class="font-bold text-sm">বোর্ড প্রশ্ন</span>
+                        </div>
+
+                        <div onclick="openSubjectPractice('college')" class="bg-gradient-to-br from-emerald-500 to-teal-700 text-white p-4 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer flex flex-col items-center text-center justify-center gap-2.5 min-h-[120px]">
+                            <div class="w-12 h-12 rounded-xl bg-white text-emerald-600 flex items-center justify-center text-xl shadow-sm">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <span class="font-bold text-sm">কলেজ প্রশ্ন</span>
+                        </div>
+
+                        <a href="suggestion.html" class="bg-gradient-to-br from-purple-500 to-indigo-700 text-white p-4 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer flex flex-col items-center text-center justify-center gap-2.5 min-h-[120px]">
+                            <div class="w-12 h-12 rounded-xl bg-white text-purple-600 flex items-center justify-center text-xl shadow-sm">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <span class="font-bold text-sm">সাজেশন</span>
+                        </a>
+
+                        <div onclick="switchTab('mock')" class="bg-gradient-to-br from-rose-500 to-red-700 text-white p-4 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer flex flex-col items-center text-center justify-center gap-2.5 min-h-[120px]">
+                            <div class="w-12 h-12 rounded-xl bg-white text-rose-600 flex items-center justify-center text-xl shadow-sm">
+                                <i class="fas fa-stopwatch"></i>
+                            </div>
+                            <span class="font-bold text-sm">মক টেস্ট</span>
+                        </div>
+                    </div>
+
+                    <!-- Chapter Wise Preparation List -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <div class="border-b border-slate-100 pb-3">
+                            <h3 class="text-base font-bold text-slate-800 border-b-2 border-blue-600 inline-block pb-1">চ্যাপ্টার ওয়াইজ প্রিপারেশন</h3>
+                        </div>
+                        <div id="hubChaptersList" class="space-y-3">
+                            <!-- Chapters will load here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CHAPTER DETAIL SECTION (অধ্যায়ের ব্যাখ্যা, MCQ ও CQ) -->
+                <section id="sec-chapter-detail" class="hidden space-y-5">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <button onclick="openSubjectHub(currentHubSubjectId)" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                            <div>
+                                <span id="chapSubjectBadge" class="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">বিষয়</span>
+                                <h3 id="chapDetailTitle" class="font-bold text-slate-800 text-base mt-0.5">অধ্যায়ের নাম</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Tabs: ব্যাখ্যা, MCQ টেস্ট, CQ (সৃজনশীল) -->
+                    <div class="flex bg-slate-200/70 p-1 rounded-xl text-xs sm:text-sm font-semibold">
+                        <button onclick="switchChapterTab('note')" id="ctab-note" class="ctab-btn flex-1 bg-white text-emerald-700 shadow-sm py-2 rounded-lg transition">
+                            <i class="fas fa-book-reader mr-1"></i> অধ্যায়ের ব্যাখ্যা
+                        </button>
+                        <button onclick="switchChapterTab('mcq')" id="ctab-mcq" class="ctab-btn flex-1 text-slate-600 py-2 rounded-lg transition">
+                            <i class="fas fa-check-circle mr-1"></i> MCQ টেস্ট
+                        </button>
+                        <button onclick="switchChapterTab('cq')" id="ctab-cq" class="ctab-btn flex-1 text-slate-600 py-2 rounded-lg transition">
+                            <i class="fas fa-pen-fancy mr-1"></i> CQ (সৃজনশীল)
+                        </button>
+                    </div>
+
+                    <!-- Tab 1: Explanation / Note -->
+                    <div id="cview-note" class="bg-white p-6 rounded-2xl border border-slate-200 space-y-3 leading-relaxed text-slate-700 text-sm">
+                        <h4 class="font-bold text-base text-slate-800 border-b pb-2">মূল আলোচনা ও ব্যাখ্যা</h4>
+                        <div id="chapNoteContent">অধ্যায়ের বিস্তারিত ব্যাখ্যা লোড হচ্ছে...</div>
+                    </div>
+
+                    <!-- Tab 2: Chapter MCQ -->
+                    <div id="cview-mcq" class="hidden space-y-4">
+                        <div id="chapMcqContainer" class="space-y-4"></div>
+                    </div>
+
+                    <!-- Tab 3: Chapter CQ -->
+                    <div id="cview-cq" class="hidden space-y-4">
+                        <div id="chapCqContainer" class="space-y-4"></div>
+                    </div>
+                </section>
 
                 <!-- 2. PRACTICE MCQ SECTION -->
                 <section id="sec-practice" class="hidden space-y-6">
@@ -534,7 +632,8 @@
 
             filtered.forEach(sub => {
                 grid.innerHTML += `
-                    <div onclick="switchTab('practice'); changePracticeSubject('${sub.id}')" class="bg-gradient-to-br ${sub.bg} text-white p-4 md:p-5 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer relative overflow-hidden group flex flex-col justify-between min-h-[115px]">
+            <div onclick="openSubjectHub('${sub.id}')" class="bg-gradient-to-br ${sub.bg} text-white p-4 md:p-5 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer relative overflow-hidden group flex flex-col justify-between min-h-[115px]">
+
                         <div class="relative z-10">
                             <h4 class="font-bold text-sm md:text-base leading-snug">${sub.name}</h4>
                             <span class="inline-block mt-1.5 bg-white/20 text-[10px] md:text-xs px-2 py-0.5 rounded-md backdrop-blur-sm">${sub.sub}</span>
@@ -995,6 +1094,128 @@
                 score: totalScore
             });
         };
+        // ==========================================
+        // বিষয়ভিত্তিক হাব (৪টি বক্স ও চ্যাপ্টার ওয়াইজ পড়া)
+        // ==========================================
+        let currentHubSubjectId = '';
+
+        const chaptersDatabase = {
+            'Bangla1': [
+                {
+                    type: 'গদ্য',
+                    title: 'বাঙ্গালার নব্য লেখকদিগের প্রতি নিবেদন',
+                    note: 'বঙ্কিমচন্দ্র চট্টোপাধ্যায় রচিত এই প্রবন্ধে নতুন লেখকদের উদ্দেশ্যে ১২টি গুরুত্বপূর্ণ পরামর্শ দেওয়া হয়েছে। যশের জন্য বা টাকার জন্য না লিখে বরং মানুষের মঙ্গল ও সত্য প্রকাশের উদ্দেশ্যেই সাহিত্য রচনা করা উচিত—এটিই প্রবন্ধটির মূল বক্তব্য।',
+                    cq: 'উদ্দীপক: তরুণ লেখক রাফি দ্রুত জনপ্রিয় হওয়ার আশায় মনগড়া ও অসত্য তথ্য দিয়ে একটি বই প্রকাশ করেন। বইটি বাজারে চললেও পাঠকরা বিভ্রান্ত হন।\n\nপ্রশ্ন:\n(ক) বঙ্কিমচন্দ্র চট্টোপাধ্যায় কত সালে জন্মগ্রহণ করেন?\n(খ) "যশ কিংবা অর্থের জন্য লিখিবেন না"—উক্তিটি ব্যাখ্যা কর।\n(গ) উদ্দীপকের রাফির কর্মকাণ্ডে "বাঙ্গালার নব্য লেখকদিগের প্রতি নিবেদন" প্রবন্ধের কোন দিকটি লঙ্ঘিত হয়েছে? ব্যাখ্যা কর।'
+                },
+                {
+                    type: 'গদ্য',
+                    title: 'অপরিচিতা',
+                    note: 'রবীন্দ্রনাথ ঠাকুরের "অপরিচিতা" গল্পে যৌতুক প্রথার বিরুদ্ধে এক বলিষ্ঠ প্রতিবাদ ফুটে উঠেছে। গল্পের নায়ক অনুপমের ব্যক্তিত্বহীনতা এবং নায়িকা কল্যাণী ও তার পিতা শম্ভুনাথ সেনের আত্মমর্যাদাবোধ গল্পটিকে অনন্য উচ্চতায় নিয়ে গেছে।',
+                    cq: 'উদ্দীপক: বিয়ের আসরে বরপক্ষ কনের গহনা ওজন করে দেখতে চাইলে কনের বাবা অপমানিত বোধ করেন এবং বিয়ে ভেঙে দেন।\n\nপ্রশ্ন:\n(ক) অনুপমের মামা অনুপমের চেয়ে কত বছরের বড় ছিলেন?\n(খ) "এ জীবনটা না দৈর্ঘ্যের হিসাবে বড়, না গুণের হিসাবে"—ব্যাখ্যা কর।\n(গ) উদ্দীপকের কনের বাবার সাথে শম্ভুনাথ সেনের চারিত্রিক সাদৃশ্য আলোচনা কর।'
+                }
+            ],
+            'ICT': [
+                {
+                    type: 'অধ্যায় ৪',
+                    title: 'ওয়েব ডিজাইন পরিচিতি এবং HTML',
+                    note: 'ওয়েবপেজ তৈরির মূল ভাষা হলো HTML (Hyper Text Markup Language)। প্রতিটি HTML ডকুমেন্ট <html> ট্যাগ দিয়ে শুরু হয় এবং এর দুটি প্রধান অংশ থাকে: <head> এবং <body>। হাইপারলিংক তৈরির জন্য <a> ট্যাগ এবং ছবি যুক্ত করার জন্য <img> ট্যাগ ব্যবহৃত হয়।',
+                    cq: 'উদ্দীপক: কলেজ শিক্ষক বোর্ডে একটি টেবিল দেখালেন যেখানে শিক্ষার্থীদের রোল ও নাম লেখা আছে এবং নিচে "Next Page" লেখায় ক্লিক করলে অন্য পেজে যাওয়া যায়।\n\nপ্রশ্ন:\n(ক) ওয়েবসাইট কী?\n(খ) HTML কেস সেনসিটিভ ভাষা নয় কেন? ব্যাখ্যা কর।\n(গ) উদ্দীপকের "Next Page" লিংকটি তৈরির জন্য প্রয়োজনীয় HTML কোড লিখ।'
+                }
+            ],
+            'Quran': [
+                {
+                    type: 'সূরা আল-বাকারা',
+                    title: 'রুকু ১ ও ২ (মুত্তাকিদের গুণাবলি)',
+                    note: 'সূরা আল-বাকারার শুরুতে আল্লাহ তাআলা কুরআনকে মুত্তাকিদের জন্য হিদায়াত হিসেবে ঘোষণা করেছেন। মুত্তাকিদের প্রধান গুণ হলো: অদৃশ্যে বিশ্বাস স্থাপন করা, সালাত কায়েম করা, আল্লাহর দেওয়া রিজিক থেকে ব্যয় করা এবং আখিরাতের প্রতি দৃঢ় বিশ্বাস রাখা।',
+                    cq: 'প্রশ্ন:\n(ক) "মুত্তাকি" শব্দের অর্থ কী?\n(খ) কুরআনকে কেন "হুদাল্লিল মুত্তাকিন" বলা হয়েছে?\n(গ) সূরা বাকারার আলোকে মুত্তাকিদের বৈশিষ্ট্যসমূহ বর্ণনা কর।'
+                }
+            ]
+        };
+
+        function openSubjectHub(subId) {
+            currentHubSubjectId = subId;
+            const foundSub = subjects.find(s => s.id === subId);
+            document.getElementById('hubSubjectTitle').innerText = foundSub ? foundSub.name : subId;
+
+            document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById('sec-subject-hub').classList.remove('hidden');
+            document.getElementById('pageTitle').innerText = foundSub ? foundSub.name : 'বিষয়ভিত্তিক প্রস্তুতি';
+
+            const listContainer = document.getElementById('hubChaptersList');
+            listContainer.innerHTML = '';
+
+            const chapters = chaptersDatabase[subId] || [
+                { type: 'অধ্যায় ১', title: (foundSub ? foundSub.name : '') + ' - ১ম অধ্যায় (মৌলিক আলোচনা)', note: 'এই অধ্যায়ের বিস্তারিত ব্যাখ্যা ও নোট শীঘ্রই অ্যাডমিন প্যানেল থেকে যুক্ত করা হবে। আপনি নিচের ট্যাব থেকে MCQ প্র্যাকটিস করতে পারেন।', cq: 'এই অধ্যায়ের সৃজনশীল (CQ) প্রশ্ন শীঘ্রই যুক্ত করা হবে।' },
+                { type: 'অধ্যায় ২', title: (foundSub ? foundSub.name : '') + ' - ২য় অধ্যায় (গুরুত্বপূর্ণ টপিক)', note: 'বোর্ড পরীক্ষার জন্য এই অধ্যায়টি অত্যন্ত গুরুত্বপূর্ণ। মূল পাঠ্যবইয়ের সংজ্ঞা ও উদাহরণগুলো ভালোভাবে আয়ত্ত করুন।', cq: 'সৃজনশীল প্রশ্ন প্রস্তুতি চলছে...' }
+            ];
+
+            chapters.forEach((chap, idx) => {
+                listContainer.innerHTML += `
+                    <div onclick="openChapterDetail('${subId}', ${idx})" class="p-4 rounded-xl border border-slate-200 hover:border-blue-500 bg-slate-50/50 hover:bg-blue-50/30 transition cursor-pointer flex items-center justify-between group">
+                        <div class="border-l-4 border-blue-500 pl-3">
+                            <span class="text-xs font-semibold text-blue-600">${chap.type} :</span>
+                            <h4 class="font-bold text-slate-800 text-sm sm:text-base mt-0.5 group-hover:text-blue-700">${chap.title}</h4>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 group-hover:text-blue-600 group-hover:border-blue-300 transition">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </span>
+                    </div>
+                `;
+            });
+        }
+
+        function openSubjectPractice(type) {
+            changePracticeSubject(currentHubSubjectId);
+            switchTab('practice');
+        }
+
+        function openChapterDetail(subId, chapIdx) {
+            const foundSub = subjects.find(s => s.id === subId);
+            const chapters = chaptersDatabase[subId] || [
+                { type: 'অধ্যায় ১', title: (foundSub ? foundSub.name : '') + ' - ১ম অধ্যায় (মৌলিক আলোচনা)', note: 'এই অধ্যায়ের বিস্তারিত ব্যাখ্যা শীঘ্রই যুক্ত করা হবে।', cq: 'সৃজনশীল প্রশ্ন শীঘ্রই যুক্ত করা হবে।' },
+                { type: 'অধ্যায় ২', title: (foundSub ? foundSub.name : '') + ' - ২য় অধ্যায় (গুরুত্বপূর্ণ টপিক)', note: 'বোর্ড পরীক্ষার জন্য গুরুত্বপূর্ণ আলোচনা।', cq: 'সৃজনশীল প্রশ্ন শীঘ্রই যুক্ত করা হবে।' }
+            ];
+            const chap = chapters[chapIdx];
+
+            document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById('sec-chapter-detail').classList.remove('hidden');
+
+            document.getElementById('chapSubjectBadge').innerText = (foundSub ? foundSub.name : subId) + ' • ' + chap.type;
+            document.getElementById('chapDetailTitle').innerText = chap.title;
+            document.getElementById('chapNoteContent').innerText = chap.note;
+            document.getElementById('chapCqContainer').innerHTML = `<div class="bg-white p-5 rounded-2xl border border-slate-200 whitespace-pre-line text-sm text-slate-800 leading-relaxed">${escapeHTML(chap.cq)}</div>`;
+
+            const mcqBox = document.getElementById('chapMcqContainer');
+            const subMcqs = mcqData.filter(q => q.subject === subId);
+            if (subMcqs.length === 0) {
+                mcqBox.innerHTML = '<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">এই অধ্যায়ের জন্য এখনো কোনো MCQ আপলোড করা হয়নি। অ্যাডমিন প্যানেল থেকে প্রশ্ন যুক্ত করুন।</div>';
+            } else {
+                mcqBox.innerHTML = '';
+                const labels = ['ক', 'খ', 'গ', 'ঘ'];
+                subMcqs.forEach((q, i) => {
+                    let opts = '';
+                    q.options.forEach((o, oIdx) => {
+                        opts += `<button onclick="checkAnswer(${q.id}, ${oIdx}, ${q.answer}, this)" class="opt-btn-${q.id} w-full text-left p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">${labels[oIdx]}</span><span>${escapeHTML(o)}</span></button>`;
+                    });
+                    mcqBox.innerHTML += `<div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3"><h4 class="font-bold text-slate-800 text-sm">${i + 1}. ${escapeHTML(q.question)}</h4><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${opts}</div></div>`;
+                });
+            }
+
+            switchChapterTab('note');
+        }
+
+        function switchChapterTab(tab) {
+            ['note', 'mcq', 'cq'].forEach(t => {
+                document.getElementById(`cview-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`ctab-${t}`);
+                btn.classList.remove('bg-white', 'text-emerald-700', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            document.getElementById(`cview-${tab}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`ctab-${tab}`);
+            activeBtn.classList.add('bg-white', 'text-emerald-700', 'shadow-sm');
+            activeBtn.classList.remove('text-slate-600');
+        }
 
     </script>
         <!-- Mobile App-Style Bottom Navigation Bar -->
