@@ -130,7 +130,7 @@
         </aside>
 
         <!-- Main Content Area -->
-        <main class="flex-1 md:ml-64">
+        <main class="flex-1 md:ml-64 pb-20 md:pb-0">
             <!-- Top Header -->
             <header class="bg-white border-b border-slate-200 sticky top-0 z-10 px-4 md:px-8 py-3.5 flex items-center justify-between">
                 <div class="flex items-center gap-3">
@@ -196,6 +196,10 @@
                             <button onclick="filterSubjects('all')" id="cat-all" class="cat-btn bg-white text-slate-800 shadow-sm px-4 py-1.5 rounded-lg transition">সকল</button>
                             <button onclick="filterSubjects('hsc')" id="cat-hsc" class="cat-btn text-slate-600 px-4 py-1.5 rounded-lg transition">HSC / আলিম</button>
                             <button onclick="filterSubjects('admission')" id="cat-admission" class="cat-btn text-slate-600 px-4 py-1.5 rounded-lg transition">এডমিশন</button>
+                                                   <a href="suggestion.html" class="bg-amber-500 hover:bg-amber-600 text-white shadow-sm px-4 py-1.5 rounded-lg transition flex items-center gap-1.5 font-semibold">
+                                <i class="fas fa-book-open text-xs"></i> আলিম সাজেশন্স
+                            </a>
+
                         </div>
                     </div>
 
@@ -387,13 +391,24 @@
     <script>
         // Subjects Data (HSC / Alim & Admission)
         const subjects = [
-            { id: 'ICT', name: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', cat: 'hsc', count: '১,২৫০+ প্রশ্ন', icon: 'fa-laptop-code', color: 'bg-blue-100 text-blue-600' },
-            { id: 'Physics', name: 'পদার্থবিজ্ঞান (১ম ও ২য় পত্র)', cat: 'hsc', count: '২,১০০+ প্রশ্ন', icon: 'fa-atom', color: 'bg-purple-100 text-purple-600' },
-            { id: 'Islamic', name: 'ইসলামের ইতিহাস ও সংস্কৃতি (আলিম)', cat: 'hsc', count: '৯৮০+ প্রশ্ন', icon: 'fa-mosque', color: 'bg-emerald-100 text-emerald-600' },
-            { id: 'English', name: 'English Grammar & Vocabulary', cat: 'admission', count: '৩,৪০০+ প্রশ্ন', icon: 'fa-language', color: 'bg-rose-100 text-rose-600' },
-            { id: 'GK', name: 'সাধারণ জ্ঞান (বাংলাদেশ ও আন্তর্জাতিক)', cat: 'admission', count: '২,৮০০+ প্রশ্ন', icon: 'fa-globe-asia', color: 'bg-amber-100 text-amber-600' },
-            { id: 'Bangla', name: 'বাংলা সাহিত্য ও ব্যাকরণ', cat: 'admission', count: '১,৯০০+ প্রশ্ন', icon: 'fa-book', color: 'bg-teal-100 text-teal-600' }
+            { id: 'Quran', name: 'কুরআন মাজিদ', sub: 'আলিম ১ম পত্র', cat: 'hsc', bg: 'from-blue-600 to-blue-800', icon: 'fa-quran' },
+            { id: 'Hadith', name: 'হাদীস ও উসূলুল হাদীস', sub: 'চূড়ান্ত সাজেশন ও MCQ', cat: 'hsc', bg: 'from-emerald-600 to-emerald-800', icon: 'fa-book-open' },
+            { id: 'Fiqh1', name: 'আল ফিকহ ১ম পত্র', sub: 'গুরুত্বপূর্ণ অধ্যায়', cat: 'hsc', bg: 'from-teal-600 to-teal-800', icon: 'fa-balance-scale' },
+            { id: 'Fiqh2', name: 'আল ফিকহ ২য় পত্র', sub: 'গুরুত্বপূর্ণ অধ্যায়', cat: 'hsc', bg: 'from-cyan-600 to-cyan-800', icon: 'fa-landmark' },
+            { id: 'Arabic1', name: 'আরবি ১ম পত্র', sub: 'সৃজনশীল ও MCQ', cat: 'hsc', bg: 'from-purple-600 to-purple-800', icon: 'fa-pen-nib' },
+            { id: 'Arabic2', name: 'আরবি ২য় পত্র', sub: 'ব্যাকরণ ও নির্মিতি', cat: 'hsc', bg: 'from-indigo-600 to-indigo-800', icon: 'fa-spell-check' },
+            { id: 'Bangla1', name: 'বাংলা ১ম পত্র', sub: 'গদ্য ও পদ্য', cat: 'hsc', bg: 'from-rose-600 to-rose-800', icon: 'fa-book' },
+            { id: 'Bangla2', name: 'বাংলা ২য় পত্র', sub: 'ব্যাকরণ ও নির্মিতি', cat: 'hsc', bg: 'from-pink-600 to-pink-800', icon: 'fa-feather-alt' },
+            { id: 'English1', name: 'ইংরেজি ১ম পত্র', sub: 'বোর্ড প্রশ্ন বিশ্লেষণ', cat: 'hsc', bg: 'from-violet-600 to-violet-800', icon: 'fa-language' },
+            { id: 'English2', name: 'ইংরেজি ২য় পত্র', sub: 'Grammar & Writing', cat: 'hsc', bg: 'from-fuchsia-600 to-fuchsia-800', icon: 'fa-edit' },
+            { id: 'IslamicHistory', name: 'ইসলামের ইতিহাস', sub: 'ঐতিহাসিক বিষয়াবলি', cat: 'hsc', bg: 'from-amber-600 to-amber-800', icon: 'fa-mosque' },
+            { id: 'Balagat', name: 'বালাগাত ও মানতিক', sub: 'আরবি সাহিত্য ও যুক্তিবিদ্যা', cat: 'hsc', bg: 'from-orange-600 to-orange-800', icon: 'fa-brain' },
+            { id: 'ICT', name: 'তথ্য ও যোগাযোগ প্রযুক্তি', sub: 'আইসিটি সাজেশন ও MCQ', cat: 'hsc', bg: 'from-sky-600 to-sky-800', icon: 'fa-laptop-code' },
+            { id: 'Civics1', name: 'পৌরনীতি ১ম পত্র', sub: 'রাষ্ট্র ও নাগরিকতা', cat: 'hsc', bg: 'from-slate-600 to-slate-800', icon: 'fa-university' },
+            { id: 'Civics2', name: 'পৌরনীতি ২য় পত্র', sub: 'বাংলাদেশ ও বিশ্ব', cat: 'hsc', bg: 'from-zinc-600 to-zinc-800', icon: 'fa-globe-asia' },
+            { id: 'GK', name: 'সাধারণ জ্ঞান (এডমিশন)', sub: 'বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি', cat: 'admission', bg: 'from-red-600 to-red-800', icon: 'fa-graduation-cap' }
         ];
+
 
         // Sample MCQ Database
         const mcqData = [
@@ -488,33 +503,32 @@
         }
 
         // Render Subjects Grid
-        function renderSubjects(category) {
+          function renderSubjects(category) {
             const grid = document.getElementById('subjectsGrid');
+            grid.className = 'grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4';
             grid.innerHTML = '';
 
             const filtered = category === 'all' ? subjects : subjects.filter(s => s.cat === category);
 
             filtered.forEach(sub => {
-                const badgeText = sub.cat === 'hsc' ? 'HSC / আলিম' : 'এডমিশন';
-                const badgeClass = sub.cat === 'hsc' ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600';
-                
                 grid.innerHTML += `
-                    <div onclick="switchTab('practice'); changePracticeSubject('${sub.id}')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 hover:shadow-md transition cursor-pointer group">
-                        <div class="flex items-start justify-between">
-                            <div class="w-12 h-12 rounded-xl ${sub.color} flex items-center justify-center text-xl">
-                                <i class="fas ${sub.icon}"></i>
-                            </div>
-                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${badgeClass}">${badgeText}</span>
+                    <div onclick="switchTab('practice'); changePracticeSubject('${sub.id}')" class="bg-gradient-to-br ${sub.bg} text-white p-4 md:p-5 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer relative overflow-hidden group flex flex-col justify-between min-h-[115px]">
+                        <div class="relative z-10">
+                            <h4 class="font-bold text-sm md:text-base leading-snug">${sub.name}</h4>
+                            <span class="inline-block mt-1.5 bg-white/20 text-[10px] md:text-xs px-2 py-0.5 rounded-md backdrop-blur-sm">${sub.sub}</span>
                         </div>
-                        <h4 class="font-bold text-slate-800 mt-4 group-hover:text-emerald-600 transition">${sub.name}</h4>
-                        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                            <span>${sub.count}</span>
-                            <span class="text-emerald-600 font-semibold">প্র্যাকটিস &rarr;</span>
+                        <div class="mt-3 flex items-center justify-between relative z-10">
+                            <span class="text-[11px] text-white/80 font-medium">প্র্যাকটিস করুন</span>
+                            <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs group-hover:translate-x-1 transition">
+                                <i class="fas fa-chevron-right"></i>
+                            </span>
                         </div>
+                        <i class="fas ${sub.icon} absolute -bottom-3 -right-3 text-5xl text-white/10"></i>
                     </div>
                 `;
             });
         }
+
 
         function filterSubjects(cat) {
             document.querySelectorAll('.cat-btn').forEach(btn => {
@@ -959,6 +973,30 @@
         };
 
     </script>
+        <!-- Mobile App-Style Bottom Navigation Bar -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-2 py-2 flex items-center justify-around z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+        <button onclick="switchTab('home')" class="flex flex-col items-center gap-1 text-emerald-600 text-[11px] font-semibold">
+            <i class="fas fa-home text-lg"></i>
+            <span>হোম</span>
+        </button>
+        <button onclick="switchTab('mock')" class="flex flex-col items-center gap-1 text-slate-500 hover:text-emerald-600 text-[11px] font-medium">
+            <i class="fas fa-file-signature text-lg"></i>
+            <span>এক্সাম</span>
+        </button>
+        <button onclick="switchTab('practice')" class="flex flex-col items-center gap-1 text-slate-500 hover:text-emerald-600 text-[11px] font-medium">
+            <i class="fas fa-chart-bar text-lg"></i>
+            <span>প্র্যাকটিস</span>
+        </button>
+        <button onclick="switchTab('leaderboard')" class="flex flex-col items-center gap-1 text-slate-500 hover:text-emerald-600 text-[11px] font-medium">
+            <i class="fas fa-trophy text-lg"></i>
+            <span>র‍্যাংক</span>
+        </button>
+        <button onclick="toggleMobileMenu()" class="flex flex-col items-center gap-1 text-slate-500 hover:text-emerald-600 text-[11px] font-medium">
+            <i class="fas fa-th-large text-lg"></i>
+            <span>আরও</span>
+        </button>
+    </nav>
+
 </body>
 </html>
 
