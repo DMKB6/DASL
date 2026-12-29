@@ -2630,6 +2630,66 @@
             }, 150);
         });
 
+        // ==========================================
+        // চর্চা অ্যাপের মতো সুপার-ফাস্ট পেজিনেশন ও জিরো-ওয়েট স্পিড বুস্টার
+        // ==========================================
+        let chapMcqVisibleLimit = 15;
+        let chapCqVisibleLimit = 10;
+
+        const _origRenderChapterDetails = renderChapterDetailsContent;
+        renderChapterDetailsContent = function() {
+            const chapName = currentOpenedChapterName;
+            if (!chapName) return;
+
+            const noteKey = `${currentHubSubjectId}_${chapName}`.replace(/[.#$\[\]\/]/g, '_');
+            const noteObj = chapterNotesData[noteKey];
+            const expArea = document.getElementById('chapNoteContent');
+            if (expArea && noteObj && noteObj.note) {
+                expArea.innerHTML = `<div class="text-slate-700 text-sm md:text-base leading-relaxed space-y-2">${escapeHTML(noteObj.note).replace(/\n/g, '<br>')}</div>`;
+            }
+
+            const mcqArea = document.getElementById('chapMcqContainer');
+            if (mcqArea) {
+                const chapMcqs = mcqData.filter(q =>
+                    q.subject === currentHubSubjectId &&
+                    ((q.tag && q.tag.includes(chapName)) || (q.chapter && q.chapter === chapName))
+                );
+
+                if (chapMcqs.length === 0) {
+                    mcqArea.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">"${escapeHTML(chapName)}" অধ্যায়ের নির্ধারিত MCQ প্রশ্ন শীঘ্রই যুক্ত করা হবে।</div>`;
+                } else {
+                    const labels = ['ক', 'খ', 'গ', 'ঘ'];
+                    const visibleList = chapMcqs.slice(0, chapMcqVisibleLimit);
+                    let mcqHtml = `<div class="space-y-4">`;
+                    mcqHtml += `<div class="flex items-center justify-between text-xs text-slate-500 font-bold px-1"><span>মোট ${chapMcqs.length}টি প্রশ্ন</span><span>দেখানো হচ্ছে ${visibleList.length}টি</span></div>`;
+
+                    visibleList.forEach((q, idx) => {
+                        let optsHtml = '';
+                        q.options.forEach((opt, oIdx) => {
+                            optsHtml += `<button onclick="checkAnswer(${q.id}, ${oIdx}, ${q.answer}, this)" class="opt-btn-${q.id} w-full text-left p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-center gap-3 text-sm"><span class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">${labels[oIdx]}</span><span class="flex-1">${escapeHTML(opt)}</span></button>`;
+                        });
+                        mcqHtml += `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4"><div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md">${escapeHTML(q.tag)}</span><span class="text-xs text-slate-400">প্রশ্ন #${idx + 1}</span></div><div>${formatQuestionHTML(q.question)}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optsHtml}</div><div id="exp-${q.id}" class="hidden bg-emerald-50/70 border-l-4 border-emerald-500 p-4 rounded-r-xl text-sm text-slate-700 space-y-1"><p class="font-bold text-emerald-800 text-xs"><i class="fas fa-lightbulb text-amber-500 mr-1"></i> ব্যাখ্যা:</p><p class="leading-relaxed">${escapeHTML(q.explanation)}</p></div></div>`;
+                    });
+
+                    if (chapMcqs.length > chapMcqVisibleLimit) {
+                        mcqHtml += `<button type="button" onclick="chapMcqVisibleLimit += 20; renderChapterDetailsContent();" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-sm transition">আরও প্রশ্ন দেখুন (${chapMcqs.length - chapMcqVisibleLimit}টি বাকি)</button>`;
+                    }
+                    mcqHtml += `</div>`;
+                    mcqArea.innerHTML = mcqHtml;
+                }
+            }
+
+            if (typeof renderAdvancedCqSection === 'function') {
+                renderAdvancedCqSection();
+            }
+        };
+
+        const _speedOpenChapter = openChapterDetail;
+        openChapterDetail = function(subId, chapIdx) {
+            chapMcqVisibleLimit = 15;
+            chapCqVisibleLimit = 10;
+            _speedOpenChapter(subId, chapIdx);
+        };
 
 
     </script>
