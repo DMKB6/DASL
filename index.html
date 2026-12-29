@@ -2295,30 +2295,37 @@
                 .catch(err => alert('সমস্যা হয়েছে: ' + err.message));
         }
 
-        const origOpenChapterDetail = typeof openChapterDetail === 'function' ? openChapterDetail : null;
-        openChapterDetail = function(chapName, chapCat) {
-            currentOpenedChapterName = chapName;
-            if (origOpenChapterDetail) origOpenChapterDetail(chapName, chapCat);
-            renderChapterDetailsContent();
+               // অধ্যায়ে ক্লিক করলে ওই অধ্যায়ের নিজস্ব ব্যাখ্যা, MCQ এবং CQ লোড করা
+        const origOpenChapterDetail = openChapterDetail;
+        openChapterDetail = function(subId, chapIdx) {
+            origOpenChapterDetail(subId, chapIdx);
+            const foundSub = subjects.find(s => s.id === subId);
+            const chapters = chaptersDatabase[subId] || [
+                { type: 'অধ্যায় ১', title: (foundSub ? foundSub.name : '') + ' - ১ম অধ্যায় (মৌলিক আলোচনা)' },
+                { type: 'অধ্যায় ২', title: (foundSub ? foundSub.name : '') + ' - ২য় অধ্যায় (গুরুত্বপূর্ণ টপিক)' }
+            ];
+            const chap = chapters[chapIdx];
+            if (chap) {
+                currentOpenedChapterName = chap.title.trim();
+                renderChapterDetailsContent();
+            }
         };
 
         function renderChapterDetailsContent() {
             const chapName = currentOpenedChapterName;
             if (!chapName) return;
 
+            // ১. অধ্যায়ের ব্যাখ্যা রেন্ডার (chapNoteContent)
             const noteKey = `${currentHubSubjectId}_${chapName}`.replace(/[.#$\[\]\/]/g, '_');
             const noteObj = chapterNotesData[noteKey];
-            const expArea = document.getElementById('chapContent-explanation');
-            if (expArea) {
-                if (noteObj && noteObj.note) {
-                    const formattedNote = escapeHTML(noteObj.note).replace(/\n/g, '<br>');
-                    expArea.innerHTML = `<div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3"><h3 class="font-bold text-slate-800 text-lg border-b border-slate-100 pb-2"><i class="fas fa-book-reader text-emerald-600 mr-1.5"></i> ${escapeHTML(chapName)} — বিস্তারিত আলোচনা ও ব্যাখ্যা</h3><div class="text-slate-700 text-sm md:text-base leading-relaxed space-y-2">${formattedNote}</div></div>`;
-                } else {
-                    expArea.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">"${escapeHTML(chapName)}" অধ্যায়ের বিস্তারিত ব্যাখ্যা শীঘ্রই যুক্ত করা হবে।</div>`;
-                }
+            const expArea = document.getElementById('chapNoteContent');
+            if (expArea && noteObj && noteObj.note) {
+                const formattedNote = escapeHTML(noteObj.note).replace(/\n/g, '<br>');
+                expArea.innerHTML = `<div class="text-slate-700 text-sm md:text-base leading-relaxed space-y-2">${formattedNote}</div>`;
             }
 
-            const mcqArea = document.getElementById('chapContent-mcq');
+            // ২. শুধুমাত্র এই অধ্যায়ের MCQ প্রশ্ন রেন্ডার (chapMcqContainer)
+            const mcqArea = document.getElementById('chapMcqContainer');
             if (mcqArea) {
                 const chapMcqs = mcqData.filter(q =>
                     q.subject === currentHubSubjectId &&
@@ -2342,7 +2349,8 @@
                 }
             }
 
-            const cqArea = document.getElementById('chapContent-cq');
+            // ৩. সৃজনশীল (CQ) প্রশ্ন ও উত্তর রেন্ডার (chapCqContainer)
+            const cqArea = document.getElementById('chapCqContainer');
             if (cqArea) {
                 const chapCqs = cqData.filter(c => c.subject === currentHubSubjectId && c.chapter === chapName);
                 if (chapCqs.length === 0) {
@@ -2369,6 +2377,7 @@
                 }
             }
         }
+
 
     </script>
         <!-- Mobile App-Style Bottom Navigation Bar -->
