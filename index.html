@@ -2023,7 +2023,8 @@
         function renderTestPaperInstitutes() {
             const grid = document.getElementById('testPaperInstitutesGrid');
             grid.innerHTML = '';
-            const list = madrasahOnlySubjects.includes(currentHubSubjectId) ? topMadrasahs : topColleges;
+                       const list = madrasahOnlySubjects.includes(currentHubSubjectId) ? topMadrasahs : [...topMadrasahs, ...topColleges];
+
 
             list.forEach(inst => {
                 const tagKeyword = `${inst} ${selectedTestPaperYear}`;
