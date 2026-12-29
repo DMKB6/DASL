@@ -982,9 +982,16 @@
 
 
         // Escape HTML characters safely
-        function escapeHTML(str) {
-            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/\s*\[\d+(\.\d+)+\]/g, '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
+
         // উদ্দীপক ও প্রশ্ন আলাদা সুন্দর বক্সে সাজানোর ফাংশন
             function formatRomanLines(text) {
             const romanMatch = text.match(/^(.*?)\s*\(\s*(i\.\s*[\s\S]*?)\s+(ii\.\s*[\s\S]*?)\s+(iii\.\s*[\s\S]*?)\s*\)\s*(.*)$/);
