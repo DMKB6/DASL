@@ -240,11 +240,11 @@
                             <span class="font-bold text-sm">বোর্ড প্রশ্ন</span>
                         </div>
 
-                        <div onclick="openSubjectPractice('college')" class="bg-gradient-to-br from-emerald-500 to-teal-700 text-white p-4 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer flex flex-col items-center text-center justify-center gap-2.5 min-h-[120px]">
+                        <div onclick="openSubjectPractice('testpaper')" class="bg-gradient-to-br from-emerald-500 to-teal-700 text-white p-4 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer flex flex-col items-center text-center justify-center gap-2.5 min-h-[120px]">
                             <div class="w-12 h-12 rounded-xl bg-white text-emerald-600 flex items-center justify-center text-xl shadow-sm">
                                 <i class="fas fa-university"></i>
                             </div>
-                            <span class="font-bold text-sm">কলেজ প্রশ্ন</span>
+                            <span class="font-bold text-sm">টেস্ট পেপার</span>
                         </div>
 
                         <a href="suggestion.html" class="bg-gradient-to-br from-purple-500 to-indigo-700 text-white p-4 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer flex flex-col items-center text-center justify-center gap-2.5 min-h-[120px]">
@@ -342,6 +342,47 @@
                     <div id="boardsGrid" class="grid grid-cols-2 gap-3 md:gap-4">
                         <!-- Boards will render here -->
                     </div>
+                </section>
+                <!-- TEST PAPER SECTION (কলেজ ও মাদরাসা তালিকা) -->
+                <section id="sec-test-paper" class="hidden space-y-5">
+                    <div class="bg-gradient-to-r from-purple-600 to-indigo-700 text-white p-5 rounded-2xl shadow-sm flex items-center gap-4">
+                        <button onclick="openSubjectHub(currentHubSubjectId)" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <div>
+                            <h2 class="text-xl font-bold">টেস্ট পেপার প্রশ্নব্যাংক</h2>
+                            <p id="testPaperBreadcrumb" class="text-xs text-purple-100 mt-0.5">হোম &gt; বিষয় &gt; টেস্ট পেপার</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                        <button onclick="selectTestPaperYear('২০২৫', this)" class="tpyear-btn bg-purple-600 text-white px-5 py-2 rounded-full text-sm font-bold shadow-sm">২০২৫</button>
+                        <button onclick="selectTestPaperYear('২০২৪', this)" class="tpyear-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-full text-sm font-semibold">২০২৪</button>
+                    </div>
+
+                    <div id="testPaperInstitutesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4"></div>
+                </section>
+
+                <!-- ADMISSION SECTION (বিশ্ববিদ্যালয় -> সাল -> ইউনিট -> প্রশ্ন) -->
+                <section id="sec-admission-hub" class="hidden space-y-5">
+                    <div class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-5 rounded-2xl shadow-sm flex items-center gap-4">
+                        <button onclick="handleAdmissionBack()" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <div>
+                            <h2 id="admHeaderTitle" class="text-xl font-bold">ভর্তি পরীক্ষার প্রশ্নব্যাংক</h2>
+                            <p id="admBreadcrumb" class="text-xs text-emerald-100 mt-0.5">বিশ্ববিদ্যালয় নির্বাচন করুন</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Universities Grid -->
+                    <div id="admUniversitiesGrid" class="grid grid-cols-2 gap-3 md:gap-4"></div>
+
+                    <!-- Step 2: Years Grid -->
+                    <div id="admYearsGrid" class="hidden grid grid-cols-2 gap-3 md:gap-4"></div>
+
+                    <!-- Step 3: Units Grid -->
+                    <div id="admUnitsGrid" class="hidden grid grid-cols-2 gap-3 md:gap-4"></div>
                 </section>
 
                 <!-- প্রশ্নের ধরন সিলেক্ট পপ-আপ (MCQ প্রশ্ন নাকি CQ প্রশ্ন) -->
@@ -1918,6 +1959,221 @@
             window.isPopStateNavigation = false;
         });
 
+        // সাবজেক্ট হাব বাটন রাউটিং আপডেট (বোর্ড প্রশ্ন ও টেস্ট পেপার)
+        openSubjectPractice = function(type) {
+            if (type === 'board') {
+                openBoardQuestionBank();
+                return;
+            }
+            if (type === 'testpaper') {
+                openTestPaperBank();
+                return;
+            }
+            changePracticeSubject(currentHubSubjectId);
+            switchTab('practice');
+        };
+
+        // ==========================================
+        // টেস্ট পেপার (কলেজ ও মাদরাসা তালিকা) সিস্টেম
+        // ==========================================
+        let selectedTestPaperYear = '২০২৫';
+
+        const topMadrasahs = [
+            'দারুন্নাজাত সিদ্দিকিয়া কামিল মাদরাসা',
+            'তামীরুল মিল্লাত কামিল মাদরাসা, ঢাকা',
+            'তামীরুল মিল্লাত কামিল মাদরাসা, টঙ্গী',
+            'সরকারি মাদরাসা-ই-আলিয়া, ঢাকা',
+            'ছারছীনা দারুসসুন্নাত কামিল মাদরাসা',
+            'কাদেরিয়া তৈয়্যেবিয়া কামিল মাদরাসা',
+            'জামেয়া আহমদিয়া সুন্নিয়া কামিল মাদরাসা',
+            'কাগতিয়া এশাতুল উলুম কামিল মাদরাসা'
+        ];
+
+        const topColleges = [
+            'নটর ডেম কলেজ, ঢাকা',
+            'হলিক্রস কলেজ, ঢাকা',
+            'ভিকারুননিসা নূন স্কুল অ্যান্ড কলেজ',
+            'রাজউক উত্তরা মডেল কলেজ',
+            'আদমজী ক্যান্টনমেন্ট কলেজ',
+            'ঢাকা কলেজ',
+            'আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল',
+            'সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়'
+        ];
+
+        function openTestPaperBank() {
+            const foundSub = subjects.find(s => s.id === currentHubSubjectId);
+            document.getElementById('testPaperBreadcrumb').innerText = `হোম > ${foundSub ? foundSub.name : currentHubSubjectId} > টেস্ট পেপার`;
+            document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById('sec-test-paper').classList.remove('hidden');
+            pushNavState({ page: 'testpaper', subId: currentHubSubjectId }, '#testpaper-' + currentHubSubjectId);
+            renderTestPaperInstitutes();
+        }
+
+        function selectTestPaperYear(year, btn) {
+            selectedTestPaperYear = year;
+            document.querySelectorAll('.tpyear-btn').forEach(b => {
+                b.classList.remove('bg-purple-600', 'text-white', 'font-bold');
+                b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200', 'font-semibold');
+            });
+            btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200', 'font-semibold');
+            btn.classList.add('bg-purple-600', 'text-white', 'font-bold');
+            renderTestPaperInstitutes();
+        }
+
+        function renderTestPaperInstitutes() {
+            const grid = document.getElementById('testPaperInstitutesGrid');
+            grid.innerHTML = '';
+            const list = madrasahOnlySubjects.includes(currentHubSubjectId) ? topMadrasahs : topColleges;
+
+            list.forEach(inst => {
+                const tagKeyword = `${inst} ${selectedTestPaperYear}`;
+                const count = mcqData.filter(q => q.subject === currentHubSubjectId && q.tag && q.tag.includes(tagKeyword)).length;
+
+                grid.innerHTML += `
+                    <div onclick="openTestPaperModal('${inst}')" class="bg-white p-4 rounded-2xl border border-slate-200 hover:border-purple-500 shadow-sm cursor-pointer flex items-center justify-between group transition">
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm group-hover:text-purple-600">${inst}</h4>
+                            <span class="inline-block mt-1 text-[11px] font-medium ${count > 0 ? 'text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded' : 'text-slate-400'}">
+                                ${count > 0 ? count + 'টি প্রশ্ন আছে' : selectedTestPaperYear + ' সাল'}
+                            </span>
+                        </div>
+                        <i class="fas fa-chevron-right text-xs text-slate-400 group-hover:text-purple-600"></i>
+                    </div>
+                `;
+            });
+        }
+
+        function openTestPaperModal(instName) {
+            selectedBoardName = instName;
+            selectedBoardYear = selectedTestPaperYear;
+            openQuestionTypeModal(instName);
+        }
+
+        // ==========================================
+        // এডমিশন হাব (বিশ্ববিদ্যালয় -> সাল -> ইউনিট -> প্রশ্ন)
+        // ==========================================
+        let admStep = 1;
+        let selectedUniversity = '';
+        let selectedAdmYear = '';
+
+        const universitiesList = [
+            { name: 'ঢাকা বিশ্ববিদ্যালয় (DU)', units: ['ক ইউনিট (বিজ্ঞান)', 'খ ইউনিট (কলা ও মানবিক)', 'গ ইউনিট (ব্যবসায়)', 'ঘ ইউনিট (সমন্বিত)'] },
+            { name: 'ইসলামী বিশ্ববিদ্যালয় (IU)', units: ['A ইউনিট (ধর্মতত্ত্ব)', 'B ইউনিট (মানবিক)', 'C ইউনিট (বিজ্ঞান)'] },
+            { name: 'রাজশাহী বিশ্ববিদ্যালয় (RU)', units: ['A ইউনিট (মানবিক)', 'B ইউনিট (বাণিজ্য)', 'C ইউনিট (বিজ্ঞান)'] },
+            { name: 'চট্টগ্রাম বিশ্ববিদ্যালয় (CU)', units: ['A ইউনিট (বিজ্ঞান)', 'B ইউনিট (কলা ও মানবিক)', 'C ইউনিট (ব্যবসায়)', 'D ইউনিট (সমাজবিজ্ঞান)'] },
+            { name: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয় (JU)', units: ['A ইউনিট', 'B ইউনিট', 'C ইউনিট', 'F ইউনিট (আইন)'] },
+            { name: 'গুচ্ছ (GST) বিশ্ববিদ্যালয়', units: ['A ইউনিট (বিজ্ঞান)', 'B ইউনিট (মানবিক)', 'C ইউনিট (বাণিজ্য)'] },
+            { name: 'ইসলামী আরবি বিশ্ববিদ্যালয় (IAU)', units: ['ফাজিল (অনার্স) ভর্তি পরীক্ষা'] },
+            { name: 'মেডিকেল ও ডেন্টাল', units: ['MBBS ভর্তি পরীক্ষা', 'BDS ভর্তি পরীক্ষা'] }
+        ];
+
+        const admYearsList = ['২০২৪-২৫', '২০২৩-২৪', '২০২২-২৩', '২০২১-২২', '২০২০-২১', '২০১৯-২০'];
+
+        const origFilterSubjects = filterSubjects;
+        filterSubjects = function(cat) {
+            if (cat === 'admission') {
+                openAdmissionHub();
+                return;
+            }
+            origFilterSubjects(cat);
+        };
+
+        function openAdmissionHub() {
+            admStep = 1;
+            document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById('sec-admission-hub').classList.remove('hidden');
+            pushNavState({ page: 'admission' }, '#admission');
+            renderAdmissionStep();
+        }
+
+        function handleAdmissionBack() {
+            if (admStep > 1) {
+                admStep--;
+                renderAdmissionStep();
+            } else {
+                switchTab('home');
+            }
+        }
+
+        function renderAdmissionStep() {
+            const uGrid = document.getElementById('admUniversitiesGrid');
+            const yGrid = document.getElementById('admYearsGrid');
+            const uUnitGrid = document.getElementById('admUnitsGrid');
+
+            uGrid.classList.add('hidden');
+            yGrid.classList.add('hidden');
+            uUnitGrid.classList.add('hidden');
+
+            if (admStep === 1) {
+                document.getElementById('admHeaderTitle').innerText = 'ভর্তি পরীক্ষার প্রশ্নব্যাংক';
+                document.getElementById('admBreadcrumb').innerText = 'বিশ্ববিদ্যালয় নির্বাচন করুন';
+                uGrid.classList.remove('hidden');
+                uGrid.innerHTML = '';
+                universitiesList.forEach(u => {
+                    uGrid.innerHTML += `
+                        <div onclick="selectAdmUniversity('${u.name}')" class="bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-sm cursor-pointer flex items-center justify-between group transition">
+                            <h4 class="font-bold text-slate-800 text-sm sm:text-base group-hover:text-emerald-600">${u.name}</h4>
+                            <i class="fas fa-chevron-right text-xs text-slate-400 group-hover:text-emerald-600"></i>
+                        </div>
+                    `;
+                });
+            } else if (admStep === 2) {
+                document.getElementById('admHeaderTitle').innerText = selectedUniversity;
+                document.getElementById('admBreadcrumb').innerText = 'সেশন / সাল নির্বাচন করুন';
+                yGrid.classList.remove('hidden');
+                yGrid.innerHTML = '';
+                admYearsList.forEach(yr => {
+                    yGrid.innerHTML += `
+                        <div onclick="selectAdmYear('${yr}')" class="bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-sm cursor-pointer flex items-center justify-between group transition">
+                            <h4 class="font-bold text-slate-800 text-base group-hover:text-emerald-600">${yr}</h4>
+                            <i class="fas fa-chevron-right text-xs text-slate-400 group-hover:text-emerald-600"></i>
+                        </div>
+                    `;
+                });
+            } else if (admStep === 3) {
+                document.getElementById('admHeaderTitle').innerText = `${selectedUniversity} (${selectedAdmYear})`;
+                document.getElementById('admBreadcrumb').innerText = 'ইউনিট নির্বাচন করুন';
+                uUnitGrid.classList.remove('hidden');
+                uUnitGrid.innerHTML = '';
+                const uniObj = universitiesList.find(u => u.name === selectedUniversity);
+                (uniObj ? uniObj.units : ['ক ইউনিট']).forEach(unit => {
+                    uUnitGrid.innerHTML += `
+                        <div onclick="launchAdmissionQuestions('${unit}')" class="bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-sm cursor-pointer flex items-center justify-between group transition">
+                            <h4 class="font-bold text-slate-800 text-sm sm:text-base group-hover:text-emerald-600">${unit}</h4>
+                            <i class="fas fa-chevron-right text-xs text-slate-400 group-hover:text-emerald-600"></i>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        function selectAdmUniversity(uniName) {
+            selectedUniversity = uniName;
+            admStep = 2;
+            renderAdmissionStep();
+        }
+
+        function selectAdmYear(yr) {
+            selectedAdmYear = yr;
+            admStep = 3;
+            renderAdmissionStep();
+        }
+
+        function launchAdmissionQuestions(unitName) {
+            const tagKeyword = `${selectedUniversity} ${selectedAdmYear} ${unitName}`;
+            const filteredAdm = mcqData.filter(q => q.tag && (q.tag.includes(tagKeyword) || q.tag.includes(selectedUniversity)));
+
+            switchTab('practice');
+            document.getElementById('practiceSubjectTitle').innerText = `${selectedUniversity} (${selectedAdmYear}) - ${unitName}`;
+            const container = document.getElementById('questionsContainer');
+
+            if (filteredAdm.length === 0) {
+                container.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center space-y-3"><p class="font-bold text-slate-800">${selectedUniversity} (${selectedAdmYear}) - ${unitName}</p><p class="text-sm text-slate-500">এই ইউনিটের প্রশ্নসমূহ শীঘ্রই অ্যাডমিন প্যানেল থেকে যুক্ত করা হবে।</p><button onclick="openAdmissionHub()" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold">&larr; অন্য ইউনিট বা বিশ্ববিদ্যালয় দেখুন</button></div>`;
+                return;
+            }
+            currentFilter = 'GK';
+            renderQuestions();
+        }
 
     </script>
         <!-- Mobile App-Style Bottom Navigation Bar -->
