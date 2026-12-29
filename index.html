@@ -2514,18 +2514,7 @@
             }
         })();
 
-        // ==========================================
-        // ২. পেজ রিফ্রেশ ও ধাপে ধাপে Back বাটন নেভিগেশন সিস্টেম
-        // ==========================================
-        let isRestoringNav = false;
-
-        function saveNavRoute(routeObj, hashStr) {
-            if (isRestoringNav) return;
-            try {
-                sessionStorage.setItem('dasl_last_route', JSON.stringify(routeObj));
-                window.history.pushState(routeObj, '', hashStr);
-            } catch (e) {}
-        }
+   
 
             // ==========================================
         // চূড়ান্ত ক্লিন নেভিগেশন ও সুপার-ফাস্ট লোডিং সিস্টেম
