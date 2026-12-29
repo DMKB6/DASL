@@ -703,6 +703,23 @@
                                 <i class="fas fa-cloud-upload-alt mr-1"></i> সবগুলো প্রশ্ন একসাথে সেভ করুন
                             </button>
                         </div>
+                        <!-- ১ ক্লিকে নির্দিষ্ট বিষয়ের সব প্রশ্ন ডিলিট করার অপশন -->
+                        <div class="mt-6 pt-5 border-t border-slate-200 bg-rose-50/50 p-4 rounded-xl">
+                            <h4 class="text-sm font-bold text-rose-700 mb-2">
+                                <i class="fas fa-trash-alt mr-1"></i> এক ক্লিকে নির্দিষ্ট বিষয়ের সব প্রশ্ন মুছুন
+                            </h4>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <select id="deleteSubjectSelect" class="border border-rose-200 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Bangla1">বাংলা ১ম পত্র (সব মুছুন)</option>
+                                    <option value="ICT">তথ্য ও যোগাযোগ প্রযুক্তি (সব মুছুন)</option>
+                                    <option value="Quran">কুরআন মাজিদ (সব মুছুন)</option>
+                                    <option value="Hadith">হাদীস ও উসূলুল হাদীস (সব মুছুন)</option>
+                                </select>
+                                <button type="button" onclick="deleteSubjectQuestions()" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold px-4 py-2 rounded-lg text-sm transition">
+                                    এক ক্লিকে সব ডিলিট করুন
+                                </button>
+                            </div>
+                        </div>
 
                     </div>
                                         <!-- Manage / Delete Uploaded Questions -->
@@ -1774,6 +1791,29 @@
                     </div>
                 `;
             });
+        }
+        // এক ক্লিকে নির্দিষ্ট বিষয়ের সব প্রশ্ন Firebase থেকে মুছে ফেলার ফাংশন
+        function deleteSubjectQuestions() {
+            const subId = document.getElementById('deleteSubjectSelect').value;
+            const toDelete = mcqData.filter(q => q.subject === subId);
+
+            if (toDelete.length === 0) {
+                alert('এই বিষয়ে কোনো প্রশ্ন পাওয়া যায়নি!');
+                return;
+            }
+
+            if (!confirm(`আপনি কি নিশ্চিত যে ${subId} বিষয়ের সবগুলো (${toDelete.length}টি) প্রশ্ন একসাথে মুছে ফেলতে চান?`)) {
+                return;
+            }
+
+            const updates = {};
+            toDelete.forEach(q => {
+                updates['mcqs/' + q.id] = null;
+            });
+
+            db.ref().update(updates)
+                .then(() => alert(`সফলভাবে ${toDelete.length}টি প্রশ্ন মুছে ফেলা হয়েছে!`))
+                .catch(err => alert('সমস্যা হয়েছে: ' + err.message));
         }
 
     </script>
