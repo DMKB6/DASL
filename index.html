@@ -2349,34 +2349,111 @@
                 }
             }
 
-            // ৩. সৃজনশীল (CQ) প্রশ্ন ও উত্তর রেন্ডার (chapCqContainer)
-            const cqArea = document.getElementById('chapCqContainer');
-            if (cqArea) {
-                const chapCqs = cqData.filter(c => c.subject === currentHubSubjectId && c.chapter === chapName);
-                if (chapCqs.length === 0) {
-                    cqArea.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">"${escapeHTML(chapName)}" অধ্যায়ের সৃজনশীল (CQ) প্রশ্ন শীঘ্রই যুক্ত করা হবে।</div>`;
-                } else {
-                    let cqHtml = `<div class="space-y-5">`;
-                    chapCqs.forEach((c, idx) => {
-                        const subQs = [
-                            { key: 'ক', q: c.qA, a: c.aA },
-                            { key: 'খ', q: c.qB, a: c.aB },
-                            { key: 'গ', q: c.qC, a: c.aC },
-                            { key: 'ঘ', q: c.qD, a: c.aD }
-                        ];
-                        let subQHtml = '';
-                        subQs.forEach((sq, sIdx) => {
-                            const ansId = `cq-ans-${c.id}-${sIdx}`;
-                            subQHtml += `<div class="border border-slate-200 rounded-xl overflow-hidden bg-white"><button type="button" onclick="document.getElementById('${ansId}').classList.toggle('hidden')" class="w-full text-left p-3.5 hover:bg-slate-50 transition flex items-start justify-between gap-3"><div class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-md bg-blue-50 text-blue-600 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${sq.key}</span><span class="font-semibold text-slate-800 text-sm leading-relaxed">${escapeHTML(sq.q)}</span></div><i class="fas fa-chevron-down text-xs text-slate-400 mt-1.5"></i></button><div id="${ansId}" class="hidden bg-emerald-50/70 border-t border-emerald-100 p-4 text-sm text-slate-700 space-y-1.5"><div class="font-bold text-emerald-700 text-xs flex items-center gap-1"><i class="fas fa-check"></i> উত্তর</div><div class="leading-relaxed">${escapeHTML(sq.a).replace(/\n/g, '<br>')}</div></div></div>`;
-                        });
-
-                        cqHtml += `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4"><div class="flex items-center gap-2.5 flex-wrap"><span class="bg-blue-100 text-blue-700 font-bold text-xs px-2.5 py-1 rounded-md">প্রশ্ন ${idx + 1}</span><span class="text-xs font-medium text-slate-500">${escapeHTML(c.source)}</span></div><div class="bg-slate-50 border-l-4 border-blue-500 p-4 rounded-r-xl text-sm text-slate-700 leading-relaxed"><span class="block text-xs font-bold text-blue-700 mb-1">উদ্দীপক</span>${escapeHTML(c.stem).replace(/\n/g, '<br>')}</div><div class="space-y-2.5">${subQHtml}</div></div>`;
-                    });
-                    cqHtml += `</div>`;
-                    cqArea.innerHTML = cqHtml;
-                }
-            }
+                      // ৩. হুবহু চর্চা অ্যাপের মতো সৃজনশীল (CQ) সিস্টেম (জ্ঞান ও অনুধাবন + পূর্ণাঙ্গ প্রশ্ন + ফিল্টার)
+            renderAdvancedCqSection();
         }
+
+        let cqSubTabMode = 'knowledge';
+        let cqSourceFilter = 'all';
+        let cqYearFilter = 'all';
+        let cqTopicFilter = 'all';
+
+        function setCqSubTab(mode) {
+            cqSubTabMode = mode;
+            renderAdvancedCqSection();
+        }
+
+        function setCqSourceFilter(src) {
+            cqSourceFilter = src;
+            renderAdvancedCqSection();
+        }
+
+        function setCqYearFilter(yr) {
+            cqYearFilter = yr;
+            renderAdvancedCqSection();
+        }
+
+        function setCqTopicFilter(tp) {
+            cqTopicFilter = tp;
+            renderAdvancedCqSection();
+        }
+
+        function renderAdvancedCqSection() {
+            const cqArea = document.getElementById('chapCqContainer');
+            if (!cqArea) return;
+
+            const chapName = currentOpenedChapterName;
+            const allChapCqs = cqData.filter(c => c.subject === currentHubSubjectId && c.chapter === chapName);
+
+            if (allChapCqs.length === 0) {
+                cqArea.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">"${escapeHTML(chapName)}" অধ্যায়ের সৃজনশীল (CQ) প্রশ্ন শীঘ্রই যুক্ত করা হবে।</div>`;
+                return;
+            }
+
+            const filteredCqs = allChapCqs.filter(c => {
+                const srcText = (c.source || '').toLowerCase();
+                if (cqSourceFilter === 'college' && !srcText.includes('কলেজ') && !srcText.includes('college')) return false;
+                if (cqSourceFilter === 'board' && !srcText.includes('বোর্ড') && !srcText.includes('board')) return false;
+                if (cqSourceFilter === 'madrasah' && !srcText.includes('মাদরাসা') && !srcText.includes('মাদ্রাসা') && !srcText.includes('আলিম')) return false;
+                if (cqYearFilter !== 'all' && !srcText.includes(cqYearFilter)) return false;
+                if (cqTopicFilter !== 'all' && !srcText.includes(cqTopicFilter)) return false;
+                return true;
+            });
+
+            const totalCount = cqSubTabMode === 'knowledge' ? filteredCqs.length * 2 : filteredCqs.length;
+
+            let html = `<div class="space-y-4">`;
+            html += `<div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-500">মোট ${totalCount}টি প্রশ্ন</span><span class="text-[11px] bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-0.5 rounded-full font-semibold">${cqSubTabMode === 'knowledge' ? 'ক/খ জ্ঞান ও অনুধাবন' : 'পূর্ণাঙ্গ সৃজনশীল (CQ)'}</span></div>`;
+            html += `<div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl border border-slate-200"><button type="button" onclick="setCqSubTab('knowledge')" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition ${cqSubTabMode === 'knowledge' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-800'}">জ্ঞান ও অনুধাবন</button><button type="button" onclick="setCqSubTab('full')" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition ${cqSubTabMode === 'full' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-800'}">পূর্ণাঙ্গ প্রশ্ন</button></div>`;
+            html += `<div class="flex items-center gap-2 overflow-x-auto pb-1">`;
+            html += `<button type="button" onclick="setCqSourceFilter('all')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${cqSourceFilter === 'all' ? 'bg-blue-50 text-blue-600 border-blue-500' : 'bg-white text-slate-600 border-slate-200'}">সব প্রশ্ন</button>`;
+            html += `<button type="button" onclick="setCqSourceFilter('college')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${cqSourceFilter === 'college' ? 'bg-blue-50 text-blue-600 border-blue-500' : 'bg-white text-slate-600 border-slate-200'}">কলেজের প্রশ্ন</button>`;
+            html += `<button type="button" onclick="setCqSourceFilter('board')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${cqSourceFilter === 'board' ? 'bg-blue-50 text-blue-600 border-blue-500' : 'bg-white text-slate-600 border-slate-200'}">বোর্ডের প্রশ্ন</button>`;
+            html += `<button type="button" onclick="setCqSourceFilter('madrasah')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${cqSourceFilter === 'madrasah' ? 'bg-blue-50 text-blue-600 border-blue-500' : 'bg-white text-slate-600 border-slate-200'}">মাদরাসার প্রশ্ন</button>`;
+            html += `<select onchange="setCqTopicFilter(this.value)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 outline-none"><option value="all" ${cqTopicFilter === 'all' ? 'selected' : ''}>সব টপিক</option><option value="যৌতুক" ${cqTopicFilter === 'যৌতুক' ? 'selected' : ''}>যৌতুক ও প্রতিবাদ</option><option value="আত্মমর্যাদা" ${cqTopicFilter === 'আত্মমর্যাদা' ? 'selected' : ''}>আত্মমর্যাদাবোধ</option><option value="ব্যক্তিত্ব" ${cqTopicFilter === 'ব্যক্তিত্ব' ? 'selected' : ''}>ব্যক্তিত্বহীনতা</option></select>`;
+            html += `<select onchange="setCqYearFilter(this.value)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 outline-none"><option value="all" ${cqYearFilter === 'all' ? 'selected' : ''}>সব সাল</option><option value="২০২৬" ${cqYearFilter === '২০২৬' ? 'selected' : ''}>২০২৬</option><option value="২০২৫" ${cqYearFilter === '২০২৫' ? 'selected' : ''}>২০২৫</option><option value="২০২৪" ${cqYearFilter === '২০২৪' ? 'selected' : ''}>২০২৪</option><option value="২০২৩" ${cqYearFilter === '২০২৩' ? 'selected' : ''}>২০২৩</option><option value="২০২২" ${cqYearFilter === '২০২২' ? 'selected' : ''}>২০২২</option></select>`;
+            html += `</div>`;
+
+            if (filteredCqs.length === 0) {
+                html += `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">এই ফিল্টারে এখনো কোনো প্রশ্ন যুক্ত করা হয়নি।</div></div>`;
+                cqArea.innerHTML = html;
+                return;
+            }
+
+            if (cqSubTabMode === 'knowledge') {
+                let kCount = 0;
+                filteredCqs.forEach(c => {
+                    const items = [
+                        { key: 'ক', q: c.qA, a: c.aA },
+                        { key: 'খ', q: c.qB, a: c.aB }
+                    ];
+                    items.forEach((sq, sIdx) => {
+                        kCount++;
+                        const ansId = `kn-ans-${c.id}-${sIdx}`;
+                        html += `<div class="bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3"><div class="flex items-center gap-2"><span class="bg-blue-50 text-blue-600 font-bold text-xs px-2.5 py-0.5 rounded">প্রশ্ন ${kCount}</span><span class="text-xs text-slate-500 font-medium">${escapeHTML(c.source)}</span></div><div class="border border-emerald-200 rounded-xl overflow-hidden"><button type="button" onclick="document.getElementById('${ansId}').classList.toggle('hidden')" class="w-full text-left p-3.5 bg-emerald-50/40 hover:bg-emerald-50 transition flex items-start justify-between gap-3"><div class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-md bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${sq.key}</span><span class="font-bold text-slate-800 text-sm leading-relaxed">${escapeHTML(sq.q)}</span></div><i class="fas fa-chevron-down text-xs text-slate-400 mt-1.5 shrink-0"></i></button><div id="${ansId}" class="hidden bg-white border-t border-emerald-200 p-4 text-sm text-slate-700 space-y-1.5"><div class="font-bold text-emerald-700 text-xs flex items-center gap-1"><i class="fas fa-check"></i> উত্তর</div><div class="leading-relaxed text-slate-800">${escapeHTML(sq.a).replace(/\n/g, '<br>')}</div></div></div></div>`;
+                    });
+                });
+            } else {
+                filteredCqs.forEach((c, idx) => {
+                    const subQs = [
+                        { key: 'ক', q: c.qA, a: c.aA },
+                        { key: 'খ', q: c.qB, a: c.aB },
+                        { key: 'গ', q: c.qC, a: c.aC },
+                        { key: 'ঘ', q: c.qD, a: c.aD }
+                    ];
+                    let subQHtml = '';
+                    subQs.forEach((sq, sIdx) => {
+                        const ansId = `cq-ans-${c.id}-${sIdx}`;
+                        subQHtml += `<div class="border border-slate-200 rounded-xl overflow-hidden bg-white"><button type="button" onclick="document.getElementById('${ansId}').classList.toggle('hidden')" class="w-full text-left p-3.5 hover:bg-slate-50 transition flex items-start justify-between gap-3"><div class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-md bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${sq.key}</span><span class="font-semibold text-slate-800 text-sm leading-relaxed">${escapeHTML(sq.q)}</span></div><i class="fas fa-chevron-down text-xs text-slate-400 mt-1.5 shrink-0"></i></button><div id="${ansId}" class="hidden bg-emerald-50/70 border-t border-emerald-100 p-4 text-sm text-slate-700 space-y-1.5"><div class="font-bold text-emerald-700 text-xs flex items-center gap-1"><i class="fas fa-check"></i> উত্তর</div><div class="leading-relaxed text-slate-800">${escapeHTML(sq.a).replace(/\n/g, '<br>')}</div></div></div>`;
+                    });
+                    html += `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4"><div class="flex items-center gap-2.5 flex-wrap"><span class="bg-blue-50 text-blue-600 font-bold text-xs px-2.5 py-1 rounded-md">প্রশ্ন ${idx + 1}</span><span class="text-xs font-medium text-slate-500">${escapeHTML(c.source)}</span></div><div class="bg-slate-50 border-l-4 border-blue-500 p-4 rounded-r-xl text-sm text-slate-700 leading-relaxed"><span class="block text-xs font-bold text-blue-700 mb-1">উদ্দীপক</span>${escapeHTML(c.stem).replace(/\n/g, '<br>')}</div><div class="space-y-2.5">${subQHtml}</div></div>`;
+                });
+            }
+
+            html += `</div>`;
+            cqArea.innerHTML = html;
+        }
+
 
 
     </script>
