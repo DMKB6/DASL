@@ -784,6 +784,48 @@
                                 </button>
                             </div>
                         </div>
+                        <!-- অধ্যায়ের ব্যাখ্যা ও সৃজনশীল (CQ) প্রশ্ন আপলোড সেকশন -->
+                        <div class="mt-6 pt-5 border-t border-slate-200 space-y-4">
+                            <h4 class="text-sm font-bold text-indigo-700">
+                                <i class="fas fa-book-open mr-1"></i> অধ্যায়ের ব্যাখ্যা ও সৃজনশীল (CQ) আপলোড
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <select id="cqSubjectSelect" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                    <option value="Bangla1">বাংলা ১ম পত্র</option>
+                                    <option value="Bangla2">বাংলা ২য় পত্র</option>
+                                    <option value="ICT">তথ্য ও যোগাযোগ প্রযুক্তি</option>
+                                    <option value="Quran">কুরআন মাজিদ</option>
+                                    <option value="Hadith">হাদীস ও উসূলুল হাদীস</option>
+                                    <option value="Fiqh1">আল ফিকহ ১ম পত্র</option>
+                                    <option value="Fiqh2">আল ফিকহ ২য় পত্র</option>
+                                    <option value="Arabic1">আরবি ১ম পত্র</option>
+                                    <option value="Arabic2">আরবি ২য় পত্র</option>
+                                    <option value="IslamicHistory">ইসলামের ইতিহাস</option>
+                                    <option value="Balagat">বালাগাত ও মানতিক</option>
+                                    <option value="Civics1">পৌরনীতি ১ম পত্র</option>
+                                    <option value="Civics2">পৌরনীতি ২য় পত্র</option>
+                                </select>
+                                <input type="text" id="cqChapterName" placeholder="অধ্যায়ের নাম (যেমন: অপরিচিতা)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                            </div>
+
+                            <!-- অধ্যায়ের ব্যাখ্যা আপলোড -->
+                            <div class="bg-indigo-50/50 p-3.5 rounded-xl border border-indigo-100 space-y-2">
+                                <label class="block text-xs font-bold text-indigo-800">অধ্যায়ের পূর্ণাঙ্গ ব্যাখ্যা / নোট লিখুন:</label>
+                                <textarea id="chapterNoteInput" rows="3" placeholder="এখানে অধ্যায়ের মূলভাব, চরিত্র ও গুরুত্বপূর্ণ তথ্য পেস্ট করুন..." class="w-full border border-indigo-200 rounded-lg p-2.5 text-sm"></textarea>
+                                <button type="button" onclick="uploadChapterNote()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded-lg text-xs transition">
+                                    অধ্যায়ের ব্যাখ্যা সেভ করুন
+                                </button>
+                            </div>
+
+                            <!-- সৃজনশীল (CQ) বাল্ক আপলোড -->
+                            <div class="bg-teal-50/50 p-3.5 rounded-xl border border-teal-100 space-y-2">
+                                <label class="block text-xs font-bold text-teal-800">সৃজনশীল (CQ) প্রশ্ন ও উত্তর আপলোড (ফরম্যাট: বোর্ড/কলেজ | উদ্দীপক | ক প্রশ্ন | ক উত্তর | খ প্রশ্ন | খ উত্তর | গ প্রশ্ন | গ উত্তর | ঘ প্রশ্ন | ঘ উত্তর):</label>
+                                <textarea id="bulkCqInput" rows="4" placeholder="প্রতি লাইনে ১টি করে সৃজনশীল প্রশ্ন পেস্ট করুন..." class="w-full border border-teal-200 rounded-lg p-2.5 text-xs font-mono"></textarea>
+                                <button type="button" onclick="uploadBulkCQs()" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-4 py-2 rounded-lg text-xs transition">
+                                    সবগুলো CQ আপলোড করুন
+                                </button>
+                            </div>
+                        </div>
 
                     </div>
                                         <!-- Manage / Delete Uploaded Questions -->
@@ -2181,6 +2223,151 @@
             }
             currentFilter = 'GK';
             renderQuestions();
+        }
+        // ==========================================
+        // অধ্যায়ের ব্যাখ্যা, অধ্যায়ভিত্তিক MCQ ও সৃজনশীল (CQ) সিস্টেম
+        // ==========================================
+        let chapterNotesData = {};
+        let cqData = [];
+        let currentOpenedChapterName = '';
+
+        if (typeof db !== 'undefined') {
+            db.ref('chapterNotes').on('value', snap => {
+                chapterNotesData = snap.val() || {};
+                if (currentOpenedChapterName) renderChapterDetailsContent();
+            });
+            db.ref('cqs').on('value', snap => {
+                const val = snap.val();
+                cqData = val ? Object.keys(val).map(k => ({ id: k, ...val[k] })).reverse() : [];
+                if (currentOpenedChapterName) renderChapterDetailsContent();
+            });
+        }
+
+        function uploadChapterNote() {
+            const sub = document.getElementById('cqSubjectSelect').value;
+            const chap = document.getElementById('cqChapterName').value.trim();
+            const note = document.getElementById('chapterNoteInput').value.trim();
+            if (!chap || !note) { alert('অধ্যায়ের নাম এবং ব্যাখ্যা লিখুন!'); return; }
+
+            const key = `${sub}_${chap}`.replace(/[.#$\[\]\/]/g, '_');
+            db.ref('chapterNotes/' + key).set({ subject: sub, chapter: chap, note: note })
+                .then(() => {
+                    alert(`"${chap}" অধ্যায়ের ব্যাখ্যা সফলভাবে সেভ হয়েছে!`);
+                    document.getElementById('chapterNoteInput').value = '';
+                })
+                .catch(err => alert('সমস্যা হয়েছে: ' + err.message));
+        }
+
+        function uploadBulkCQs() {
+            const sub = document.getElementById('cqSubjectSelect').value;
+            const chap = document.getElementById('cqChapterName').value.trim();
+            const raw = document.getElementById('bulkCqInput').value.trim();
+            if (!chap || !raw) { alert('অধ্যায়ের নাম এবং CQ প্রশ্নগুলো দিন!'); return; }
+
+            const lines = raw.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+            const updates = {};
+            let count = 0;
+
+            lines.forEach(line => {
+                const p = line.split('|').map(x => x.trim());
+                if (p.length >= 10) {
+                    const newKey = db.ref('cqs').push().key;
+                    updates['cqs/' + newKey] = {
+                        subject: sub,
+                        chapter: chap,
+                        source: p[0],
+                        stem: p[1],
+                        qA: p[2], aA: p[3],
+                        qB: p[4], aB: p[5],
+                        qC: p[6], aC: p[7],
+                        qD: p[8], aD: p[9]
+                    };
+                    count++;
+                }
+            });
+
+            if (count === 0) { alert('ফরম্যাট সঠিক হয়নি! ১০টি অংশ (|) দিয়ে আলাদা থাকতে হবে।'); return; }
+            db.ref().update(updates)
+                .then(() => {
+                    alert(`সফলভাবে ${count}টি সৃজনশীল (CQ) প্রশ্ন আপলোড হয়েছে!`);
+                    document.getElementById('bulkCqInput').value = '';
+                })
+                .catch(err => alert('সমস্যা হয়েছে: ' + err.message));
+        }
+
+        const origOpenChapterDetail = typeof openChapterDetail === 'function' ? openChapterDetail : null;
+        openChapterDetail = function(chapName, chapCat) {
+            currentOpenedChapterName = chapName;
+            if (origOpenChapterDetail) origOpenChapterDetail(chapName, chapCat);
+            renderChapterDetailsContent();
+        };
+
+        function renderChapterDetailsContent() {
+            const chapName = currentOpenedChapterName;
+            if (!chapName) return;
+
+            const noteKey = `${currentHubSubjectId}_${chapName}`.replace(/[.#$\[\]\/]/g, '_');
+            const noteObj = chapterNotesData[noteKey];
+            const expArea = document.getElementById('chapContent-explanation');
+            if (expArea) {
+                if (noteObj && noteObj.note) {
+                    const formattedNote = escapeHTML(noteObj.note).replace(/\n/g, '<br>');
+                    expArea.innerHTML = `<div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3"><h3 class="font-bold text-slate-800 text-lg border-b border-slate-100 pb-2"><i class="fas fa-book-reader text-emerald-600 mr-1.5"></i> ${escapeHTML(chapName)} — বিস্তারিত আলোচনা ও ব্যাখ্যা</h3><div class="text-slate-700 text-sm md:text-base leading-relaxed space-y-2">${formattedNote}</div></div>`;
+                } else {
+                    expArea.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">"${escapeHTML(chapName)}" অধ্যায়ের বিস্তারিত ব্যাখ্যা শীঘ্রই যুক্ত করা হবে।</div>`;
+                }
+            }
+
+            const mcqArea = document.getElementById('chapContent-mcq');
+            if (mcqArea) {
+                const chapMcqs = mcqData.filter(q =>
+                    q.subject === currentHubSubjectId &&
+                    ((q.tag && q.tag.includes(chapName)) || (q.chapter && q.chapter === chapName))
+                );
+
+                if (chapMcqs.length === 0) {
+                    mcqArea.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">"${escapeHTML(chapName)}" অধ্যায়ের নির্ধারিত MCQ প্রশ্ন শীঘ্রই যুক্ত করা হবে।</div>`;
+                } else {
+                    const labels = ['ক', 'খ', 'গ', 'ঘ'];
+                    let mcqHtml = `<div class="space-y-4">`;
+                    chapMcqs.forEach((q, idx) => {
+                        let optsHtml = '';
+                        q.options.forEach((opt, oIdx) => {
+                            optsHtml += `<button onclick="checkAnswer(${q.id}, ${oIdx}, ${q.answer}, this)" class="opt-btn-${q.id} w-full text-left p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-center gap-3 text-sm"><span class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">${labels[oIdx]}</span><span class="flex-1">${escapeHTML(opt)}</span></button>`;
+                        });
+                        mcqHtml += `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4"><div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md">${escapeHTML(q.tag)}</span><span class="text-xs text-slate-400">প্রশ্ন #${idx + 1}</span></div><div>${formatQuestionHTML(q.question)}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optsHtml}</div><div id="exp-${q.id}" class="hidden bg-emerald-50/70 border-l-4 border-emerald-500 p-4 rounded-r-xl text-sm text-slate-700 space-y-1"><p class="font-bold text-emerald-800 text-xs"><i class="fas fa-lightbulb text-amber-500 mr-1"></i> ব্যাখ্যা:</p><p class="leading-relaxed">${escapeHTML(q.explanation)}</p></div></div>`;
+                    });
+                    mcqHtml += `</div>`;
+                    mcqArea.innerHTML = mcqHtml;
+                }
+            }
+
+            const cqArea = document.getElementById('chapContent-cq');
+            if (cqArea) {
+                const chapCqs = cqData.filter(c => c.subject === currentHubSubjectId && c.chapter === chapName);
+                if (chapCqs.length === 0) {
+                    cqArea.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">"${escapeHTML(chapName)}" অধ্যায়ের সৃজনশীল (CQ) প্রশ্ন শীঘ্রই যুক্ত করা হবে।</div>`;
+                } else {
+                    let cqHtml = `<div class="space-y-5">`;
+                    chapCqs.forEach((c, idx) => {
+                        const subQs = [
+                            { key: 'ক', q: c.qA, a: c.aA },
+                            { key: 'খ', q: c.qB, a: c.aB },
+                            { key: 'গ', q: c.qC, a: c.aC },
+                            { key: 'ঘ', q: c.qD, a: c.aD }
+                        ];
+                        let subQHtml = '';
+                        subQs.forEach((sq, sIdx) => {
+                            const ansId = `cq-ans-${c.id}-${sIdx}`;
+                            subQHtml += `<div class="border border-slate-200 rounded-xl overflow-hidden bg-white"><button type="button" onclick="document.getElementById('${ansId}').classList.toggle('hidden')" class="w-full text-left p-3.5 hover:bg-slate-50 transition flex items-start justify-between gap-3"><div class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-md bg-blue-50 text-blue-600 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${sq.key}</span><span class="font-semibold text-slate-800 text-sm leading-relaxed">${escapeHTML(sq.q)}</span></div><i class="fas fa-chevron-down text-xs text-slate-400 mt-1.5"></i></button><div id="${ansId}" class="hidden bg-emerald-50/70 border-t border-emerald-100 p-4 text-sm text-slate-700 space-y-1.5"><div class="font-bold text-emerald-700 text-xs flex items-center gap-1"><i class="fas fa-check"></i> উত্তর</div><div class="leading-relaxed">${escapeHTML(sq.a).replace(/\n/g, '<br>')}</div></div></div>`;
+                        });
+
+                        cqHtml += `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4"><div class="flex items-center gap-2.5 flex-wrap"><span class="bg-blue-100 text-blue-700 font-bold text-xs px-2.5 py-1 rounded-md">প্রশ্ন ${idx + 1}</span><span class="text-xs font-medium text-slate-500">${escapeHTML(c.source)}</span></div><div class="bg-slate-50 border-l-4 border-blue-500 p-4 rounded-r-xl text-sm text-slate-700 leading-relaxed"><span class="block text-xs font-bold text-blue-700 mb-1">উদ্দীপক</span>${escapeHTML(c.stem).replace(/\n/g, '<br>')}</div><div class="space-y-2.5">${subQHtml}</div></div>`;
+                    });
+                    cqHtml += `</div>`;
+                    cqArea.innerHTML = cqHtml;
+                }
+            }
         }
 
     </script>
