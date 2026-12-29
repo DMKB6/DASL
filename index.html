@@ -487,6 +487,20 @@
                                 <i class="fas fa-plus-circle mr-1"></i> প্রশ্ন সেভ করুন
                             </button>
                         </form>
+                                                <!-- Bulk Upload Section -->
+                        <div class="mt-8 pt-6 border-t border-slate-200">
+                            <h4 class="text-base font-bold text-slate-800 mb-1">
+                                <i class="fas fa-bolt text-amber-500 mr-1"></i> একসাথে অনেকগুলো প্রশ্ন আপলোড করুন (Bulk Upload)
+                            </h4>
+                            <p class="text-xs text-slate-500 mb-3">
+                                ফরম্যাট: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-emerald-700">বিষয় | অধ্যায় | ট্যাগ | প্রশ্ন | অপশন ক | অপশন খ | অপশন গ | অপশন ঘ | সঠিক উত্তর (1-4) | ব্যাখ্যা</code>
+                            </p>
+                            <textarea id="bulkMcqInput" rows="6" placeholder="এখানে একসাথে সব প্রশ্ন পেস্ট করুন..." class="w-full border border-slate-300 rounded-xl p-3.5 text-sm font-mono focus:outline-none focus:border-emerald-500"></textarea>
+                            <button type="button" onclick="uploadBulkQuestions()" class="mt-3 bg-slate-800 hover:bg-slate-900 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition">
+                                <i class="fas fa-cloud-upload-alt mr-1"></i> সবগুলো প্রশ্ন একসাথে সেভ করুন
+                            </button>
+                        </div>
+
                     </div>
                                         <!-- Manage / Delete Uploaded Questions -->
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mt-6">
@@ -1215,6 +1229,53 @@
             const activeBtn = document.getElementById(`ctab-${tab}`);
             activeBtn.classList.add('bg-white', 'text-emerald-700', 'shadow-sm');
             activeBtn.classList.remove('text-slate-600');
+        }
+        // একসাথে অনেকগুলো MCQ Firebase-এ আপলোড করার ফাংশন
+        function uploadBulkQuestions() {
+            const rawText = document.getElementById('bulkMcqInput').value.trim();
+            if (!rawText) {
+                alert('দয়া করে আগে প্রশ্নগুলো পেস্ট করুন!');
+                return;
+            }
+
+            const lines = rawText.split('\n');
+            const updates = {};
+            let successCount = 0;
+
+            lines.forEach((line, index) => {
+                if (!line.trim()) return;
+                const parts = line.split('|').map(item => item.trim());
+                
+                if (parts.length >= 9) {
+                    const newId = Date.now() + index;
+                    const correctNum = parseInt(parts[8]) - 1;
+                    
+                    updates['mcqs/' + newId] = {
+                        id: newId,
+                        subject: parts[0],
+                        chapter: parts[1],
+                        tag: parts[2] + ' • ' + parts[1],
+                        question: parts[3],
+                        options: [parts[4], parts[5], parts[6], parts[7]],
+                        answer: (correctNum >= 0 && correctNum <= 3) ? correctNum : 0,
+                        explanation: parts[9] || 'ব্যাখ্যা যুক্ত করা হয়নি।'
+                    };
+                    successCount++;
+                }
+            });
+
+            if (successCount === 0) {
+                alert('ফরম্যাট সঠিক হয়নি! প্রতিটি অংশের মাঝে | চিহ্ন ব্যবহার করুন।');
+                return;
+            }
+
+            db.ref().update(updates)
+                .then(() => {
+                    document.getElementById('bulkMcqInput').value = '';
+                    alert(`অভিনন্দন! একসাথে ${successCount}টি প্রশ্ন সফলভাবে অনলাইন ডেটাবেসে সেভ হয়েছে!`);
+                    switchTab('practice');
+                })
+                .catch((err) => alert('সমস্যা হয়েছে: ' + err.message));
         }
 
     </script>
