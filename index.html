@@ -893,41 +893,69 @@
         }
 
         // Render Practice MCQs
-        function renderQuestions() {
+           let visibleQuestionLimit = 20;
+
+        function loadMoreQuestions() {
+            visibleQuestionLimit += 20;
+            renderQuestions(true);
+        }
+
+        function renderQuestions(keepLimit = false) {
+            if (!keepLimit) visibleQuestionLimit = 20;
             const container = document.getElementById('questionsContainer');
-            container.innerHTML = '';
+            if (!container) return;
+            const showExpToggle = document.getElementById('toggleExplanation');
+            const showExp = showExpToggle ? showExpToggle.checked : false;
 
             const filtered = currentFilter === 'all' ? mcqData : mcqData.filter(q => q.subject === currentFilter);
-            const labels = ['ক', 'খ', 'গ', 'ঘ'];
+            const sliceToShow = filtered.slice(0, visibleQuestionLimit);
 
-            filtered.forEach((q, index) => {
+            if (sliceToShow.length === 0) {
+                container.innerHTML = '<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500">এই বিষয়ে এখনো কোনো প্রশ্ন আপলোড করা হয়নি।</div>';
+                return;
+            }
+
+            const labels = ['ক', 'খ', 'গ', 'ঘ'];
+            let htmlBuffer = '';
+
+            sliceToShow.forEach((q, index) => {
                 let optionsHTML = '';
                 q.options.forEach((opt, optIdx) => {
                     optionsHTML += `
-                        <button onclick="checkAnswer(${q.id}, ${optIdx}, ${q.answer}, this)" class="opt-btn-${q.id} w-full text-left p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-center gap-3 text-sm font-medium">
-                            <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold">${labels[optIdx]}</span>
-                            <span>${escapeHTML(opt)}</span>
+                        <button onclick="checkAnswer(${q.id}, ${optIdx}, ${q.answer}, this)" class="opt-btn-${q.id} w-full text-left p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-center gap-3 text-sm">
+                            <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">${labels[optIdx]}</span>
+                            <span class="flex-1">${escapeHTML(opt)}</span>
                         </button>
                     `;
                 });
 
-                container.innerHTML += `
+                htmlBuffer += `
                     <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">${q.tag}</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">${escapeHTML(q.tag)}</span>
                             <span class="text-xs text-slate-400">প্রশ্ন #${index + 1}</span>
                         </div>
-                        <h4 class="font-bold text-slate-800 text-base">${escapeHTML(q.question)}</h4>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            ${optionsHTML}
-                        </div>
-                        <div id="exp-${q.id}" class="hidden bg-emerald-50/70 border border-emerald-200 p-4 rounded-xl text-sm text-slate-700">
-                            <p class="font-bold text-emerald-700 mb-1"><i class="fas fa-lightbulb text-amber-500 mr-1"></i> ব্যাখ্যা:</p>
-                            <p>${escapeHTML(q.explanation)}</p>
+                        <h4 class="font-bold text-slate-800 text-base">${index + 1}. ${escapeHTML(q.question)}</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optionsHTML}</div>
+                        <div id="exp-${q.id}" class="${showExp ? '' : 'hidden'} bg-emerald-50/70 border-l-4 border-emerald-500 p-4 rounded-r-xl text-sm text-slate-700 space-y-1">
+                            <p class="font-bold text-emerald-800 text-xs"><i class="fas fa-lightbulb text-amber-500 mr-1"></i> ব্যাখ্যা:</p>
+                            <p class="leading-relaxed">${escapeHTML(q.explanation)}</p>
                         </div>
                     </div>
                 `;
             });
+
+            if (filtered.length > visibleQuestionLimit) {
+                htmlBuffer += `
+                    <div class="text-center pt-4">
+                        <button onclick="loadMoreQuestions()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl text-sm shadow-sm transition">
+                            আরও প্রশ্ন দেখুন (${filtered.length - visibleQuestionLimit}টি বাকি)
+                        </button>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = htmlBuffer;
         }
 
         // Check Answer in Practice Mode
@@ -1152,12 +1180,17 @@
         }
     </script>
 
-    <!-- Firebase SDK -->
-    <script>
-        const fbBase = ['www', 'gstatic', 'com/firebasejs/9.23.0'].join('.');
-        document.write('<script src="https://' + fbBase + '/firebase-app-compat.js"><\/script>');
-        document.write('<script src="https://' + fbBase + '/firebase-database-compat.js"><\/script>');
+    <!-- Firebase SDK (Fast Loading) -->
+       <script>
+        ['firebase-app-compat.js', 'firebase-database-compat.js'].forEach(file => {
+            const s = document.createElement('script');
+            s.src = ['https://www', 'gstatic', 'com/firebasejs/9.23.0/' + file].join('.');
+            s.async = false;
+            document.head.appendChild(s);
+        });
     </script>
+
+
 
     <script>
         // আপনার আসল Firebase Configuration
@@ -1691,7 +1724,7 @@
             document.getElementById('subjectSelectFilter').value = currentHubSubjectId;
             document.getElementById('practiceSubjectTitle').innerText = `${subName} - ${selectedBoardName} (${selectedBoardYear})`;
 
-            const container = document.getElementById('mcqContainer');
+            const container = document.getElementById('questionsContainer');
             if (filteredBoardMcqs.length === 0) {
                 container.innerHTML = `
                     <div class="bg-white p-8 rounded-2xl border border-slate-200 text-center space-y-3">
@@ -1723,7 +1756,7 @@
                         </div>
                         <h4 class="font-bold text-slate-800 text-base leading-relaxed">${idx + 1}. ${escapeHTML(q.question)}</h4>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optionsHTML}</div>
-                        <div id="exp-box-${q.id}" class="hidden bg-emerald-50/70 border-l-4 border-emerald-500 p-4 rounded-r-xl text-sm text-slate-700 space-y-1">
+                        <div id="exp-${q.id}" class="hidden bg-emerald-50/70 border-l-4 border-emerald-500 p-4 rounded-r-xl text-sm text-slate-700 space-y-1">
                             <p class="font-bold text-emerald-800 text-xs"><i class="fas fa-lightbulb text-amber-500 mr-1"></i> সঠিক উত্তরের ব্যাখ্যা:</p>
                             <p class="leading-relaxed">${escapeHTML(q.explanation)}</p>
                         </div>
