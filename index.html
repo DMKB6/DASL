@@ -2527,84 +2527,194 @@
             } catch (e) {}
         }
 
-        const _baseSwitchTab = switchTab;
+            // ==========================================
+        // চূড়ান্ত ক্লিন নেভিগেশন ও সুপার-ফাস্ট লোডিং সিস্টেম
+        // ==========================================
+        let isRestoringNav = false;
+        let chapMcqVisibleLimit = 15;
+
+        function saveNavRoute(routeObj, hashStr) {
+            if (isRestoringNav) return;
+            try {
+                sessionStorage.setItem('dasl_last_route', JSON.stringify(routeObj));
+                window.history.pushState(routeObj, '', hashStr);
+            } catch (e) {}
+        }
+
+        // ১. মেইন ট্যাব পরিবর্তন
+        const _cleanSwitchTab = switchTab;
         switchTab = function(tabName) {
-            _baseSwitchTab(tabName);
+            _cleanSwitchTab(tabName);
             saveNavRoute({ type: 'tab', tab: tabName }, '#tab=' + tabName);
         };
 
-        const _baseOpenHub = openSubjectHub;
+        // ২. বিষয় পেজ ওপেন (Subject Hub)
+        const _cleanOpenHub = openSubjectHub;
         openSubjectHub = function(subId) {
-            _baseOpenHub(subId);
+            currentHubSubjectId = subId;
+            _cleanOpenHub(subId);
             saveNavRoute({ type: 'hub', subId: subId }, '#hub=' + subId);
         };
 
-        const _baseOpenBoard = openBoardQuestionBank;
+        // ৩. বোর্ড প্রশ্ন ব্যাংক (ব্যাক বাটনসহ)
+        const _cleanOpenBoard = openBoardQuestionBank;
         openBoardQuestionBank = function() {
-            _baseOpenBoard();
+            _cleanOpenBoard();
             saveNavRoute({ type: 'board', subId: currentHubSubjectId }, '#board=' + currentHubSubjectId);
         };
 
-        const _baseOpenTestPaper = openTestPaperBank;
+        // ৪. টেস্ট পেপার ব্যাংক (ব্যাক বাটনসহ)
+        const _cleanOpenTestPaper = openTestPaperBank;
         openTestPaperBank = function() {
-            _baseOpenTestPaper();
+            _cleanOpenTestPaper();
             saveNavRoute({ type: 'testpaper', subId: currentHubSubjectId }, '#testpaper=' + currentHubSubjectId);
         };
 
-        const _baseOpenChapter = openChapterDetail;
-        openChapterDetail = function(subId, chapIdx) {
-            _baseOpenChapter(subId, chapIdx);
-            saveNavRoute({ type: 'chapter', subId: subId, chapIdx: chapIdx }, `#chapter=${subId}:${chapIdx}`);
-        };
-
-        const _baseOpenAdm = openAdmissionHub;
+        // ৫. এডমিশন ব্যাংক
+        const _cleanOpenAdm = openAdmissionHub;
         openAdmissionHub = function() {
-            _baseOpenAdm();
+            _cleanOpenAdm();
             saveNavRoute({ type: 'admission' }, '#admission');
         };
+
+        // ৬. অধ্যায় বিস্তারিত ওপেন (কোনো ভারী লুপ ছাড়া ইনস্ট্যান্ট ওপেন)
+        openChapterDetail = function(subId, chapIdx) {
+            currentHubSubjectId = subId;
+            chapMcqVisibleLimit = 15;
+
+            const foundSub = subjects.find(s => s.id === subId);
+            const chapters = chaptersDatabase[subId] || [
+                { type: 'অধ্যায় ১', title: (foundSub ? foundSub.name : '') + ' - ১ম অধ্যায়' }
+            ];
+            const chap = chapters[chapIdx];
+            if (!chap) return;
+
+            currentOpenedChapterName = chap.title.trim();
+
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            const detailSec = document.getElementById('chapterDetailView');
+            if (detailSec) detailSec.classList.remove('hidden');
+
+            const titleEl = document.getElementById('chapDetailTitle');
+            const badgeEl = document.getElementById('chapDetailBadge');
+            const subBadgeEl = document.getElementById('chapDetailSubName');
+            if (titleEl) titleEl.innerText = chap.title;
+            if (badgeEl) badgeEl.innerText = chap.type;
+            if (subBadgeEl && foundSub) subBadgeEl.innerText = foundSub.name;
+
+            if (typeof switchChapterTab === 'function') switchChapterTab('explanation');
+            saveNavRoute({ type: 'chapter', subId: subId, chapIdx: chapIdx }, `#chapter=${subId}:${chapIdx}`);
+            window.scrollTo(0, 0);
+
+            renderChapterNoteOnly();
+        };
+
+        function renderChapterNoteOnly() {
+            const chapName = currentOpenedChapterName;
+            const noteKey = `${currentHubSubjectId}_${chapName}`.replace(/[.#$\[\]\/]/g, '_');
+            const noteObj = chapterNotesData[noteKey];
+            const expArea = document.getElementById('chapNoteContent');
+            if (expArea) {
+                if (noteObj && noteObj.note) {
+                    expArea.innerHTML = `<div class="text-slate-700 text-sm md:text-base leading-relaxed space-y-2">${escapeHTML(noteObj.note).replace(/\n/g, '<br>')}</div>`;
+                } else {
+                    expArea.innerHTML = `<div class="text-slate-500 text-sm text-center py-6">"${escapeHTML(chapName)}" অধ্যায়ের বিস্তারিত ব্যাখ্যা শীঘ্রই যুক্ত করা হবে।</div>`;
+                }
+            }
+        }
+
+        const _cleanSwitchChapTab = switchChapterTab;
+        switchChapterTab = function(tab) {
+            _cleanSwitchChapTab(tab);
+            if (tab === 'explanation') renderChapterNoteOnly();
+            if (tab === 'mcq') renderChapterMcqFast();
+            if (tab === 'cq' && typeof renderAdvancedCqSection === 'function') renderAdvancedCqSection();
+        };
+
+        function renderChapterMcqFast() {
+            const chapName = currentOpenedChapterName;
+            const mcqArea = document.getElementById('chapMcqContainer');
+            if (!mcqArea || !chapName) return;
+
+            const chapMcqs = mcqData.filter(q =>
+                q.subject === currentHubSubjectId &&
+                ((q.tag && q.tag.includes(chapName)) || (q.chapter && q.chapter === chapName))
+            );
+
+            if (chapMcqs.length === 0) {
+                mcqArea.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">"${escapeHTML(chapName)}" অধ্যায়ের নির্ধারিত MCQ প্রশ্ন শীঘ্রই যুক্ত করা হবে।</div>`;
+                return;
+            }
+
+            const labels = ['ক', 'খ', 'গ', 'ঘ'];
+            const visibleList = chapMcqs.slice(0, chapMcqVisibleLimit);
+            let mcqHtml = `<div class="space-y-4">`;
+            mcqHtml += `<div class="flex items-center justify-between text-xs text-slate-500 font-bold px-1"><span>মোট ${chapMcqs.length}টি প্রশ্ন</span><span>দেখানো হচ্ছে ${visibleList.length}টি</span></div>`;
+
+            visibleList.forEach((q, idx) => {
+                let optsHtml = '';
+                q.options.forEach((opt, oIdx) => {
+                    optsHtml += `<button onclick="checkAnswer(${q.id}, ${oIdx}, ${q.answer}, this)" class="opt-btn-${q.id} w-full text-left p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-center gap-3 text-sm"><span class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">${labels[oIdx]}</span><span class="flex-1">${escapeHTML(opt)}</span></button>`;
+                });
+                mcqHtml += `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4"><div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md">${escapeHTML(q.tag)}</span><span class="text-xs text-slate-400">প্রশ্ন #${idx + 1}</span></div><div>${formatQuestionHTML(q.question)}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optsHtml}</div><div id="exp-${q.id}" class="hidden bg-emerald-50/70 border-l-4 border-emerald-500 p-4 rounded-r-xl text-sm text-slate-700 space-y-1"><p class="font-bold text-emerald-800 text-xs"><i class="fas fa-lightbulb text-amber-500 mr-1"></i> ব্যাখ্যা:</p><p class="leading-relaxed">${escapeHTML(q.explanation)}</p></div></div>`;
+            });
+
+            if (chapMcqs.length > chapMcqVisibleLimit) {
+                mcqHtml += `<button type="button" onclick="chapMcqVisibleLimit += 20; renderChapterMcqFast();" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-sm transition">আরও প্রশ্ন দেখুন (${chapMcqs.length - chapMcqVisibleLimit}টি বাকি)</button>`;
+            }
+            mcqHtml += `</div>`;
+            mcqArea.innerHTML = mcqHtml;
+        }
+
+        function renderChapterDetailsContent() {
+            renderChapterNoteOnly();
+        }
 
         function restoreRouteState(st) {
             if (!st) return;
             isRestoringNav = true;
             try {
                 if (st.type === 'tab') {
-                    _baseSwitchTab(st.tab || 'home');
+                    _cleanSwitchTab(st.tab || 'home');
                 } else if (st.type === 'hub' && st.subId) {
-                    _baseOpenHub(st.subId);
+                    currentHubSubjectId = st.subId;
+                    _cleanOpenHub(st.subId);
                 } else if (st.type === 'board' && st.subId) {
                     currentHubSubjectId = st.subId;
-                    _baseOpenBoard();
+                    _cleanOpenBoard();
                 } else if (st.type === 'testpaper' && st.subId) {
                     currentHubSubjectId = st.subId;
-                    _baseOpenTestPaper();
-                } else if (st.type === 'chapter' && st.subId !== undefined) {
-                    currentHubSubjectId = st.subId;
-                    _baseOpenChapter(st.subId, st.chapIdx);
+                    _cleanOpenTestPaper();
                 } else if (st.type === 'admission') {
-                    _baseOpenAdm();
+                    _cleanOpenAdm();
+                } else if (st.type === 'chapter' && st.subId !== undefined) {
+                    openChapterDetail(st.subId, st.chapIdx);
                 } else {
-                    _baseSwitchTab('home');
+                    _cleanSwitchTab('home');
                 }
             } finally {
                 isRestoringNav = false;
             }
         }
 
-        window.addEventListener('popstate', function(event) {
+        window.onpopstate = function(event) {
             if (event.state) {
                 restoreRouteState(event.state);
+            } else if (currentHubSubjectId) {
+                isRestoringNav = true;
+                _cleanOpenHub(currentHubSubjectId);
+                isRestoringNav = false;
             } else {
                 isRestoringNav = true;
-                _baseSwitchTab('home');
+                _cleanSwitchTab('home');
                 isRestoringNav = false;
             }
-        });
+        };
 
         window.addEventListener('DOMContentLoaded', function() {
             setTimeout(() => {
                 const hash = window.location.hash;
                 let targetState = null;
-
                 if (hash.startsWith('#chapter=')) {
                     const parts = hash.replace('#chapter=', '').split(':');
                     targetState = { type: 'chapter', subId: parts[0], chapIdx: parseInt(parts[1], 10) || 0 };
@@ -2618,150 +2728,13 @@
                     targetState = { type: 'admission' };
                 } else if (hash.startsWith('#tab=')) {
                     targetState = { type: 'tab', tab: hash.replace('#tab=', '') };
-                } else {
-                    const saved = sessionStorage.getItem('dasl_last_route');
-                    if (saved) targetState = JSON.parse(saved);
                 }
-
                 if (targetState) {
-                    window.history.replaceState(targetState, '', window.location.hash || '#home');
+                    window.history.replaceState(targetState, '', hash);
                     restoreRouteState(targetState);
                 }
-            }, 150);
+            }, 100);
         });
-
-              // ==========================================
-        // জিরো-ল্যাগ ইনস্ট্যান্ট অধ্যায় ওপেনার ও পারফেক্ট ব্যাক নেভিগেশন
-        // ==========================================
-        let chapMcqVisibleLimit = 15;
-
-        // ১. ভারী লুপ এড়িয়ে ০.০০১ সেকেন্ডে অধ্যায় খোলার ফাংশন
-        openChapterDetail = function(subId, chapIdx) {
-            currentHubSubjectId = subId;
-            chapMcqVisibleLimit = 15;
-
-            const foundSub = subjects.find(s => s.id === subId);
-            const chapters = chaptersDatabase[subId] || [
-                { type: 'অধ্যায় ১', title: (foundSub ? foundSub.name : '') + ' - ১ম অধ্যায় (মৌলিক আলোচনা)' }
-            ];
-            const chap = chapters[chapIdx];
-            if (!chap) return;
-
-            currentOpenedChapterName = chap.title.trim();
-
-            // ভিউ পরিবর্তন (কোনো ভারী লুপ ছাড়াই ইনস্ট্যান্ট)
-            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
-            const detailSec = document.getElementById('chapterDetailView');
-            if (detailSec) detailSec.classList.remove('hidden');
-
-            const titleEl = document.getElementById('chapDetailTitle');
-            const badgeEl = document.getElementById('chapDetailBadge');
-            const subBadgeEl = document.getElementById('chapDetailSubName');
-            if (titleEl) titleEl.innerText = chap.title;
-            if (badgeEl) badgeEl.innerText = chap.type;
-            if (subBadgeEl && foundSub) subBadgeEl.innerText = foundSub.name;
-
-            // প্রথম ট্যাব (অধ্যায়ের ব্যাখ্যা) সক্রিয় করা
-            if (typeof switchChapterTab === 'function') {
-                switchChapterTab('explanation');
-            }
-
-            // হিস্ট্রি স্ট্যাকে সেভ করা
-            saveNavRoute({ type: 'chapter', subId: subId, chapIdx: chapIdx }, `#chapter=${subId}:${chapIdx}`);
-            window.scrollTo({ top: 0, behavior: 'instant' });
-
-            // কন্টেন্ট রেন্ডার (শুধু প্রথম ১৫টি প্রশ্ন)
-            renderChapterDetailsContent();
-        };
-
-        renderChapterDetailsContent = function() {
-            const chapName = currentOpenedChapterName;
-            if (!chapName) return;
-
-            // ১. ব্যাখ্যা দ্রুত দেখানো
-            const noteKey = `${currentHubSubjectId}_${chapName}`.replace(/[.#$\[\]\/]/g, '_');
-            const noteObj = chapterNotesData[noteKey];
-            const expArea = document.getElementById('chapNoteContent');
-            if (expArea) {
-                if (noteObj && noteObj.note) {
-                    expArea.innerHTML = `<div class="text-slate-700 text-sm md:text-base leading-relaxed space-y-2">${escapeHTML(noteObj.note).replace(/\n/g, '<br>')}</div>`;
-                } else {
-                    expArea.innerHTML = `<div class="text-slate-500 text-sm text-center py-6">"${escapeHTML(chapName)}" অধ্যায়ের বিস্তারিত ব্যাখ্যা শীঘ্রই যুক্ত করা হবে।</div>`;
-                }
-            }
-
-            // ২. অধ্যায়ের MCQ ফাস্ট রেন্ডার (মাত্র ১৫টি)
-            const mcqArea = document.getElementById('chapMcqContainer');
-            if (mcqArea) {
-                const chapMcqs = mcqData.filter(q =>
-                    q.subject === currentHubSubjectId &&
-                    ((q.tag && q.tag.includes(chapName)) || (q.chapter && q.chapter === chapName))
-                );
-
-                if (chapMcqs.length === 0) {
-                    mcqArea.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">"${escapeHTML(chapName)}" অধ্যায়ের নির্ধারিত MCQ প্রশ্ন শীঘ্রই যুক্ত করা হবে।</div>`;
-                } else {
-                    const labels = ['ক', 'খ', 'গ', 'ঘ'];
-                    const visibleList = chapMcqs.slice(0, chapMcqVisibleLimit);
-                    let mcqHtml = `<div class="space-y-4">`;
-                    mcqHtml += `<div class="flex items-center justify-between text-xs text-slate-500 font-bold px-1"><span>মোট ${chapMcqs.length}টি প্রশ্ন</span><span>দেখানো হচ্ছে ${visibleList.length}টি</span></div>`;
-
-                    visibleList.forEach((q, idx) => {
-                        let optsHtml = '';
-                        q.options.forEach((opt, oIdx) => {
-                            optsHtml += `<button onclick="checkAnswer(${q.id}, ${oIdx}, ${q.answer}, this)" class="opt-btn-${q.id} w-full text-left p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-center gap-3 text-sm"><span class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">${labels[oIdx]}</span><span class="flex-1">${escapeHTML(opt)}</span></button>`;
-                        });
-                        mcqHtml += `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4"><div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md">${escapeHTML(q.tag)}</span><span class="text-xs text-slate-400">প্রশ্ন #${idx + 1}</span></div><div>${formatQuestionHTML(q.question)}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optsHtml}</div><div id="exp-${q.id}" class="hidden bg-emerald-50/70 border-l-4 border-emerald-500 p-4 rounded-r-xl text-sm text-slate-700 space-y-1"><p class="font-bold text-emerald-800 text-xs"><i class="fas fa-lightbulb text-amber-500 mr-1"></i> ব্যাখ্যা:</p><p class="leading-relaxed">${escapeHTML(q.explanation)}</p></div></div>`;
-                    });
-
-                    if (chapMcqs.length > chapMcqVisibleLimit) {
-                        mcqHtml += `<button type="button" onclick="chapMcqVisibleLimit += 20; renderChapterDetailsContent();" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-sm transition">আরও প্রশ্ন দেখুন (${chapMcqs.length - chapMcqVisibleLimit}টি বাকি)</button>`;
-                    }
-                    mcqHtml += `</div>`;
-                    mcqArea.innerHTML = mcqHtml;
-                }
-            }
-
-            // ৩. CQ ফাস্ট রেন্ডার
-            if (typeof renderAdvancedCqSection === 'function') {
-                renderAdvancedCqSection();
-            }
-        };
-
-        // ২. বোর্ড প্রশ্ন ও টেস্ট পেপার থেকে Back দিলে ঠিক তার আগের বিষয় পেজে ফিরে আসা
-        openBoardQuestionBank = function() {
-            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
-            const boardSec = document.getElementById('boardBankView');
-            if (boardSec) boardSec.classList.remove('hidden');
-            if (typeof renderBoardYearList === 'function') renderBoardYearList();
-            saveNavRoute({ type: 'board', subId: currentHubSubjectId }, '#board=' + currentHubSubjectId);
-            window.scrollTo({ top: 0, behavior: 'instant' });
-        };
-
-        openTestPaperBank = function() {
-            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
-            const tpSec = document.getElementById('testPaperView');
-            if (tpSec) tpSec.classList.remove('hidden');
-            if (typeof renderTestPaperList === 'function') renderTestPaperList();
-            saveNavRoute({ type: 'testpaper', subId: currentHubSubjectId }, '#testpaper=' + currentHubSubjectId);
-            window.scrollTo({ top: 0, behavior: 'instant' });
-        };
-
-        // মোবাইলের Back বাটন চাপলে ধাপে ধাপে আগের পেজে যাওয়া
-        window.onpopstate = function(event) {
-            if (event.state) {
-                restoreRouteState(event.state);
-            } else if (currentHubSubjectId && (window.location.hash.includes('board') || window.location.hash.includes('testpaper') || window.location.hash.includes('chapter'))) {
-                isRestoringNav = true;
-                _baseOpenHub(currentHubSubjectId);
-                isRestoringNav = false;
-            } else {
-                isRestoringNav = true;
-                _baseSwitchTab('home');
-                isRestoringNav = false;
-            }
-        };
-
 
 
     </script>
