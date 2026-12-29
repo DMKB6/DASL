@@ -306,6 +306,73 @@
                         <div id="chapCqContainer" class="space-y-4"></div>
                     </div>
                 </section>
+                <!-- BOARD QUESTION BANK SECTION (সাল ও বোর্ড অনুযায়ী ফিল্টার) -->
+                <section id="sec-board-bank" class="hidden space-y-5">
+                    <!-- Top Header -->
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-5 rounded-2xl shadow-sm flex items-center gap-4">
+                        <button onclick="openSubjectHub(currentHubSubjectId)" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <div>
+                            <h2 class="text-xl font-bold">বোর্ড প্রশ্ন ব্যাংক</h2>
+                            <p id="boardBankBreadcrumb" class="text-xs text-blue-100 mt-0.5">হোম &gt; বিষয় &gt; বোর্ড প্রশ্ন</p>
+                        </div>
+                    </div>
+
+                    <!-- Year Tabs (২০২৫, ২০২৪, ২০২৩, ২০২২, ২০১৯) -->
+                    <div class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+                        <button onclick="selectBoardYear('২০২৫', this)" class="byear-btn bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-bold shadow-sm shrink-0 transition">২০২৫</button>
+                        <button onclick="selectBoardYear('২০২৪', this)" class="byear-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-full text-sm font-semibold shrink-0 hover:bg-slate-50 transition">২০২৪</button>
+                        <button onclick="selectBoardYear('২০২৩', this)" class="byear-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-full text-sm font-semibold shrink-0 hover:bg-slate-50 transition">২০২৩</button>
+                        <button onclick="selectBoardYear('২০২২', this)" class="byear-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-full text-sm font-semibold shrink-0 hover:bg-slate-50 transition">২০২২</button>
+                        <button onclick="selectBoardYear('২০১৯', this)" class="byear-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-full text-sm font-semibold shrink-0 hover:bg-slate-50 transition">২০১৯</button>
+                    </div>
+
+                    <!-- Boards 2-Column Grid -->
+                    <div id="boardsGrid" class="grid grid-cols-2 gap-3 md:gap-4">
+                        <!-- Boards will render here -->
+                    </div>
+                </section>
+
+                <!-- প্রশ্নের ধরন সিলেক্ট পপ-আপ (MCQ প্রশ্ন নাকি CQ প্রশ্ন) -->
+                <div id="questionTypeModal" class="fixed inset-0 bg-black/50 hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
+                    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 relative animate-fade-in">
+                        <button onclick="closeQuestionTypeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-700 flex items-center justify-center">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="text-center space-y-1">
+                            <span id="selectedBoardBadge" class="bg-blue-50 text-blue-600 text-xs font-bold px-3 py-1 rounded-full">বোর্ড ও সাল</span>
+                            <h3 class="text-lg font-bold text-slate-800 pt-1">প্রশ্নের ধরন সিলেক্ট করুন</h3>
+                            <p class="text-xs text-slate-500">কোন ধরনের প্রশ্ন অনুশীলন করতে চাচ্ছেন নির্বাচন করুন</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3.5">
+                            <!-- MCQ Option -->
+                            <div onclick="startBoardPractice('mcq')" class="border-2 border-emerald-100 hover:border-emerald-500 bg-emerald-50/30 p-4 rounded-2xl text-center cursor-pointer transition space-y-2.5">
+                                <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-xl">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] text-emerald-600 font-semibold">বহু নির্বাচনী</p>
+                                    <h4 class="font-bold text-slate-800 text-base">MCQ প্রশ্ন</h4>
+                                </div>
+                                <button class="w-full bg-emerald-600 text-white text-xs font-bold py-2 rounded-xl">শুরু করুন &rarr;</button>
+                            </div>
+
+                            <!-- CQ Option -->
+                            <div onclick="startBoardPractice('cq')" class="border-2 border-blue-100 hover:border-blue-500 bg-blue-50/30 p-4 rounded-2xl text-center cursor-pointer transition space-y-2.5">
+                                <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto text-xl">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] text-blue-600 font-semibold">সৃজনশীল</p>
+                                    <h4 class="font-bold text-slate-800 text-base">CQ প্রশ্ন</h4>
+                                </div>
+                                <button class="w-full bg-blue-600 text-white text-xs font-bold py-2 rounded-xl">শুরু করুন &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- 2. PRACTICE MCQ SECTION -->
                 <section id="sec-practice" class="hidden space-y-6">
@@ -1420,9 +1487,14 @@
         }
 
         function openSubjectPractice(type) {
+            if (type === 'board') {
+                openBoardQuestionBank();
+                return;
+            }
             changePracticeSubject(currentHubSubjectId);
             switchTab('practice');
         }
+
 
         function openChapterDetail(subId, chapIdx) {
             const foundSub = subjects.find(s => s.id === subId);
@@ -1517,6 +1589,147 @@
                     switchTab('practice');
                 })
                 .catch((err) => alert('সমস্যা হয়েছে: ' + err.message));
+        }
+        // ==========================================
+        // বোর্ড প্রশ্ন ব্যাংক (সাল, বোর্ড ও MCQ/CQ সিলেকশন)
+        // ==========================================
+        let selectedBoardYear = '২০২৫';
+        let selectedBoardName = '';
+
+        const educationBoards = [
+            'মাদরাসা বোর্ড (আলিম)',
+            'ঢাকা বোর্ড',
+            'রাজশাহী বোর্ড',
+            'যশোর বোর্ড',
+            'চট্টগ্রাম বোর্ড',
+            'কুমিল্লা বোর্ড',
+            'বরিশাল বোর্ড',
+            'সিলেট বোর্ড',
+            'দিনাজপুর বোর্ড',
+            'ময়মনসিংহ বোর্ড'
+        ];
+
+        function openBoardQuestionBank() {
+            const foundSub = subjects.find(s => s.id === currentHubSubjectId);
+            document.getElementById('boardBankBreadcrumb').innerText = `হোম > ${foundSub ? foundSub.name : currentHubSubjectId} > বোর্ড প্রশ্ন`;
+
+            document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById('sec-board-bank').classList.remove('hidden');
+            renderBoardCards();
+        }
+
+        function selectBoardYear(year, btnElement) {
+            selectedBoardYear = year;
+            document.querySelectorAll('.byear-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'font-bold', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200', 'font-semibold');
+            });
+            btnElement.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200', 'font-semibold');
+            btnElement.classList.add('bg-blue-600', 'text-white', 'font-bold', 'shadow-sm');
+            renderBoardCards();
+        }
+
+        function renderBoardCards() {
+            const grid = document.getElementById('boardsGrid');
+            grid.innerHTML = '';
+
+            educationBoards.forEach(board => {
+                const tagKeyword = `${board} ${selectedBoardYear}`;
+                const count = mcqData.filter(q => q.subject === currentHubSubjectId && q.tag && q.tag.includes(tagKeyword)).length;
+
+                grid.innerHTML += `
+                    <div onclick="openQuestionTypeModal('${board}')" class="bg-white p-4 rounded-2xl border border-slate-200 hover:border-blue-500 shadow-sm hover:shadow transition cursor-pointer flex items-center justify-between group">
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm sm:text-base group-hover:text-blue-600">${board}</h4>
+                            <span class="inline-block mt-1 text-[11px] font-medium ${count > 0 ? 'text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded' : 'text-slate-400'}">
+                                ${count > 0 ? count + 'টি প্রশ্ন আছে' : selectedBoardYear + ' সাল'}
+                            </span>
+                        </div>
+                        <span class="w-7 h-7 rounded-full bg-slate-50 group-hover:bg-blue-50 text-slate-400 group-hover:text-blue-600 flex items-center justify-center transition">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </span>
+                    </div>
+                `;
+            });
+        }
+
+        function openQuestionTypeModal(boardName) {
+            selectedBoardName = boardName;
+            const foundSub = subjects.find(s => s.id === currentHubSubjectId);
+            document.getElementById('selectedBoardBadge').innerText = `${foundSub ? foundSub.name : ''} • ${boardName} ${selectedBoardYear}`;
+            
+            const modal = document.getElementById('questionTypeModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQuestionTypeModal() {
+            const modal = document.getElementById('questionTypeModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function startBoardPractice(qType) {
+            closeQuestionTypeModal();
+            const foundSub = subjects.find(s => s.id === currentHubSubjectId);
+            const subName = foundSub ? foundSub.name : currentHubSubjectId;
+
+            if (qType === 'cq') {
+                document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
+                document.getElementById('sec-chapter-detail').classList.remove('hidden');
+                document.getElementById('chapSubjectBadge').innerText = `${subName} • ${selectedBoardName} ${selectedBoardYear}`;
+                document.getElementById('chapDetailTitle').innerText = `${selectedBoardName} (${selectedBoardYear}) - সৃজনশীল (CQ) প্রশ্ন`;
+                document.getElementById('chapCqContainer').innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center space-y-2"><p class="font-bold text-slate-800">${selectedBoardName} (${selectedBoardYear})-এর সৃজনশীল প্রশ্ন</p><p class="text-sm text-slate-500">এই বোর্ডের সৃজনশীল (CQ) প্রশ্নসমূহ শীঘ্রই অ্যাডমিন প্যানেল থেকে যুক্ত করা হবে।</p></div>`;
+                switchChapterTab('cq');
+                return;
+            }
+
+            const tagKeyword = `${selectedBoardName} ${selectedBoardYear}`;
+            const filteredBoardMcqs = mcqData.filter(q => q.subject === currentHubSubjectId && q.tag && q.tag.includes(tagKeyword));
+
+            switchTab('practice');
+            document.getElementById('subjectSelectFilter').value = currentHubSubjectId;
+            document.getElementById('practiceSubjectTitle').innerText = `${subName} - ${selectedBoardName} (${selectedBoardYear})`;
+
+            const container = document.getElementById('mcqContainer');
+            if (filteredBoardMcqs.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 text-center space-y-3">
+                        <p class="text-slate-600 font-semibold">${selectedBoardName} (${selectedBoardYear})-এর কোনো MCQ এখনো আপলোড করা হয়নি।</p>
+                        <button onclick="openBoardQuestionBank()" class="bg-blue-600 text-white px-4 py-2 rounded-xl text-xs font-bold">&larr; অন্য বোর্ড নির্বাচন করুন</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            const optionLabels = ['ক', 'খ', 'গ', 'ঘ'];
+            filteredBoardMcqs.forEach((q, idx) => {
+                let optionsHTML = '';
+                q.options.forEach((opt, oIdx) => {
+                    optionsHTML += `
+                        <button onclick="checkAnswer(${q.id}, ${oIdx}, ${q.answer}, this)" class="opt-btn-${q.id} w-full text-left p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-center gap-3 text-sm">
+                            <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center text-xs shrink-0">${optionLabels[oIdx]}</span>
+                            <span class="flex-1">${escapeHTML(opt)}</span>
+                        </button>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-md">${escapeHTML(q.tag)}</span>
+                            <span class="text-xs text-slate-400">প্রশ্ন #${idx + 1}</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-base leading-relaxed">${idx + 1}. ${escapeHTML(q.question)}</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optionsHTML}</div>
+                        <div id="exp-box-${q.id}" class="hidden bg-emerald-50/70 border-l-4 border-emerald-500 p-4 rounded-r-xl text-sm text-slate-700 space-y-1">
+                            <p class="font-bold text-emerald-800 text-xs"><i class="fas fa-lightbulb text-amber-500 mr-1"></i> সঠিক উত্তরের ব্যাখ্যা:</p>
+                            <p class="leading-relaxed">${escapeHTML(q.explanation)}</p>
+                        </div>
+                    </div>
+                `;
+            });
         }
 
     </script>
