@@ -2630,24 +2630,67 @@
             }, 150);
         });
 
-        // ==========================================
-        // চর্চা অ্যাপের মতো সুপার-ফাস্ট পেজিনেশন ও জিরো-ওয়েট স্পিড বুস্টার
+              // ==========================================
+        // জিরো-ল্যাগ ইনস্ট্যান্ট অধ্যায় ওপেনার ও পারফেক্ট ব্যাক নেভিগেশন
         // ==========================================
         let chapMcqVisibleLimit = 15;
-        let chapCqVisibleLimit = 10;
 
-        const _origRenderChapterDetails = renderChapterDetailsContent;
+        // ১. ভারী লুপ এড়িয়ে ০.০০১ সেকেন্ডে অধ্যায় খোলার ফাংশন
+        openChapterDetail = function(subId, chapIdx) {
+            currentHubSubjectId = subId;
+            chapMcqVisibleLimit = 15;
+
+            const foundSub = subjects.find(s => s.id === subId);
+            const chapters = chaptersDatabase[subId] || [
+                { type: 'অধ্যায় ১', title: (foundSub ? foundSub.name : '') + ' - ১ম অধ্যায় (মৌলিক আলোচনা)' }
+            ];
+            const chap = chapters[chapIdx];
+            if (!chap) return;
+
+            currentOpenedChapterName = chap.title.trim();
+
+            // ভিউ পরিবর্তন (কোনো ভারী লুপ ছাড়াই ইনস্ট্যান্ট)
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            const detailSec = document.getElementById('chapterDetailView');
+            if (detailSec) detailSec.classList.remove('hidden');
+
+            const titleEl = document.getElementById('chapDetailTitle');
+            const badgeEl = document.getElementById('chapDetailBadge');
+            const subBadgeEl = document.getElementById('chapDetailSubName');
+            if (titleEl) titleEl.innerText = chap.title;
+            if (badgeEl) badgeEl.innerText = chap.type;
+            if (subBadgeEl && foundSub) subBadgeEl.innerText = foundSub.name;
+
+            // প্রথম ট্যাব (অধ্যায়ের ব্যাখ্যা) সক্রিয় করা
+            if (typeof switchChapterTab === 'function') {
+                switchChapterTab('explanation');
+            }
+
+            // হিস্ট্রি স্ট্যাকে সেভ করা
+            saveNavRoute({ type: 'chapter', subId: subId, chapIdx: chapIdx }, `#chapter=${subId}:${chapIdx}`);
+            window.scrollTo({ top: 0, behavior: 'instant' });
+
+            // কন্টেন্ট রেন্ডার (শুধু প্রথম ১৫টি প্রশ্ন)
+            renderChapterDetailsContent();
+        };
+
         renderChapterDetailsContent = function() {
             const chapName = currentOpenedChapterName;
             if (!chapName) return;
 
+            // ১. ব্যাখ্যা দ্রুত দেখানো
             const noteKey = `${currentHubSubjectId}_${chapName}`.replace(/[.#$\[\]\/]/g, '_');
             const noteObj = chapterNotesData[noteKey];
             const expArea = document.getElementById('chapNoteContent');
-            if (expArea && noteObj && noteObj.note) {
-                expArea.innerHTML = `<div class="text-slate-700 text-sm md:text-base leading-relaxed space-y-2">${escapeHTML(noteObj.note).replace(/\n/g, '<br>')}</div>`;
+            if (expArea) {
+                if (noteObj && noteObj.note) {
+                    expArea.innerHTML = `<div class="text-slate-700 text-sm md:text-base leading-relaxed space-y-2">${escapeHTML(noteObj.note).replace(/\n/g, '<br>')}</div>`;
+                } else {
+                    expArea.innerHTML = `<div class="text-slate-500 text-sm text-center py-6">"${escapeHTML(chapName)}" অধ্যায়ের বিস্তারিত ব্যাখ্যা শীঘ্রই যুক্ত করা হবে।</div>`;
+                }
             }
 
+            // ২. অধ্যায়ের MCQ ফাস্ট রেন্ডার (মাত্র ১৫টি)
             const mcqArea = document.getElementById('chapMcqContainer');
             if (mcqArea) {
                 const chapMcqs = mcqData.filter(q =>
@@ -2679,17 +2722,46 @@
                 }
             }
 
+            // ৩. CQ ফাস্ট রেন্ডার
             if (typeof renderAdvancedCqSection === 'function') {
                 renderAdvancedCqSection();
             }
         };
 
-        const _speedOpenChapter = openChapterDetail;
-        openChapterDetail = function(subId, chapIdx) {
-            chapMcqVisibleLimit = 15;
-            chapCqVisibleLimit = 10;
-            _speedOpenChapter(subId, chapIdx);
+        // ২. বোর্ড প্রশ্ন ও টেস্ট পেপার থেকে Back দিলে ঠিক তার আগের বিষয় পেজে ফিরে আসা
+        openBoardQuestionBank = function() {
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            const boardSec = document.getElementById('boardBankView');
+            if (boardSec) boardSec.classList.remove('hidden');
+            if (typeof renderBoardYearList === 'function') renderBoardYearList();
+            saveNavRoute({ type: 'board', subId: currentHubSubjectId }, '#board=' + currentHubSubjectId);
+            window.scrollTo({ top: 0, behavior: 'instant' });
         };
+
+        openTestPaperBank = function() {
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            const tpSec = document.getElementById('testPaperView');
+            if (tpSec) tpSec.classList.remove('hidden');
+            if (typeof renderTestPaperList === 'function') renderTestPaperList();
+            saveNavRoute({ type: 'testpaper', subId: currentHubSubjectId }, '#testpaper=' + currentHubSubjectId);
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        };
+
+        // মোবাইলের Back বাটন চাপলে ধাপে ধাপে আগের পেজে যাওয়া
+        window.onpopstate = function(event) {
+            if (event.state) {
+                restoreRouteState(event.state);
+            } else if (currentHubSubjectId && (window.location.hash.includes('board') || window.location.hash.includes('testpaper') || window.location.hash.includes('chapter'))) {
+                isRestoringNav = true;
+                _baseOpenHub(currentHubSubjectId);
+                isRestoringNav = false;
+            } else {
+                isRestoringNav = true;
+                _baseSwitchTab('home');
+                isRestoringNav = false;
+            }
+        };
+
 
 
     </script>
