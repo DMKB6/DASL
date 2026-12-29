@@ -891,6 +891,23 @@
         function escapeHTML(str) {
             return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
+        // উদ্দীপক ও প্রশ্ন আলাদা সুন্দর বক্সে সাজানোর ফাংশন
+        function formatQuestionHTML(rawText) {
+            const safe = escapeHTML(rawText);
+            const match = safe.match(/^\[উদ্দীপক:\s*([\s\S]*?)\]\s*([\s\S]*)$/);
+            if (match) {
+                return `
+                    <div class="bg-slate-50 border-l-4 border-blue-500 p-3.5 rounded-r-xl mb-3 text-slate-700 font-normal text-sm leading-relaxed">
+                        <span class="block text-xs font-bold text-blue-700 mb-1">নিচের উদ্দীপকটি পড় এবং প্রশ্নের উত্তর দাও:</span>
+                        ${match[1]}
+                    </div>
+                    <div class="font-bold text-slate-800 text-base leading-relaxed">
+                        <span class="text-blue-600">প্রশ্ন:</span> ${match[2]}
+                    </div>
+                `;
+            }
+            return `<div class="font-bold text-slate-800 text-base leading-relaxed">${safe}</div>`;
+        }
 
         // Render Practice MCQs
            let visibleQuestionLimit = 20;
@@ -935,7 +952,7 @@
                             <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">${escapeHTML(q.tag)}</span>
                             <span class="text-xs text-slate-400">প্রশ্ন #${index + 1}</span>
                         </div>
-                        <h4 class="font-bold text-slate-800 text-base">${index + 1}. ${escapeHTML(q.question)}</h4>
+                                      <div><span class="inline-block bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded mb-2">প্রশ্ন ${index + 1}</span>${formatQuestionHTML(q.question)}</div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optionsHTML}</div>
                         <div id="exp-${q.id}" class="${showExp ? '' : 'hidden'} bg-emerald-50/70 border-l-4 border-emerald-500 p-4 rounded-r-xl text-sm text-slate-700 space-y-1">
                             <p class="font-bold text-emerald-800 text-xs"><i class="fas fa-lightbulb text-amber-500 mr-1"></i> ব্যাখ্যা:</p>
@@ -1050,7 +1067,7 @@
                     opts += `<label onclick="updateAnsweredCounter()" class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-sm transition"><input type="radio" name="mock_q_${idx}" value="${oIdx}" class="w-4 h-4 accent-blue-600"><span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center text-slate-600">${labels[oIdx]}</span><span class="flex-1">${escapeHTML(opt)}</span></label>`;
                 });
 
-                examArea.innerHTML += `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3"><div class="flex items-center justify-between"><span class="text-[11px] font-semibold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded">${q.tag || 'MCQ'}</span><span class="text-xs text-slate-400">প্রশ্ন ${idx + 1}</span></div><h4 class="font-bold text-slate-800 text-sm md:text-base leading-relaxed">${idx + 1}. ${escapeHTML(q.question)}</h4><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${opts}</div></div>`;
+                               examArea.innerHTML += `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3"><div class="flex items-center justify-between"><span class="text-[11px] font-semibold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded">${q.tag || 'MCQ'}</span><span class="text-xs text-slate-400">প্রশ্ন ${idx + 1}</span></div><div><span class="inline-block bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded mb-2">প্রশ্ন ${idx + 1}</span>${formatQuestionHTML(q.question)}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${opts}</div></div>`;
             });
 
             clearInterval(timerInterval);
@@ -1116,7 +1133,7 @@
                 const statusText = userAns === q.answer ? '✓ সঠিক হয়েছে' : (userAns === -1 ? '• উত্তর দেননি' : '✕ ভুল হয়েছে');
                 const statusColor = userAns === q.answer ? 'text-emerald-600' : (userAns === -1 ? 'text-slate-500' : 'text-rose-600');
 
-                reviewList.innerHTML += `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold ${statusColor}">${statusText}</span><span class="text-xs text-slate-400">প্রশ্ন #${idx + 1}</span></div><h4 class="font-bold text-slate-800 text-sm md:text-base">${idx + 1}. ${escapeHTML(q.question)}</h4><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${reviewOpts}</div><div class="pt-2"><button onclick="document.getElementById('rev-exp-${idx}').classList.toggle('hidden')" class="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1"><i class="fas fa-lightbulb text-amber-500"></i> ব্যাখ্যা দেখুন / লুকান</button><div id="rev-exp-${idx}" class="hidden mt-2 bg-slate-50 border-l-4 border-blue-500 p-3 rounded-r-lg text-xs text-slate-700 leading-relaxed">${escapeHTML(q.explanation || 'ব্যাখ্যা যুক্ত করা হয়নি।')}</div></div></div>`;
+                                reviewList.innerHTML += `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold ${statusColor}">${statusText}</span><span class="text-xs text-slate-400">প্রশ্ন #${idx + 1}</span></div><div><span class="inline-block bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded mb-2">প্রশ্ন ${idx + 1}</span>${formatQuestionHTML(q.question)}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${reviewOpts}</div><div class="pt-2"><button onclick="document.getElementById('rev-exp-${idx}').classList.toggle('hidden')" class="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1"><i class="fas fa-lightbulb text-amber-500"></i> ব্যাখ্যা দেখুন / লুকান</button><div id="rev-exp-${idx}" class="hidden mt-2 bg-slate-50 border-l-4 border-blue-500 p-3 rounded-r-lg text-xs text-slate-700 leading-relaxed">${escapeHTML(q.explanation || 'ব্যাখ্যা যুক্ত করা হয়নি।')}</div></div></div>`;
             });
 
             const negDeduction = mockSettings.negative ? (wrong * 0.25) : 0;
@@ -1748,7 +1765,7 @@
                             <span class="text-xs font-semibold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-md">${escapeHTML(q.tag)}</span>
                             <span class="text-xs text-slate-400">প্রশ্ন #${idx + 1}</span>
                         </div>
-                        <h4 class="font-bold text-slate-800 text-base leading-relaxed">${idx + 1}. ${escapeHTML(q.question)}</h4>
+                                              <div><span class="inline-block bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded mb-2">প্রশ্ন ${idx + 1}</span>${formatQuestionHTML(q.question)}</div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optionsHTML}</div>
                         <div id="exp-${q.id}" class="hidden bg-emerald-50/70 border-l-4 border-emerald-500 p-4 rounded-r-xl text-sm text-slate-700 space-y-1">
                             <p class="font-bold text-emerald-800 text-xs"><i class="fas fa-lightbulb text-amber-500 mr-1"></i> সঠিক উত্তরের ব্যাখ্যা:</p>
