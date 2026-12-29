@@ -1027,7 +1027,7 @@
                 function escapeHTML(str) {
             if (!str) return '';
             return String(str)
-                .replace(/\s*\[\d+(\.\d+)+\]/g, '')
+                .replace(/\s*\[[\d.,\s]+\]/g, '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
