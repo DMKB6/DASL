@@ -348,38 +348,174 @@
                     </div>
                 </section>
 
-                <!-- 3. MOCK EXAM SECTION -->
+                              <!-- 3. ADVANCED MOCK EXAM SECTION (চর্চা স্টাইল) -->
                 <section id="sec-mock" class="hidden space-y-6">
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
-                        <div>
-                            <span class="bg-rose-100 text-rose-600 text-xs font-bold px-2.5 py-1 rounded-md">LIVE MODEL TEST</span>
-                            <h3 class="text-xl font-bold text-slate-800 mt-1">HSC ও এডমিশন স্পেশাল মডেল টেস্ট</h3>
-                            <p class="text-sm text-slate-500">মোট প্রশ্ন: ৫টি | পূর্ণমান: ৫ | সময়: ৫ মিনিট</p>
+                    <!-- STEP 1: EXAM SETUP -->
+                    <div id="mockSetupStep" class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                        <div class="border-b border-slate-100 pb-3">
+                            <span class="bg-blue-50 text-blue-600 text-xs font-bold px-2.5 py-1 rounded-md">CUSTOM MOCK TEST</span>
+                            <h3 class="text-xl font-bold text-slate-800 mt-1">নিজের মতো করে মক টেস্ট তৈরি করুন</h3>
+                            <p class="text-xs text-slate-500">বিষয়, প্রশ্ন সংখ্যা, সময় ও নেগেটিভ মার্কিং নির্ধারণ করুন</p>
                         </div>
-                        <div class="flex items-center gap-3">
-                            <div class="bg-slate-900 text-white px-4 py-2 rounded-xl text-center">
-                                <p class="text-[10px] text-slate-400 uppercase">অবশিষ্ট সময়</p>
-                                <p id="timerDisplay" class="text-lg font-mono font-bold text-emerald-400">05:00</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">১. বিষয় নির্বাচন করুন</label>
+                                <select id="mockSubjectSelect" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-blue-500">
+                                    <option value="all">সকল বিষয় (মিশ্র)</option>
+                                    <option value="Quran">কুরআন মাজিদ</option>
+                                    <option value="Hadith">হাদীস ও উসূলুল হাদীস</option>
+                                    <option value="Fiqh1">আল ফিকহ ১ম পত্র</option>
+                                    <option value="Fiqh2">আল ফিকহ ২য় পত্র</option>
+                                    <option value="Arabic1">আরবি ১ম পত্র</option>
+                                    <option value="Arabic2">আরবি ২য় পত্র</option>
+                                    <option value="Bangla1">বাংলা ১ম পত্র</option>
+                                    <option value="Bangla2">বাংলা ২য় পত্র</option>
+                                    <option value="English1">ইংরেজি ১ম পত্র</option>
+                                    <option value="English2">ইংরেজি ২য় পত্র</option>
+                                    <option value="IslamicHistory">ইসলামের ইতিহাস</option>
+                                    <option value="Balagat">বালাগাত ও মানতিক</option>
+                                    <option value="ICT">তথ্য ও যোগাযোগ প্রযুক্তি</option>
+                                    <option value="Civics1">পৌরনীতি ১ম পত্র</option>
+                                    <option value="Civics2">পৌরনীতি ২য় পত্র</option>
+                                    <option value="GK">সাধারণ জ্ঞান (এডমিশন)</option>
+                                </select>
                             </div>
-                            <button onclick="submitMockExam()" id="submitExamBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-3 rounded-xl transition">
-                                পরীক্ষা সাবমিট করুন
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">২. প্রশ্ন সংখ্যা নির্ধারণ করুন</label>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" onclick="adjustMockCount(-5)" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg">-</button>
+                                    <input type="number" id="mockQuestionCount" value="10" min="5" max="50" class="w-full text-center border border-slate-300 rounded-xl py-2 font-bold text-blue-600">
+                                    <button type="button" onclick="adjustMockCount(5)" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg">+</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">৩. পরীক্ষার সময় (মিনিট)</label>
+                                <input type="number" id="mockTimeMinutes" value="10" min="1" max="60" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold text-slate-800">
+                            </div>
+
+                            <div class="flex items-center justify-between bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">নেগেটিভ মার্কিং</p>
+                                    <p class="text-[11px] text-slate-500">প্রতি ভুল উত্তরে -০.২৫ নম্বর কাটা যাবে</p>
+                                </div>
+                                <input type="checkbox" id="mockNegativeToggle" checked class="w-5 h-5 accent-blue-600 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <button onclick="prepareMockSummary()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                            <span>পরবর্তী (সারসংক্ষেপ দেখুন)</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- STEP 2: EXAM SUMMARY PREVIEW -->
+                    <div id="mockSummaryStep" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                        <div class="text-center space-y-1">
+                            <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto text-xl mb-2">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800">প্রস্তুত! পরীক্ষার সারসংক্ষেপ</h3>
+                            <p class="text-xs text-slate-500">নিচের তথ্যগুলো যাচাই করে পরীক্ষা শুরু করুন</p>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                <p id="sumTotalQ" class="text-xl font-bold text-blue-600">10</p>
+                                <p class="text-xs text-slate-500">মোট প্রশ্ন</p>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                <p id="sumTotalTime" class="text-xl font-bold text-emerald-600">10 মি.</p>
+                                <p class="text-xs text-slate-500">সময়</p>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                <p id="sumTotalMarks" class="text-xl font-bold text-purple-600">10</p>
+                                <p class="text-xs text-slate-500">পূর্ণমান</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50/60 border border-blue-100 p-4 rounded-xl text-xs space-y-1.5 text-slate-700">
+                            <p><strong>বিষয়:</strong> <span id="sumSubjectName">সকল বিষয়</span></p>
+                            <p><strong>নম্বর বণ্টন:</strong> সঠিক উত্তরে +১ এবং <span id="sumNegText">ভুল উত্তরে -০.২৫ কাটা যাবে</span></p>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <button onclick="resetMockToSetup()" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+                                &larr; পরিবর্তন করুন
+                            </button>
+                            <button onclick="launchCustomMockExam()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-sm transition">
+                                পরীক্ষা শুরু করুন &rarr;
                             </button>
                         </div>
                     </div>
 
-                    <div id="mockExamArea" class="space-y-4">
-                        <!-- Mock questions injected here -->
+                    <!-- STEP 3: LIVE EXAM RUNNING -->
+                    <div id="mockRunningStep" class="hidden space-y-4">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 sticky top-16 z-10 shadow-sm flex items-center justify-between">
+                            <div>
+                                <span id="liveExamSubBadge" class="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-0.5 rounded-md">বিষয়</span>
+                                <p class="text-xs text-slate-500 mt-1">উত্তর দেওয়া হয়েছে: <span id="answeredCount" class="font-bold text-slate-800">0</span> / <span id="liveTotalQ">10</span></p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="bg-slate-900 text-white px-3.5 py-1.5 rounded-xl text-center">
+                                    <p id="timerDisplay" class="text-base font-mono font-bold text-emerald-400">10:00</p>
+                                </div>
+                                <button onclick="confirmSubmitMock()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl text-sm transition">
+                                    Submit
+                                </button>
+                            </div>
+                        </div>
+                        <div id="mockExamArea" class="space-y-4"></div>
                     </div>
 
-                    <div id="mockResultBox" class="hidden bg-white p-6 rounded-2xl border-2 border-emerald-500 text-center space-y-3">
-                        <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl">
-                            <i class="fas fa-award"></i>
+                    <!-- STEP 4: DETAILED ANALYSIS & RESULT -->
+                    <div id="mockAnalysisStep" class="hidden space-y-5">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                <div>
+                                    <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-md">বিশ্লেষণ (ANALYSIS)</span>
+                                    <h3 class="text-lg font-bold text-slate-800 mt-1">পরীক্ষার বিস্তারিত ফলাফল</h3>
+                                </div>
+                                <button onclick="resetMockToSetup()" class="bg-slate-800 text-white px-4 py-2 rounded-xl text-xs font-semibold hover:bg-slate-900">
+                                    নতুন পরীক্ষা দিন
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-3 text-center">
+                                <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+                                    <p class="text-xs text-emerald-700 font-semibold">সঠিক</p>
+                                    <p id="resCorrect" class="text-2xl font-bold text-emerald-600 mt-0.5">0</p>
+                                </div>
+                                <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl">
+                                    <p class="text-xs text-rose-700 font-semibold">ভুল</p>
+                                    <p id="resWrong" class="text-2xl font-bold text-rose-600 mt-0.5">0</p>
+                                </div>
+                                <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl">
+                                    <p class="text-xs text-slate-600 font-semibold">উত্তর দেননি</p>
+                                    <p id="resSkipped" class="text-2xl font-bold text-slate-700 mt-0.5">0</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-blue-700 font-semibold">নেগেটিভ মার্কসহ মোট প্রাপ্ত নম্বর</p>
+                                    <p id="resNetScore" class="text-2xl font-bold text-blue-800">0 / 10</p>
+                                </div>
+                                <div class="text-right">
+                                    <span id="resPercentage" class="bg-blue-600 text-white text-sm font-bold px-3.5 py-1.5 rounded-full">0%</span>
+                                </div>
+                            </div>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-800">অভিনন্দন! আপনার পরীক্ষা সম্পন্ন হয়েছে</h3>
-                        <p class="text-slate-600">আপনার প্রাপ্ত নম্বর: <span id="mockFinalScore" class="font-bold text-2xl text-emerald-600">0</span> / 5</p>
-                        <button onclick="startMockExam()" class="bg-slate-800 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-slate-700">আবার পরীক্ষা দিন</button>
+
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-slate-800 text-base">প্রশ্নভিত্তিক সমাধান ও ব্যাখ্যা</h4>
+                            <div id="mockReviewList" class="space-y-4"></div>
+                        </div>
                     </div>
                 </section>
+
 
                 <!-- 4. BOARD & ADMISSION QUESTION BANK -->
                 <section id="sec-board" class="hidden space-y-4">
@@ -632,7 +768,7 @@
             document.getElementById('pageTitle').innerText = titles[tabName];
 
             if (tabName === 'mock') {
-                startMockExam();
+               resetMockToSetup();
             }
         }
 
@@ -749,27 +885,81 @@
             }
         }
 
-        // Mock Exam Logic
-        function startMockExam() {
+              // ==========================================
+        // চর্চা স্টাইল কাস্টম মক টেস্ট ও বিশ্লেষণ সিস্টেম
+        // ==========================================
+        let activeMockQuestions = [];
+        let mockSettings = { subject: 'all', count: 10, time: 10, negative: true };
+
+        function adjustMockCount(delta) {
+            const input = document.getElementById('mockQuestionCount');
+            let val = parseInt(input.value) + delta;
+            if (val < 5) val = 5;
+            if (val > 50) val = 50;
+            input.value = val;
+        }
+
+        function resetMockToSetup() {
             clearInterval(timerInterval);
-            document.getElementById('mockResultBox').classList.add('hidden');
-            document.getElementById('submitExamBtn').classList.remove('hidden');
+            document.getElementById('mockSetupStep').classList.remove('hidden');
+            document.getElementById('mockSummaryStep').classList.add('hidden');
+            document.getElementById('mockRunningStep').classList.add('hidden');
+            document.getElementById('mockAnalysisStep').classList.add('hidden');
+        }
+
+        function prepareMockSummary() {
+            const subId = document.getElementById('mockSubjectSelect').value;
+            const count = parseInt(document.getElementById('mockQuestionCount').value) || 10;
+            const time = parseInt(document.getElementById('mockTimeMinutes').value) || 10;
+            const neg = document.getElementById('mockNegativeToggle').checked;
+
+            const pool = subId === 'all' ? mcqData : mcqData.filter(q => q.subject === subId);
+            if (pool.length === 0) {
+                alert('এই বিষয়ে এখনো কোনো প্রশ্ন আপলোড করা হয়নি! অন্য বিষয় নির্বাচন করুন।');
+                return;
+            }
+
+            const actualCount = Math.min(count, pool.length);
+            mockSettings = { subject: subId, count: actualCount, time: time, negative: neg };
+
+            const foundSub = subjects.find(s => s.id === subId);
+            document.getElementById('sumSubjectName').innerText = subId === 'all' ? 'সকল বিষয়' : (foundSub ? foundSub.name : subId);
+            document.getElementById('sumTotalQ').innerText = actualCount;
+            document.getElementById('sumTotalTime').innerText = time + ' মি.';
+            document.getElementById('sumTotalMarks').innerText = actualCount;
+            document.getElementById('sumNegText').innerText = neg ? 'ভুল উত্তরে -০.২৫ কাটা যাবে' : 'কোনো নেগেটিভ মার্কিং নেই';
+
+            document.getElementById('mockSetupStep').classList.add('hidden');
+            document.getElementById('mockSummaryStep').classList.remove('hidden');
+        }
+
+        function launchCustomMockExam() {
+            const pool = mockSettings.subject === 'all' ? [...mcqData] : mcqData.filter(q => q.subject === mockSettings.subject);
+            activeMockQuestions = pool.sort(() => 0.5 - Math.random()).slice(0, mockSettings.count);
+
+            document.getElementById('mockSummaryStep').classList.add('hidden');
+            document.getElementById('mockRunningStep').classList.remove('hidden');
+
+            const foundSub = subjects.find(s => s.id === mockSettings.subject);
+            document.getElementById('liveExamSubBadge').innerText = mockSettings.subject === 'all' ? 'সকল বিষয়' : (foundSub ? foundSub.name : mockSettings.subject);
+            document.getElementById('liveTotalQ').innerText = activeMockQuestions.length;
+            document.getElementById('answeredCount').innerText = '0';
 
             const examArea = document.getElementById('mockExamArea');
             examArea.innerHTML = '';
+            const labels = ['ক', 'খ', 'গ', 'ঘ'];
 
-            const examQuestions = mcqData.slice(0, 5);
-            examQuestions.forEach((q, idx) => {
+            activeMockQuestions.forEach((q, idx) => {
                 let opts = '';
                 q.options.forEach((opt, oIdx) => {
-                    opts += `<label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm"><input type="radio" name="mock_q_${idx}" value="${oIdx}" class="accent-emerald-600"><span>${escapeHTML(opt)}</span></label>`;
+                    opts += `<label onclick="updateAnsweredCounter()" class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-blue-50/40 cursor-pointer text-sm transition"><input type="radio" name="mock_q_${idx}" value="${oIdx}" class="w-4 h-4 accent-blue-600"><span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center text-slate-600">${labels[oIdx]}</span><span class="flex-1">${escapeHTML(opt)}</span></label>`;
                 });
 
-                examArea.innerHTML += `<div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3"><h4 class="font-bold text-slate-800 text-sm md:text-base">${idx + 1}. ${escapeHTML(q.question)}</h4><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${opts}</div></div>`;
+                examArea.innerHTML += `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3"><div class="flex items-center justify-between"><span class="text-[11px] font-semibold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded">${q.tag || 'MCQ'}</span><span class="text-xs text-slate-400">প্রশ্ন ${idx + 1}</span></div><h4 class="font-bold text-slate-800 text-sm md:text-base leading-relaxed">${idx + 1}. ${escapeHTML(q.question)}</h4><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${opts}</div></div>`;
             });
 
-            // 5 Min Countdown
-            let timeLeft = 300;
+            clearInterval(timerInterval);
+            let timeLeft = mockSettings.time * 60;
             timerInterval = setInterval(() => {
                 let mins = Math.floor(timeLeft / 60);
                 let secs = timeLeft % 60;
@@ -782,25 +972,75 @@
             }, 1000);
         }
 
+        function updateAnsweredCounter() {
+            setTimeout(() => {
+                let count = 0;
+                activeMockQuestions.forEach((_, idx) => {
+                    if (document.querySelector(`input[name="mock_q_${idx}"]:checked`)) count++;
+                });
+                document.getElementById('answeredCount').innerText = count;
+            }, 50);
+        }
+
+        function confirmSubmitMock() {
+            const answered = parseInt(document.getElementById('answeredCount').innerText);
+            if (confirm(`মোট ${activeMockQuestions.length}টি প্রশ্নের মধ্যে আপনি ${answered}টির উত্তর দিয়েছেন। পরীক্ষা জমা দেবেন?`)) {
+                submitMockExam();
+            }
+        }
+
         function submitMockExam() {
             clearInterval(timerInterval);
-            let score = 0;
-            const examQuestions = mcqData.slice(0, 5);
+            let correct = 0, wrong = 0, skipped = 0;
+            const reviewList = document.getElementById('mockReviewList');
+            reviewList.innerHTML = '';
+            const labels = ['ক', 'খ', 'গ', 'ঘ'];
 
-            examQuestions.forEach((q, idx) => {
+            activeMockQuestions.forEach((q, idx) => {
                 const selected = document.querySelector(`input[name="mock_q_${idx}"]:checked`);
-                if (selected && parseInt(selected.value) === q.answer) {
-                    score++;
-                }
+                const userAns = selected ? parseInt(selected.value) : -1;
+
+                if (userAns === -1) skipped++;
+                else if (userAns === q.answer) correct++;
+                else wrong++;
+
+                let reviewOpts = '';
+                q.options.forEach((opt, oIdx) => {
+                    let style = 'border-slate-200 text-slate-700';
+                    let badge = '';
+                    if (oIdx === q.answer) {
+                        style = 'bg-emerald-50 border-emerald-500 text-emerald-800 font-semibold';
+                        badge = '<i class="fas fa-check-circle text-emerald-600"></i>';
+                    } else if (oIdx === userAns && userAns !== q.answer) {
+                        style = 'bg-rose-50 border-rose-500 text-rose-800';
+                        badge = '<i class="fas fa-times-circle text-rose-600"></i>';
+                    }
+                    reviewOpts += `<div class="p-3 rounded-xl border ${style} text-sm flex items-center justify-between gap-2"><div class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-white border text-xs font-bold flex items-center justify-center">${labels[oIdx]}</span><span>${escapeHTML(opt)}</span></div>${badge}</div>`;
+                });
+
+                const statusText = userAns === q.answer ? '✓ সঠিক হয়েছে' : (userAns === -1 ? '• উত্তর দেননি' : '✕ ভুল হয়েছে');
+                const statusColor = userAns === q.answer ? 'text-emerald-600' : (userAns === -1 ? 'text-slate-500' : 'text-rose-600');
+
+                reviewList.innerHTML += `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold ${statusColor}">${statusText}</span><span class="text-xs text-slate-400">প্রশ্ন #${idx + 1}</span></div><h4 class="font-bold text-slate-800 text-sm md:text-base">${idx + 1}. ${escapeHTML(q.question)}</h4><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${reviewOpts}</div><div class="pt-2"><button onclick="document.getElementById('rev-exp-${idx}').classList.toggle('hidden')" class="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1"><i class="fas fa-lightbulb text-amber-500"></i> ব্যাখ্যা দেখুন / লুকান</button><div id="rev-exp-${idx}" class="hidden mt-2 bg-slate-50 border-l-4 border-blue-500 p-3 rounded-r-lg text-xs text-slate-700 leading-relaxed">${escapeHTML(q.explanation || 'ব্যাখ্যা যুক্ত করা হয়নি।')}</div></div></div>`;
             });
 
-            totalScore += score * 10;
+            const negDeduction = mockSettings.negative ? (wrong * 0.25) : 0;
+            const netScore = Math.max(0, (correct - negDeduction)).toFixed(2);
+            const percentage = Math.round((netScore / activeMockQuestions.length) * 100);
+
+            document.getElementById('resCorrect').innerText = correct;
+            document.getElementById('resWrong').innerText = wrong;
+            document.getElementById('resSkipped').innerText = skipped;
+            document.getElementById('resNetScore').innerText = `${netScore} / ${activeMockQuestions.length}`;
+            document.getElementById('resPercentage').innerText = `${percentage}%`;
+
+            totalScore += Math.round(correct * 10);
             document.getElementById('userScore').innerText = totalScore;
-            document.getElementById('mockFinalScore').innerText = score;
-            document.getElementById('mockResultBox').classList.remove('hidden');
-            document.getElementById('submitExamBtn').classList.add('hidden');
-            renderLeaderboard();
-        }
+            if (typeof saveScoreToFirebase === 'function') saveScoreToFirebase();
+
+            document.getElementById('mockRunningStep').classList.add('hidden');
+            document.getElementById('mockAnalysisStep').classList.remove('hidden');
+
 
         // Leaderboard
         function renderLeaderboard() {
@@ -1305,4 +1545,3 @@
 
 </body>
 </html>
-
