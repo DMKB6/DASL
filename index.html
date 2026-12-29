@@ -2402,17 +2402,18 @@
 
             const totalCount = cqSubTabMode === 'knowledge' ? filteredCqs.length * 2 : filteredCqs.length;
 
-            let html = `<div class="space-y-4">`;
-            html += `<div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-500">মোট ${totalCount}টি প্রশ্ন</span><span class="text-[11px] bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-0.5 rounded-full font-semibold">${cqSubTabMode === 'knowledge' ? 'ক/খ জ্ঞান ও অনুধাবন' : 'পূর্ণাঙ্গ সৃজনশীল (CQ)'}</span></div>`;
-            html += `<div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl border border-slate-200"><button type="button" onclick="setCqSubTab('knowledge')" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition ${cqSubTabMode === 'knowledge' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-800'}">জ্ঞান ও অনুধাবন</button><button type="button" onclick="setCqSubTab('full')" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition ${cqSubTabMode === 'full' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-800'}">পূর্ণাঙ্গ প্রশ্ন</button></div>`;
-            html += `<div class="flex items-center gap-2 overflow-x-auto pb-1">`;
-            html += `<button type="button" onclick="setCqSourceFilter('all')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${cqSourceFilter === 'all' ? 'bg-blue-50 text-blue-600 border-blue-500' : 'bg-white text-slate-600 border-slate-200'}">সব প্রশ্ন</button>`;
-            html += `<button type="button" onclick="setCqSourceFilter('college')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${cqSourceFilter === 'college' ? 'bg-blue-50 text-blue-600 border-blue-500' : 'bg-white text-slate-600 border-slate-200'}">কলেজের প্রশ্ন</button>`;
-            html += `<button type="button" onclick="setCqSourceFilter('board')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${cqSourceFilter === 'board' ? 'bg-blue-50 text-blue-600 border-blue-500' : 'bg-white text-slate-600 border-slate-200'}">বোর্ডের প্রশ্ন</button>`;
-            html += `<button type="button" onclick="setCqSourceFilter('madrasah')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${cqSourceFilter === 'madrasah' ? 'bg-blue-50 text-blue-600 border-blue-500' : 'bg-white text-slate-600 border-slate-200'}">মাদরাসার প্রশ্ন</button>`;
-            html += `<select onchange="setCqTopicFilter(this.value)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 outline-none"><option value="all" ${cqTopicFilter === 'all' ? 'selected' : ''}>সব টপিক</option><option value="যৌতুক" ${cqTopicFilter === 'যৌতুক' ? 'selected' : ''}>যৌতুক ও প্রতিবাদ</option><option value="আত্মমর্যাদা" ${cqTopicFilter === 'আত্মমর্যাদা' ? 'selected' : ''}>আত্মমর্যাদাবোধ</option><option value="ব্যক্তিত্ব" ${cqTopicFilter === 'ব্যক্তিত্ব' ? 'selected' : ''}>ব্যক্তিত্বহীনতা</option></select>`;
-            html += `<select onchange="setCqYearFilter(this.value)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 outline-none"><option value="all" ${cqYearFilter === 'all' ? 'selected' : ''}>সব সাল</option><option value="২০২৬" ${cqYearFilter === '২০২৬' ? 'selected' : ''}>২০২৬</option><option value="২০২৫" ${cqYearFilter === '২০২৫' ? 'selected' : ''}>২০২৫</option><option value="২০২৪" ${cqYearFilter === '২০২৪' ? 'selected' : ''}>২০২৪</option><option value="২০২৩" ${cqYearFilter === '২০২৩' ? 'selected' : ''}>২০২৩</option><option value="২০২২" ${cqYearFilter === '২০২২' ? 'selected' : ''}>২০২২</option></select>`;
+                      let html = `<div class="space-y-4 w-full max-w-full overflow-hidden">`;
+            html += `<div class="flex items-center justify-between gap-2 flex-wrap"><span class="text-xs font-bold text-slate-500">মোট ${totalCount}টি প্রশ্ন</span><span class="text-[11px] bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-0.5 rounded-full font-semibold">${cqSubTabMode === 'knowledge' ? 'ক/খ জ্ঞান ও অনুধাবন' : 'পূর্ণাঙ্গ সৃজনশীল (CQ)'}</span></div>`;
+            html += `<div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl border border-slate-200"><button type="button" onclick="setCqSubTab('knowledge')" class="py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition ${cqSubTabMode === 'knowledge' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-800'}">জ্ঞান ও অনুধাবন</button><button type="button" onclick="setCqSubTab('full')" class="py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition ${cqSubTabMode === 'full' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-800'}">পূর্ণাঙ্গ প্রশ্ন</button></div>`;
+            html += `<div class="flex flex-wrap items-center gap-1.5">`;
+            html += `<button type="button" onclick="setCqSourceFilter('all')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${cqSourceFilter === 'all' ? 'bg-blue-50 text-blue-600 border-blue-500' : 'bg-white text-slate-600 border-slate-200'}">সব প্রশ্ন</button>`;
+            html += `<button type="button" onclick="setCqSourceFilter('college')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${cqSourceFilter === 'college' ? 'bg-blue-50 text-blue-600 border-blue-500' : 'bg-white text-slate-600 border-slate-200'}">কলেজ</button>`;
+            html += `<button type="button" onclick="setCqSourceFilter('board')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${cqSourceFilter === 'board' ? 'bg-blue-50 text-blue-600 border-blue-500' : 'bg-white text-slate-600 border-slate-200'}">বোর্ড</button>`;
+            html += `<button type="button" onclick="setCqSourceFilter('madrasah')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${cqSourceFilter === 'madrasah' ? 'bg-blue-50 text-blue-600 border-blue-500' : 'bg-white text-slate-600 border-slate-200'}">মাদরাসা</button>`;
+            html += `<select onchange="setCqTopicFilter(this.value)" class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 outline-none max-w-[130px]"><option value="all" ${cqTopicFilter === 'all' ? 'selected' : ''}>সব টপিক</option><option value="যৌতুক" ${cqTopicFilter === 'যৌতুক' ? 'selected' : ''}>যৌতুক ও প্রতিবাদ</option><option value="আত্মমর্যাদা" ${cqTopicFilter === 'আত্মমর্যাদা' ? 'selected' : ''}>আত্মমর্যাদাবোধ</option><option value="ব্যক্তিত্ব" ${cqTopicFilter === 'ব্যক্তিত্ব' ? 'selected' : ''}>ব্যক্তিত্বহীনতা</option></select>`;
+            html += `<select onchange="setCqYearFilter(this.value)" class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 outline-none"><option value="all" ${cqYearFilter === 'all' ? 'selected' : ''}>সব সাল</option><option value="২০২৬" ${cqYearFilter === '২০২৬' ? 'selected' : ''}>২০২৬</option><option value="২০২৫" ${cqYearFilter === '২০২৫' ? 'selected' : ''}>২০২৫</option><option value="২০২৪" ${cqYearFilter === '২০২৪' ? 'selected' : ''}>২০২৪</option><option value="২০২৩" ${cqYearFilter === '২০২৩' ? 'selected' : ''}>২০২৩</option><option value="২০২২" ${cqYearFilter === '২০২২' ? 'selected' : ''}>২০২২</option></select>`;
             html += `</div>`;
+
 
             if (filteredCqs.length === 0) {
                 html += `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">এই ফিল্টারে এখনো কোনো প্রশ্ন যুক্ত করা হয়নি।</div></div>`;
@@ -2453,6 +2454,166 @@
             html += `</div>`;
             cqArea.innerHTML = html;
         }
+        // মোবাইলের স্ক্রিন ডানে-বামে চওড়া হওয়া স্থায়ীভাবে বন্ধ করা
+        document.documentElement.style.overflowX = 'hidden';
+        document.body.style.overflowX = 'hidden';
+
+        // ==========================================
+        // ১. সুপার ফাস্ট লোডিং (LocalStorage ক্যাশিং সিস্টেম)
+        // ==========================================
+        (function initFastCache() {
+            try {
+                const cachedMcq = localStorage.getItem('dasl_cache_mcq');
+                const cachedNotes = localStorage.getItem('dasl_cache_notes');
+                const cachedCq = localStorage.getItem('dasl_cache_cq');
+
+                if (cachedMcq && typeof mcqData !== 'undefined' && mcqData.length === 0) {
+                    mcqData = JSON.parse(cachedMcq);
+                    if (typeof renderQuestions === 'function') renderQuestions();
+                    if (typeof updateAdminDashboard === 'function') updateAdminDashboard();
+                }
+                if (cachedNotes) chapterNotesData = JSON.parse(cachedNotes);
+                if (cachedCq) cqData = JSON.parse(cachedCq);
+            } catch (e) {}
+
+            if (typeof db !== 'undefined') {
+                db.ref('mcqs').on('value', snap => {
+                    const val = snap.val();
+                    if (val) {
+                        const list = Object.keys(val).map(k => ({ id: k, ...val[k] })).reverse();
+                        try { localStorage.setItem('dasl_cache_mcq', JSON.stringify(list)); } catch (e) {}
+                    }
+                });
+                db.ref('chapterNotes').on('value', snap => {
+                    if (snap.val()) {
+                        try { localStorage.setItem('dasl_cache_notes', JSON.stringify(snap.val())); } catch (e) {}
+                    }
+                });
+                db.ref('cqs').on('value', snap => {
+                    const val = snap.val();
+                    if (val) {
+                        const list = Object.keys(val).map(k => ({ id: k, ...val[k] })).reverse();
+                        try { localStorage.setItem('dasl_cache_cq', JSON.stringify(list)); } catch (e) {}
+                    }
+                });
+            }
+        })();
+
+        // ==========================================
+        // ২. পেজ রিফ্রেশ ও ধাপে ধাপে Back বাটন নেভিগেশন সিস্টেম
+        // ==========================================
+        let isRestoringNav = false;
+
+        function saveNavRoute(routeObj, hashStr) {
+            if (isRestoringNav) return;
+            try {
+                sessionStorage.setItem('dasl_last_route', JSON.stringify(routeObj));
+                window.history.pushState(routeObj, '', hashStr);
+            } catch (e) {}
+        }
+
+        const _baseSwitchTab = switchTab;
+        switchTab = function(tabName) {
+            _baseSwitchTab(tabName);
+            saveNavRoute({ type: 'tab', tab: tabName }, '#tab=' + tabName);
+        };
+
+        const _baseOpenHub = openSubjectHub;
+        openSubjectHub = function(subId) {
+            _baseOpenHub(subId);
+            saveNavRoute({ type: 'hub', subId: subId }, '#hub=' + subId);
+        };
+
+        const _baseOpenBoard = openBoardQuestionBank;
+        openBoardQuestionBank = function() {
+            _baseOpenBoard();
+            saveNavRoute({ type: 'board', subId: currentHubSubjectId }, '#board=' + currentHubSubjectId);
+        };
+
+        const _baseOpenTestPaper = openTestPaperBank;
+        openTestPaperBank = function() {
+            _baseOpenTestPaper();
+            saveNavRoute({ type: 'testpaper', subId: currentHubSubjectId }, '#testpaper=' + currentHubSubjectId);
+        };
+
+        const _baseOpenChapter = openChapterDetail;
+        openChapterDetail = function(subId, chapIdx) {
+            _baseOpenChapter(subId, chapIdx);
+            saveNavRoute({ type: 'chapter', subId: subId, chapIdx: chapIdx }, `#chapter=${subId}:${chapIdx}`);
+        };
+
+        const _baseOpenAdm = openAdmissionHub;
+        openAdmissionHub = function() {
+            _baseOpenAdm();
+            saveNavRoute({ type: 'admission' }, '#admission');
+        };
+
+        function restoreRouteState(st) {
+            if (!st) return;
+            isRestoringNav = true;
+            try {
+                if (st.type === 'tab') {
+                    _baseSwitchTab(st.tab || 'home');
+                } else if (st.type === 'hub' && st.subId) {
+                    _baseOpenHub(st.subId);
+                } else if (st.type === 'board' && st.subId) {
+                    currentHubSubjectId = st.subId;
+                    _baseOpenBoard();
+                } else if (st.type === 'testpaper' && st.subId) {
+                    currentHubSubjectId = st.subId;
+                    _baseOpenTestPaper();
+                } else if (st.type === 'chapter' && st.subId !== undefined) {
+                    currentHubSubjectId = st.subId;
+                    _baseOpenChapter(st.subId, st.chapIdx);
+                } else if (st.type === 'admission') {
+                    _baseOpenAdm();
+                } else {
+                    _baseSwitchTab('home');
+                }
+            } finally {
+                isRestoringNav = false;
+            }
+        }
+
+        window.addEventListener('popstate', function(event) {
+            if (event.state) {
+                restoreRouteState(event.state);
+            } else {
+                isRestoringNav = true;
+                _baseSwitchTab('home');
+                isRestoringNav = false;
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                const hash = window.location.hash;
+                let targetState = null;
+
+                if (hash.startsWith('#chapter=')) {
+                    const parts = hash.replace('#chapter=', '').split(':');
+                    targetState = { type: 'chapter', subId: parts[0], chapIdx: parseInt(parts[1], 10) || 0 };
+                } else if (hash.startsWith('#hub=')) {
+                    targetState = { type: 'hub', subId: hash.replace('#hub=', '') };
+                } else if (hash.startsWith('#board=')) {
+                    targetState = { type: 'board', subId: hash.replace('#board=', '') };
+                } else if (hash.startsWith('#testpaper=')) {
+                    targetState = { type: 'testpaper', subId: hash.replace('#testpaper=', '') };
+                } else if (hash === '#admission') {
+                    targetState = { type: 'admission' };
+                } else if (hash.startsWith('#tab=')) {
+                    targetState = { type: 'tab', tab: hash.replace('#tab=', '') };
+                } else {
+                    const saved = sessionStorage.getItem('dasl_last_route');
+                    if (saved) targetState = JSON.parse(saved);
+                }
+
+                if (targetState) {
+                    window.history.replaceState(targetState, '', window.location.hash || '#home');
+                    restoreRouteState(targetState);
+                }
+            }, 150);
+        });
 
 
 
