@@ -2702,23 +2702,23 @@ function loadAdminQuestionList() {
             }
         }
 
-             window.addEventListener('popstate', function(event) {
+                   // ব্রাউজারের আসল Hash Navigation ব্যবহার করে ১০০% গ্যারান্টিযুক্ত Back বাটন সাপোর্ট
+        window.addEventListener('popstate', function(event) {
             event.stopImmediatePropagation();
             if (navStack.length > 1) {
                 navStack.pop();
                 const prevRoute = navStack[navStack.length - 1];
                 try { sessionStorage.setItem('dasl_nav_stack', JSON.stringify(navStack)); } catch (e) {}
                 applyRouteView(prevRoute);
-                if (navStack.length > 1) {
-                    window.history.pushState({ idx: navStack.length - 1 }, '', '#step-' + navStack.length);
-                }
+                window.history.pushState({ safe: true }, '', '#view-' + navStack.length);
             } else {
                 applyRouteView({ type: 'tab', tab: 'home' });
             }
         }, true);
 
-
+        // পেজ ওপেন বা রিফ্রেশ দিলে বর্তমান পেজ ও ব্যাক বাফার তৈরি রাখা
         window.addEventListener('DOMContentLoaded', function() {
+            window.history.replaceState({ safe: true }, '', '#view-1');
             setTimeout(() => {
                 try {
                     const savedStack = sessionStorage.getItem('dasl_nav_stack');
@@ -2726,8 +2726,8 @@ function loadAdminQuestionList() {
                         const parsed = JSON.parse(savedStack);
                         if (Array.isArray(parsed) && parsed.length > 0) {
                             navStack = parsed;
-                            const current = navStack[navStack.length - 1];
-                            applyRouteView(current);
+                            window.history.pushState({ safe: true }, '', '#view-' + navStack.length);
+                            applyRouteView(navStack[navStack.length - 1]);
                             return;
                         }
                     }
