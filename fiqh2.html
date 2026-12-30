@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17130f">
+<title>DAKHIL ALIM SMART LEARNING | 2027 Suggestion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e2c47f;--gold2:#f5e2ad;--ink:#171513;--paper:#f7f0e3;--green:#171513;--green2:#30291f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f7f0e3;font-family:'Hind Siliguri',sans-serif;background:radial-gradient(ellipse at 50% 35%,#51402b 0%,#211b16 48%,#100e0c 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+.top{position:relative;z-index:2;text-align:center;padding:27px 16px 10px}
+.eyebrow{font:600 10px 'Playfair Display',serif;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+h1{font:700 clamp(25px,4vw,42px) 'Playfair Display',serif;margin:8px 0 3px;color:#fff6e7}
+.sub{font-size:13px;color:#c8bba7}
+.stage{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;padding:18px 10px 8px;min-height:min(77vh,850px)}
+#book-wrap{width:min(100%,1100px);display:flex;justify-content:center;align-items:center;perspective:1800px}
+#book{margin:auto}
+.page{background:var(--paper);color:#29231c;overflow:hidden;box-shadow:inset 0 0 28px #8b76501c}
+.paper{height:100%;width:100%;padding:19px 22px;background:linear-gradient(135deg,#fffaf0,#f2e8d6);position:relative;overflow:hidden}
+.paper:before{content:"";position:absolute;inset:9px;border:1px solid #c9a66c;pointer-events:none}
+.paper:after{content:"";position:absolute;inset:14px;border:1px solid #d9c59f;pointer-events:none}
+.cover{height:100%;width:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 28px;color:#f8e9c9;background:radial-gradient(circle at 35% 30%,#393126,#171513 62%,#090807);border:9px double #b9955d;outline:1px solid #b9955d;outline-offset:-17px}
+.cover:before,.cover:after{content:"✦";position:absolute;color:#d7b879;font-size:26px}
+.cover:before{top:24px}.cover:after{bottom:24px}
+.year{border:1px solid var(--gold);border-radius:30px;padding:5px 27px;font:800 25px 'Playfair Display';letter-spacing:3px;color:#f5d88f;box-shadow:0 0 0 4px #d6b47720}
+.cover .small{font:11px 'Playfair Display',serif;letter-spacing:4px;color:#d8bd8b}
+.cover h2{font:800 clamp(32px,5vw,49px) 'Playfair Display',serif;line-height:1.13;margin:20px 0 8px;color:#f1ce7e;text-shadow:0 3px 0 #68431b}
+.cover .suggest{font:700 clamp(19px,3vw,27px) 'Playfair Display';letter-spacing:2px;color:#f6dfad}
+.cover .bn{font-size:19px;font-weight:700;color:#f5d58c;margin-top:17px}
+.cover .inst{font-size:17px;font-weight:700;color:#fff0d0;margin-top:9px}
+.cover .orn{width:100px;height:1px;background:#c8a76e;margin:17px auto}
+.cover .code{font:12px 'Playfair Display',serif;letter-spacing:2px;color:#d9bd8b}
+.cover .footer{position:absolute;bottom:38px;font:11px 'Playfair Display';letter-spacing:4px;color:#d8bd8b}
+.paper-head{background:linear-gradient(110deg,#171513,#393126);color:#f7f0e3;padding:13px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #b8a06e}
+.paper-head .code{font-size:12px;font-weight:700}.paper-head .arabic{font:700 23px Amiri,serif;direction:rtl}
+.examline{text-align:center;color:#8a6a35;font:italic 17px 'Playfair Display';margin:12px 0 10px}
+.section-title{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(100deg,#393126,#171513);color:#fff;border-radius:8px;padding:7px 12px;margin:12px 0 8px;font-weight:700;font-size:14px}
+.section-title .ar{font:700 20px Amiri;direction:rtl}
+.q{display:flex;align-items:flex-start;gap:10px;background:#fffdf8;border:1px solid #e3d8c5;border-radius:8px;padding:12px 12px;margin:13px 0;box-shadow:0 1px 2px #6b563014;min-width:0;break-inside:avoid}
+.num{flex:0 0 23px;height:23px;border:1.5px solid #c6a45e;border-radius:50%;display:grid;place-items:center;color:#8a682d;font-weight:700;font-size:12px}
+.arq{direction:rtl;text-align:right;font:16px/1.85 Amiri,serif;color:#30291f;flex:1;min-width:0;overflow-wrap:anywhere}
+.note{font-size:11px;color:#7c6c51;text-align:center;margin-top:9px}
+.mentors-title{text-align:center;color:#9a7133;font:800 27px 'Playfair Display';margin:10px 0 16px}
+.mentor{background:linear-gradient(120deg,#171513,#30291f);color:#fff6e7;border:1px solid #c5a66b;border-radius:9px;text-align:center;padding:7px 5px;margin:6px 0}
+.mentor strong{display:block;font:700 15px 'Playfair Display',serif}
+.mentor span{display:block;color:#e2c17e;font:16px Amiri,serif;margin-top:2px}
+.mentor.featured{padding:9px;margin:8px 0}
+.mentor.featured strong{font-size:18px}
+.mentor-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.prepared{color:#9a7133;text-align:center;font:800 23px 'Playfair Display';margin:16px 0 8px}
+.prepared-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.prepared-grid div{border:1px solid #b9955d;border-radius:22px;text-align:center;padding:7px 3px;color:#30291f;font-weight:700;font-size:12px}
+.back{background:linear-gradient(145deg,#171513,#090807);color:#d9bd8b}
+.controls{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px 28px}
+.btn{border:1px solid #b9955d;background:linear-gradient(135deg,#463522,#21180f);color:#f8e9c9;padding:10px 17px;border-radius:30px;font:600 13px 'Hind Siliguri';cursor:pointer;transition:.2s}
+.btn:hover{background:#705332;transform:translateY(-2px)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.status{font-size:12px;color:#c9b99e;min-width:120px;text-align:center}
+@media(max-width:600px){.q{padding:10px 9px;margin:11px 0}.arq{font-size:14px;line-height:1.8}.top{padding-top:20px}.stage{min-height:62vh;padding:12px 3px 5px}.controls{gap:7px}.btn{padding:9px 12px;font-size:12px}.sub{font-size:11px}.paper{padding:15px 14px}.arq{font-size:14px;line-height:1.65}.q{padding:6px 7px;margin:7px 0}.section-title{margin:8px 0 5px}.mentor-grid{gap:5px}.mentor strong{font-size:12px}.mentor span{font-size:14px}.prepared-grid div{font-size:10px}}
+</style>
+</head>
+<body><header class="top">
+  <div class="eyebrow">DAKHIL ALIM · SMART LEARNING</div>
+  <h1>DAKHIL ALIM SMART LEARNING · 2027</h1>
+  <div class="sub">পাতা উল্টাও, পড়াশোনা এগিয়ে নাও</div>
+</header>
+<main class="stage"><div id="book-wrap"><div id="book"></div></div></main>
+<div class="controls">
+  <button class="btn" id="prev">← আগের পৃষ্ঠা</button>
+  <span class="status" id="status">বই তৈরি হচ্ছে...</span>
+  <button class="btn" id="next">পরের পৃষ্ঠা →</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+<script>
+const pages = [
+`<div class="cover">
+  <div class="year">2027</div>
+  <div class="small" style="margin-top:28px">ALIM</div>
+  <h2 style="font-size:clamp(25px,4vw,39px)">DAKHIL ALIM</h2><div class="suggest">SMART LEARNING</div>
+  <div class="bn">মুহতারাম ফরিদগঞ্জী হুজুর</div>
+  <div style="font-size:14px;color:#e6d2a8">উপাধ্যক্ষ</div>
+  <div class="orn"></div><div class="inst">দারুননাজাত মাদ্রাসা</div>
+  <div style="font-size:16px;color:#e6c98c">কিতাব বিভাগ</div>
+  <div class="orn"></div><div class="code">DAKHIL ALIM · SMART LEARNING</div>
+  <div class="footer">SUBJECT CODE : 332</div>
+</div>`,
+`<div class="paper">
+      <div class="paper-head"><div><div class="code">বিষয় কোড: ৩৩২</div><div style="font-size:11px">আল-ফিকহ ২য় পত্র · উসূলুল ফিকহ</div></div><div class="arabic">أصول الفقه والفرائض</div></div>
+      <div class="examline">Alim Exam - 2027</div>
+      <div class="section-title"><span>৬টি প্রশ্ন থাকবে; ৪টির উত্তর লিখতে হবে: ১৫×৪=৬০</span><span class="ar">قسم أصول الفقه</span></div>
+      <div class="q"><span class="num">১</span><div class="arq">أوضح معنى أصول الشرع؟ وما الفرق بين أصول الشرع وأصول الفقه؟ وما موضوعه وغرضه؟ بين مفصلاً.</div></div><div class="q"><span class="num">২</span><div class="arq">ما الفرق بين أصول الشرع وأصول الفقه؟ هل الاستحسان وتعامل الناس وقول الصحابي رضي الله عنه من أصول الشرع؟ بين بالإيضاح.</div></div><div class="q"><span class="num">৩</span><div class="arq">عرّف الكتاب لغة واصطلاحاً مع بيان فوائد قيوده، ثم أوضح هل القرآن اسم للنظم والمعنى جميعاً أم لا؟</div></div><div class="q"><span class="num">৪</span><div class="arq">ما هو الخاص؟ وما أقسامه؟ ثم اذكر حكمه وأقسامه بالوضاحة.</div></div><div class="q"><span class="num">৫</span><div class="arq">علام استشهد المصنف رحمه الله بقوله: «ويُبطل شرط الولاء والترتيب والتسمية والنية في آية الوضوء»؟ فصّل مع بيان اختلاف الأئمة.</div></div>
+      <div class="note">DAKHIL ALIM SMART LEARNING · উসূলুল ফিকহ · পৃষ্ঠা 1</div>
+    </div>`,
+`<div class="paper">
+      <div class="paper-head"><div><div class="code">বিষয় কোড: ৩৩২</div><div style="font-size:11px">আল-ফিকহ ২য় পত্র · উসূলুল ফিকহ</div></div><div class="arabic">أصول الفقه والفرائض</div></div>
+      <div class="examline">Alim Exam - 2027</div>
+      <div class="section-title"><span>৬টি প্রশ্ন থাকবে; ৪টির উত্তর লিখতে হবে: ১৫×৪=৬০</span><span class="ar">قسم أصول الفقه</span></div>
+      <div class="q"><span class="num">৬</span><div class="arq">علام استشهد المصنف رحمه الله بقوله: «ومخالفة الزوج الثاني بحديث الغسيلة، لا بقوله تعالى: حتى تنكح زوجاً غيره»؟ أوضح مع بيان اختلاف الأئمة.</div></div><div class="q"><span class="num">৭</span><div class="arq">هل الأمر يقتضي التكرار وتحمله؟ ما الاختلاف فيه بين الأئمة؟ أوضح المسألة مفصلاً.</div></div><div class="q"><span class="num">৮</span><div class="arq">هل الكفار مخاطبون بالأمر بالإيمان وبالمشروع من العقوبات والمعاملات؟ بيّن المسألة بالدليل.</div></div><div class="q"><span class="num">৯</span><div class="arq">ثم أشار المصنف رحمه الله بقوله: «ولا تثبت حرمة المصاهرة بالزنا»؟ فصّل المسألة مع بيان اختلاف الأئمة.</div></div><div class="q"><span class="num">১০</span><div class="arq">عرّف المشترك والمنقول ثم بيّن الفرق بينهما بالتفصيل.</div></div>
+      <div class="note">DAKHIL ALIM SMART LEARNING · উসূলুল ফিকহ · পৃষ্ঠা 2</div>
+    </div>`,
+`<div class="paper">
+      <div class="paper-head"><div><div class="code">বিষয় কোড: ৩৩২</div><div style="font-size:11px">আল-ফিকহ ২য় পত্র · উসূলুল ফিকহ</div></div><div class="arabic">أصول الفقه والفرائض</div></div>
+      <div class="examline">Alim Exam - 2027</div>
+      <div class="section-title"><span>৬টি প্রশ্ন থাকবে; ৪টির উত্তর লিখতে হবে: ১৫×৪=৬০</span><span class="ar">قسم أصول الفقه</span></div>
+      <div class="q"><span class="num">১০</span><div class="arq">عرّف المشترك والمنقول ثم بيّن الفرق بينهما بالتفصيل.</div></div><div class="q"><span class="num">১১</span><div class="arq">ما معنى الحقيقة لغة واصطلاحاً؟ اذكر حكمها وأقسامها بالتفصيل والتمثيل.</div></div><div class="q"><span class="num">১২</span><div class="arq">عرّف المجاز لغة وشرعاً، ثم بيّن حكمه، هل المجاز عموم أم لا؟ بيّن بالدليل كما بيّن المصنف رحمه الله.</div></div><div class="q"><span class="num">১৩</span><div class="arq">ما معنى الصريح والكناية؟ وما حكمهما؟ بيّن بالتفصيل.</div></div>
+      <div class="note">DAKHIL ALIM SMART LEARNING · উসূলুল ফিকহ · পৃষ্ঠা 3</div>
+    </div>`,
+`<div class="paper">
+      <div class="paper-head"><div><div class="code">বিষয় কোড: ৩৩২</div><div style="font-size:11px">আল-ফিকহ ২য় পত্র · ফারায়েয</div></div><div class="arabic">أصول الفقه والفرائض</div></div>
+      <div class="examline">Alim Exam - 2027</div>
+      <div class="section-title"><span>২টি প্রশ্নের উত্তর লিখতে হবে: ১৫×২=৩০</span><span class="ar">قسم الفرائض</span></div>
+      <div class="q"><span class="num">১</span><div class="arq">ما هو علم الفرائض؟ اذكر مع بيان موضوعه وغرضه ثم اشرح قوله: «إنها نصف العلم».</div></div><div class="q"><span class="num">২</span><div class="arq">ما هي الحقوق التي تتعلق بتركة الميت؟ اذكرها بالترتيب ثم بيّن الفروض المقدّرة في كتاب الله لأصحاب الفرائض موضحاً.</div></div><div class="q"><span class="num">৩</span><div class="arq">عرّف الجد الصحيح، ثم بيّن أحوال الجد الصحيح مفصلاً وممثلاً.</div></div><div class="q"><span class="num">৪</span><div class="arq">اذكر أحوال الأخت لأب وأم بالتفصيل والتمثيل.</div></div>
+      <div class="note">DAKHIL ALIM SMART LEARNING · ফারায়েয · পৃষ্ঠা 1</div>
+    </div>`,
+`<div class="paper">
+      <div class="paper-head"><div><div class="code">বিষয় কোড: ৩৩২</div><div style="font-size:11px">আল-ফিকহ ২য় পত্র · ফারায়েয</div></div><div class="arabic">أصول الفقه والفرائض</div></div>
+      <div class="examline">Alim Exam - 2027</div>
+      <div class="section-title"><span>২টি প্রশ্নের উত্তর লিখতে হবে: ১৫×২=৩০</span><span class="ar">قسم الفرائض</span></div>
+      <div class="q"><span class="num">৫</span><div class="arq">عرّف العصبة لغة واصطلاحاً، ثم بيّن أقسامها بالتفصيل.</div></div><div class="q"><span class="num">৬</span><div class="arq">عرّف العول، ثم اذكر مخارج التي تعول والتي لا تعول، وما هي المسألة المنبرية؟ أوضح ممثلاً.</div></div><div class="q"><span class="num">৭</span><div class="arq">ما هو الرد؟ بيّن مسائل الرد بالتفصيل والتمثيل.</div></div>
+      <div class="note">DAKHIL ALIM SMART LEARNING · ফারায়েয · পৃষ্ঠা 2</div>
+    </div>`,
+`<div class="paper"><div class="mentors-title">OUR INSPIRATION &amp; MENTORS</div><div class="mentor featured"><strong>A.K.M. Abu Bakar Siddique</strong><span>الشيخ العميد المحترم</span></div><div class="mentor featured"><strong>Mohammad Farid</strong><span>الشيخ الفريدغنجي المحترم</span><div style="font-size:12px;color:#e8d8b7">Vice Principal, Darunnazat Madrasah Kitab Bivag</div></div><div class="mentor-grid"><div class="mentor"><strong>Mohammad Bahauddin Rifat</strong><span>الشيخ الشريفبوري المحترم</span></div><div class="mentor"><strong>Mohammad Mahbubur Rahman</strong><span>الأستاذ محبوب (تكنولوجيا المعلومات)</span></div><div class="mentor"><strong>Mohammad Obaidul Hasan</strong><span>الشيخ البروري المحترم</span></div><div class="mentor"><strong>Mohammad Niamat Ullah</strong><span>الشيخ الكوميلائي المحترم</span></div><div class="mentor"><strong>Mohammad Ashiqur Rahman Hamidi</strong><span>الشيخ المنشيغنجي المحترم</span></div><div class="mentor"><strong>Mohammad Zubair Ahmed</strong><span>الشيخ الغازيبوري المحترم</span></div></div></div>`,
+`<div class="paper"><div class="mentors-title">OUR INSPIRATION &amp; MENTORS</div><div class="mentor-grid"><div class="mentor"><strong>Mohammad Abdullah Al Mamun</strong><span>الشيخ الماتيرانغوي المحترم</span></div><div class="mentor"><strong>Mohammad Noman Ahmed</strong><span>الشيخ السلهتي المحترم</span></div><div class="mentor"><strong>Mohammad Habibur Rahman</strong><span>الشيخ الأوليبوري المحترم</span></div><div class="mentor"><strong>Mohammad Nazmul Islam</strong><span>الشيخ السخيبوري المحترم</span></div><div class="mentor"><strong>Mohammad Faridul Islam</strong><span>الشيخ البدربوري المحترم</span></div><div class="mentor"><strong>Mohammad Wali Ullah</strong><span>أستاذ الإنجليزية</span></div><div class="mentor"><strong>Mohammad Elias Mahmud</strong><span>أستاذ العلوم</span></div><div class="mentor"><strong>Mohammad Morad Hossain</strong><span>أستاذ البنغالية</span></div></div><div class="prepared">PREPARED BY</div><div class="prepared-grid">
+<div>Abidur Rahman</div><div>Hujaifa As-Sabuni</div><div>Nafiz Shahriar</div>
+<div>Sayem Chowdhury</div><div>Mahdi Bin Mobarak</div></div>
+<div style="text-align:center;color:#8b6a35;font:700 11px 'Playfair Display';letter-spacing:3px;margin-top:16px">DAKHIL ALIM SMART LEARNING</div></div>`,
+`<div class="cover back"><div class="small">END OF BOOK</div><div class="orn"></div><h2 style="font-size:38px">শুভকামনা</h2><p>মনোযোগ দিয়ে পড়ো, সফলতা আসবেই।</p><div class="orn"></div><div class="code">DAKHIL ALIM · SMART LEARNING</div></div>`
+];
+
+
+// Rebuild every question section into smaller, balanced pages.
+// Two questions per page prevents Arabic text from spilling beyond the page frame.
+function splitQuestionPages(sourcePages) {
+  const output = [];
+  const seenQuestions = new Set();
+
+  for (const markup of sourcePages) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(markup, 'text/html');
+    const paper = doc.querySelector('.paper');
+    const questions = [...doc.querySelectorAll('.q')];
+
+    if (!paper || questions.length === 0) {
+      output.push(markup);
+      continue;
+    }
+
+    const header = paper.querySelector('.paper-head')?.outerHTML || '';
+    const examline = paper.querySelector('.examline')?.outerHTML || '';
+    const section = paper.querySelector('.section-title')?.outerHTML || '';
+    const note = paper.querySelector('.note')?.textContent?.trim() || 'DAKHIL ALIM SMART LEARNING';
+
+    const unique = [];
+    for (const q of questions) {
+      const key = q.textContent.replace(/\s+/g, ' ').trim();
+      if (!seenQuestions.has(key)) {
+        seenQuestions.add(key);
+        unique.push(q.outerHTML);
+      }
+    }
+
+    for (let i = 0; i < unique.length; i += 2) {
+      const chunk = unique.slice(i, i + 2).join('');
+      const pageNo = Math.floor(i / 2) + 1;
+      output.push(`
+        <div class="paper question-page">
+          ${header}
+          ${examline}
+          ${section}
+          <div class="question-list">${chunk}</div>
+          <div class="note">${note} · পৃষ্ঠা ${pageNo}</div>
+        </div>
+      `);
+    }
+  }
+  return output;
+}
+const balancedPages = splitQuestionPages(pages);
+pages.splice(0, pages.length, ...balancedPages);
+
+const bookEl=document.getElementById('book');
+pages.forEach(markup=>{const page=document.createElement('div');page.className='page';page.innerHTML=markup;bookEl.appendChild(page)});
+const flip=new St.PageFlip(bookEl,{width:520,height:735,size:'stretch',minWidth:280,maxWidth:520,minHeight:395,maxHeight:735,drawShadow:true,maxShadowOpacity:.32,showCover:true,mobileScrollSupport:false,flippingTime:850,usePortrait:true,startPage:0,autoSize:true});
+flip.loadFromHTML(document.querySelectorAll('#book .page'));
+const status=document.getElementById('status'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function update(i){const total=flip.getPageCount();status.textContent=`পৃষ্ঠা ${i+1} / ${total}`;prev.disabled=i<=0;next.disabled=i>=total-1}
+flip.on('flip',e=>update(e.data));update(0);
+prev.addEventListener('click',()=>flip.flipPrev());next.addEventListener('click',()=>flip.flipNext());
+</script>
+</body></html>
