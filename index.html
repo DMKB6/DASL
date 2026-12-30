@@ -2566,7 +2566,7 @@
             saveNavRoute({ type: 'admission' }, '#admission');
         };
 
-        // ৬. অধ্যায় বিস্তারিত ওপেন (কোনো ভারী লুপ ছাড়া ইনস্ট্যান্ট ওপেন)
+           // ৬. অধ্যায় বিস্তারিত ওপেন (আসল ফাংশন ব্যবহার করে ০.০০১ সেকেন্ডে ইনস্ট্যান্ট ওপেন)
         openChapterDetail = function(subId, chapIdx) {
             currentHubSubjectId = subId;
             chapMcqVisibleLimit = 15;
@@ -2576,27 +2576,20 @@
                 { type: 'অধ্যায় ১', title: (foundSub ? foundSub.name : '') + ' - ১ম অধ্যায়' }
             ];
             const chap = chapters[chapIdx];
-            if (!chap) return;
+            if (chap) currentOpenedChapterName = chap.title.trim();
 
-            currentOpenedChapterName = chap.title.trim();
+            // আসল ফাংশনটি চালানোর সময় সাময়িকভাবে MCQ লুপ বন্ধ রাখা যাতে পেজ হ্যাং না হয়
+            const _tempMcq = mcqData;
+            mcqData = [];
+            if (typeof origOpenChapterDetail === 'function') {
+                origOpenChapterDetail(subId, chapIdx);
+            }
+            mcqData = _tempMcq;
 
-            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
-            const detailSec = document.getElementById('chapterDetailView');
-            if (detailSec) detailSec.classList.remove('hidden');
-
-            const titleEl = document.getElementById('chapDetailTitle');
-            const badgeEl = document.getElementById('chapDetailBadge');
-            const subBadgeEl = document.getElementById('chapDetailSubName');
-            if (titleEl) titleEl.innerText = chap.title;
-            if (badgeEl) badgeEl.innerText = chap.type;
-            if (subBadgeEl && foundSub) subBadgeEl.innerText = foundSub.name;
-
-            if (typeof switchChapterTab === 'function') switchChapterTab('explanation');
             saveNavRoute({ type: 'chapter', subId: subId, chapIdx: chapIdx }, `#chapter=${subId}:${chapIdx}`);
-            window.scrollTo(0, 0);
-
             renderChapterNoteOnly();
         };
+
 
         function renderChapterNoteOnly() {
             const chapName = currentOpenedChapterName;
