@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17130f">
+<title>DAKHIL ALIM SMART LEARNING | Arabic 1st Paper 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17130f;--ink2:#30271d;--gold:#d7b879;--gold2:#f3dfa9;--paper:#f8f1e5;--paper2:#eee2cc}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 25%,#4b3b27 0%,#211a13 48%,#090807 100%);color:#f8f0df;font-family:'Hind Siliguri',sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+header{text-align:center;padding:24px 12px 8px;position:relative;z-index:2}
+.eyebrow{font:600 10px 'Playfair Display';letter-spacing:4px;color:var(--gold)}
+h1{font:700 clamp(22px,4vw,38px) 'Playfair Display';margin:8px 0;color:#fff4dc}
+.subtitle{font-size:13px;color:#d4c4a6}
+.stage{min-height:72vh;display:flex;align-items:center;justify-content:center;padding:12px 8px;position:relative;z-index:1}
+#book-wrap{width:min(100%,1080px);display:flex;justify-content:center;perspective:1800px}
+#book{margin:auto}
+.page{background:var(--paper);color:#29231b;overflow:hidden}
+.sheet{height:100%;width:100%;padding:22px 24px 42px;position:relative;overflow:hidden;background:linear-gradient(145deg,#fffaf0 0%,#f6eddd 58%,#eee1ca 100%)}
+.sheet:before{content:"";position:absolute;inset:9px;border:1px solid #c5a56b;pointer-events:none}
+.sheet:after{content:"";position:absolute;inset:14px;border:1px solid #dfcda9;pointer-events:none}
+.cover{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 25px;color:#f8e9c9;background:radial-gradient(circle at 28% 22%,#51412c 0%,#282119 48%,#0d0b09 100%);border:9px double #c5a56b;outline:1px solid #c5a56b;outline-offset:-17px;position:relative}
+.cover:before,.cover:after{content:"✦";position:absolute;color:var(--gold);font-size:26px}.cover:before{top:24px}.cover:after{bottom:24px}
+.year{font:800 26px 'Playfair Display';letter-spacing:4px;color:var(--gold2);border:1px solid var(--gold);border-radius:28px;padding:7px 28px}
+.cover h2{font:800 clamp(28px,5vw,48px) 'Playfair Display';color:var(--gold2);line-height:1.15;margin:25px 0 8px;text-shadow:0 3px 0 #4b3518}
+.cover .main-name{font:700 clamp(17px,3vw,25px) 'Playfair Display';letter-spacing:2px;color:#fff0ce}
+.cover .bn{font-size:18px;color:#f4d99e;font-weight:700;margin-top:22px}
+.rule{width:110px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto}
+.cover .small{font:11px 'Playfair Display';letter-spacing:3px;color:#d8bd8b}
+.cover .bottom{position:absolute;bottom:38px;font:11px 'Playfair Display';letter-spacing:3px;color:#d8bd8b}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px;color:#fff3d8;border:1px solid #c5a56b;border-radius:10px;background:linear-gradient(115deg,#0e0c0a,#30271d 52%,#51402a)}
+.head .bnhead{font-weight:700;font-size:13px}.head .arhead{font:700 24px Amiri;direction:rtl;text-align:right}
+.exam{text-align:center;color:#94713b;font:italic 17px 'Playfair Display';margin:11px 0}
+.section{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(110deg,#17130f,#463724 58%,#17130f);color:#fff4dd;border:1px solid #b99a61;border-radius:8px;padding:8px 12px;margin:11px 0 9px;font-weight:700;font-size:13px}
+.section .ar{font:700 20px Amiri;direction:rtl}
+.item{display:flex;align-items:flex-start;gap:10px;padding:12px 13px;margin:12px 0;background:linear-gradient(135deg,#fffefa,#f4ead8);border:1px solid #d7c49d;border-radius:8px;box-shadow:0 2px 5px #55401b12;min-width:0;break-inside:avoid}
+.no{flex:0 0 25px;height:25px;display:grid;place-items:center;border:1.5px solid #b9985e;border-radius:50%;color:#86652e;font-weight:700;font-size:12px}
+.ar{font:18px/2 Amiri,serif;direction:rtl;text-align:right;color:#29241d;flex:1;min-width:0;overflow-wrap:anywhere}
+.bntext{font-size:13px;color:#66543a;line-height:1.6}
+.footer{position:absolute;bottom:18px;left:25px;right:25px;text-align:center;color:#967747;font:10px 'Playfair Display';letter-spacing:2px}
+.mtitle{text-align:center;font:800 24px 'Playfair Display';color:#8b682f;margin:8px 0 14px}
+.mentor{background:linear-gradient(120deg,#17130f,#4a3925 70%,#17130f);color:#fff2d5;border:1px solid #c5a56b;border-radius:8px;text-align:center;padding:8px 6px;margin:6px 0}
+.mentor strong{display:block;font:700 14px 'Playfair Display'}.mentor span{display:block;font:15px Amiri;color:#e7cb8e;margin-top:2px}
+.mentor.featured{padding:10px;margin:8px 0}.mentor.featured strong{font-size:17px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
+.prepared{text-align:center;font:800 22px 'Playfair Display';color:#8b682f;margin:14px 0 8px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pgrid div{border:1px solid #b99a61;border-radius:20px;padding:6px 3px;text-align:center;color:#30271d;font-size:11px;font-weight:700;background:#fffaf0}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px 25px;position:relative;z-index:2}
+button{border:1px solid #c5a56b;background:linear-gradient(135deg,#4a3925,#17130f);color:#f8e9c9;border-radius:25px;padding:10px 17px;font:600 13px 'Hind Siliguri';cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}.status{min-width:115px;text-align:center;color:#d8c6a5;font-size:12px}
+@media(max-width:600px){header{padding-top:17px}.stage{min-height:62vh;padding:8px 2px}.sheet{padding:17px 16px 38px}.ar{font-size:16px;line-height:1.9}.item{padding:8px;margin:8px 0}.section{font-size:11px;padding:7px 8px}.section .ar{font-size:17px}.head{padding:9px 10px}.head .arhead{font-size:20px}.head .bnhead{font-size:11px}.mgrid{gap:4px}.mentor strong{font-size:11px}.mentor span{font-size:13px}.pgrid div{font-size:9px;padding:5px 2px}button{padding:9px 12px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">DAKHIL ALIM · SMART LEARNING</div><h1>DAKHIL ALIM SMART LEARNING</h1><div class="subtitle">ARABIC 1ST PAPER · CODE 333 · ALIM 2027</div></header>
+<main class="stage"><div id="book-wrap"><div id="book"></div></div></main>
+<nav class="controls"><button id="prev">← আগের পৃষ্ঠা</button><span class="status" id="status">বই তৈরি হচ্ছে...</span><button id="next">পরের পৃষ্ঠা →</button></nav>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+<script>
+const pages = [
+`<div class="cover"><div class="year">2027</div><div class="small" style="margin-top:25px">ALIM EXAM SUGGESTION</div><h2>DAKHIL ALIM</h2><div class="main-name">SMART LEARNING</div><div class="rule"></div><div class="bn">আরবি ১ম পত্র</div><div class="small">আদবি ও তারীখুল আদবি</div><div class="rule"></div><div class="main-name">العربية · الورقة الأولى</div><div class="bottom">SUBJECT CODE : 333</div></div>`,
+`<div class="sheet"><div class="head"><div class="bnhead">বিষয় কোড: ৩৩৩<br>আরবি ১ম পত্র (আদবি ও তারীখুল আদবি)</div><div class="arhead">اللُّغَةُ الْعَرَبِيَّةُ</div></div><div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>পাঠ্যবইভুক্ত প্রবন্ধসমূহ থেকে একটি নস থাকবে; উক্ত নসের অধীনে ১ ও ২ নং প্রশ্ন থাকবে (৮+১২=২০)</span><span class="ar">النص المدروس</span></div>
+<div class="item"><span class="no">১</span><div class="ar">وَإِنِّي أُوصِيكُمْ بِتَقْوَى اللَّهِ .......... فَقَدْ فَازَ فَوْزًا عَظِيمًا (خُطْبَةُ الرَّسُولِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ لِأَوَّلِ جُمُعَةٍ فِي مَسْجِدِ قُبَاء)</div></div>
+<div class="item"><span class="no">২</span><div class="ar">بَعَثَ اللَّهُ تَعَالَى سَيِّدَنَا مُحَمَّدًا .......... دَرَجَةَ الرِّعَايَةِ وَالْحِمَايَةِ (الْمَرْأَةُ وَكَيْفَ عَامَلَهَا الْإِسْلَامُ)</div></div>
+<div class="item"><span class="no">৩</span><div class="ar">وَاعْلَمُوا أَنَّ الْأَمَانَةَ .......... مِمَّا أَعْلَمُ مِنْ عِنْدِي (خُطْبَةُ عُمَرَ بْنِ عَبْدِ الْعَزِيزِ رَحِمَهُ اللَّهُ)</div></div>
+<div class="section"><span>নস গাইরে মাদরূস</span><span class="ar">النص غير المدروس</span></div>
+<div class="item"><span class="no">১</span><div class="ar">فِي الْقُرْآنِ الْكَرِيمِ آيَاتٌ كَثِيرَةٌ .......... يَحُثُّ عَلَيْهَا الْجَوَارِي وَالْوِلْدَانُ (أَهَمِّيَّةُ الصَّلَاةِ)</div></div>
+<div class="item"><span class="no">২</span><div class="ar">كَانَ عَبْدُ اللَّهِ بْنُ مَسْعُودٍ .......... وَعَلَّمَهُمْ بِتَفْسِيرِ كِتَابِ اللَّهِ (عَبْدُ اللَّهِ بْنُ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُ)</div></div>
+<div class="item"><span class="no">৩</span><div class="ar">هُوَ نُعْمَانُ بْنُ ثَابِتٍ وَكُنْيَتُهُ .......... فِي الْعِشْرِينَ مِنْ عُمْرِهِ (الْإِمَامُ الْأَعْظَمُ أَبُو حَنِيفَةَ رَحِمَهُ اللَّهُ)</div></div>
+<div class="item"><span class="no">৪</span><div class="ar">الْقُدْسُ عَاصِمَةُ فِلَسْطِينَ وَهِيَ بُقْعَةٌ عَزِيزَةٌ .......... يَجِبُ أَنْ تَكُونَ بِالتَّوَجُّهِ نَحْوَ الْقُدْسِ (الْقُدْسُ)</div></div>
+<div class="footer">ARABIC 1ST PAPER · CODE 333 · PAGE 01</div></div>`,
+`<div class="sheet"><div class="head"><div class="bnhead">বিষয় কোড: ৩৩৩<br>আরবি ১ম পত্র (আদবি ও তারীখুল আদবি)</div><div class="arhead">اللُّغَةُ الْعَرَبِيَّةُ</div></div><div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>রচনামূলক প্রশ্ন: ৩টি থাকবে; ১টির উত্তর লিখতে হবে (১০×১=১০)</span><span class="ar">النظم</span></div>
+<div class="item"><span class="no">১</span><div class="ar">اُكْتُبْ نُبْذَةً مِنْ حَيَاةِ الشَّاعِرِ الْعَلَّامَةِ عَبْدِ الرَّحْمَنِ الْكَرْشَغِرِّي رَحِمَهُ اللَّهُ (لَكَ الْحَمْدُ)</div></div>
+<div class="item"><span class="no">২</span><div class="ar">اُكْتُبْ خُلَاصَةَ قَصِيدَةِ وَرَقَةِ بْنِ نَوْفَلٍ بِشَأْنِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ (قَصِيدَةُ وَرَقَةِ بْنِ نَوْفَلٍ)</div></div>
+<div class="section"><span>সংক্ষিপ্ত প্রশ্ন: ৩টি থাকবে; ১টির উত্তর লিখতে হবে (৫×১=৫)</span><span class="ar">النظم</span></div>
+<div class="item"><span class="no">১</span><div class="ar">مَنْ هُوَ مَلِكُ السَّمَاءِ؟ وَمَاذَا نَفْعَلُ لِعِزَّتِهِ؟ (لَكَ الْحَمْدُ)</div></div>
+<div class="item"><span class="no">২</span><div class="ar">مَا الْمُرَادُ بِالنَّامُوسِ؟ وَلِمَ سُمِّيَ بِهِ؟ (قَصِيدَةُ وَرَقَةِ بْنِ نَوْفَلٍ)</div></div>
+<div class="item"><span class="no">৩</span><div class="ar">لِمَاذَا ذَهَبَتْ خَدِيجَةُ بِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِلَى وَرَقَةَ بْنِ نَوْفَلٍ؟ (قَصِيدَةُ وَرَقَةِ بْنِ نَوْفَلٍ)</div></div>
+<div class="footer">ARABIC 1ST PAPER · CODE 333 · PAGE 02</div></div>`,
+`<div class="sheet"><div class="head"><div class="bnhead">বিষয় কোড: ৩৩৩<br>আরবি ১ম পত্র (নযম ও ইনশা অংশ)</div><div class="arhead">تَتِمَّةُ النَّظْمِ وَالْإِنْشَاء</div></div><div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>ব্যাখ্যা: ৩টি থাকবে; ১টির উত্তর লিখতে হবে (৫×১=৫)</span><span class="ar">شرح الأبيات</span></div>
+<div class="item"><span class="no">১</span><div class="ar">مَلِيكُ السَّمَاوَاتِ وَالْأَرْضِهَا * يَدُومُ وَيَبْقَى وَالْخَلِيفَةُ تَنْفُدُ (لَكَ الْحَمْدُ)</div></div>
+<div class="item"><span class="no">২</span><div class="ar">نَبِيُّنَا فَأَحْمَدُ مُرْسَلُ الْعَالَمِينَ * حَدِيثُ كِتَابٍ إِنْ يَكُ حَقًّا يَا خَدِيجَةُ (قَصِيدَةُ وَرَقَةِ بْنِ نَوْفَلٍ)</div></div>
+<div class="item"><span class="no">৩</span><div class="ar">قُمْ لِلْمُعَلِّمِ وَفِّهِ التَّبْجِيلَا * كَادَ الْمُعَلِّمُ أَنْ يَكُونَ رَسُولًا (قُمْ لِلْمُعَلِّمِ)</div></div>
+<div class="section"><span>সংলাপ: ২টি বিষয় থাকবে; ১টি বিষয়ে সংলাপ লিখতে হবে (১০×১=১০)</span><span class="ar">الحوار</span></div>
+<div class="item"><span class="no">১</span><div class="ar">الْحِوَارُ بَيْنَ الطَّالِبَيْنِ / الصَّدِيقَيْنِ عَنِ الرِّحْلَةِ إِلَى سُنْدَرْبَنَ.</div></div>
+<div class="item"><span class="no">২</span><div class="ar">الْحِوَارُ بَيْنَ الْبَائِعِ وَالْمُشْتَرِي.</div></div>
+<div class="item"><span class="no">৩</span><div class="ar">الْحِوَارُ حَوْلَ الْهِوَايَةِ.</div></div>
+<div class="footer">ARABIC 1ST PAPER · CODE 333 · PAGE 03</div></div>`,
+`<div class="sheet"><div class="head"><div class="bnhead">বিষয় কোড: ৩৩৩<br>আরবি ১ম পত্র (ইনশা অংশ)</div><div class="arhead">الْفِقْرَةُ</div></div><div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>অনুচ্ছেদ লিখন: প্রশ্নের আলোকে উত্তর অনুযায়ী অনুচ্ছেদ লিখতে হবে (৫×১=৫)</span><span class="ar">الفقرة</span></div>
+<div class="item"><span class="no">১</span><div class="ar">اُكْتُبْ فِقْرَةً عَنْ «خُطْبَةِ الرَّسُولِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فِي أَوَّلِ جُمُعَةٍ بِقُبَاءَ» عَلَى أَسَاسِ الْأَجْوِبَةِ مِنَ الْأَسْئِلَةِ الْمُتَعَلِّقَةِ:<br>أ) أَيْنَ تَوَقَّفَ الرَّسُولُ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ عِنْدَ الْهِجْرَةِ؟ ب) مَتَى خَطَبَ الرَّسُولُ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ؟ ج) اُكْتُبِ النَّصَائِحَ الَّتِي أَلْقَاهَا فِي خُطْبَتِهِ.</div></div>
+<div class="item"><span class="no">২</span><div class="ar">اُكْتُبْ فِقْرَةً عَنِ «الْقُرْآنِ الْكَرِيمِ» عَلَى أَسَاسِ الْأَجْوِبَةِ مِنَ الْأَسْئِلَةِ الْمُتَعَلِّقَةِ:<br>أ) مَا هُوَ الْقُرْآنُ الْكَرِيمُ؟ ب) مَتَى نَزَلَ الْقُرْآنُ الْكَرِيمُ؟ ج) لِمَاذَا أَنْزَلَ اللَّهُ الْقُرْآنَ الْكَرِيمَ؟</div></div>
+<div class="item"><span class="no">৩</span><div class="ar">اُكْتُبْ فِقْرَةً عَنِ «الْمُسَاوَاةِ» عَلَى أَسَاسِ الْأَجْوِبَةِ مِنَ الْأَسْئِلَةِ الْمُتَعَلِّقَةِ:<br>أ) مِنْ أَيِّ جِهَةٍ النَّاسُ سَوَاءٌ؟ ب) لِمَ لَا يَنْبَغِي لِأَحَدٍ أَنْ يَفْخَرَ؟ ج) مَا مَعْنَى الْفَضْلِ؟</div></div>
+<div class="item"><span class="no">৪</span><div class="ar">اُكْتُبْ فِقْرَةً عَنْ «سَيِّدِ الْمُرْسَلِينَ» عَلَى أَسَاسِ الْأَجْوِبَةِ عَنِ الْأَسْئِلَةِ الْمُتَعَلِّقَةِ:<br>أ) مَنْ هُوَ سَيِّدُ الْمُرْسَلِينَ؟ ب) مَتَى بُعِثَ سَيِّدُ الْمُرْسَلِينَ بِالرِّسَالَةِ؟ ج) مَتَى تُوُفِّيَ سَيِّدُ الْمُرْسَلِينَ؟</div></div>
+<div class="footer">ARABIC 1ST PAPER · CODE 333 · PAGE 04</div></div>`,
+`<div class="sheet"><div class="head"><div class="bnhead">বিষয় কোড: ৩৩৩<br>আরবি ১ম পত্র (তারীখুল আদবি)</div><div class="arhead">اللُّغَةُ الْعَرَبِيَّةُ وَتَارِيخُ آدَابِهَا</div></div><div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>৭টি প্রশ্ন থাকবে; ৩টির উত্তর লিখতে হবে (৫×৩=১৫)</span><span class="ar">تاريخ الأدب</span></div>
+<div class="item"><span class="no">১</span><div class="ar">مَا مَعْنَى اللُّغَةِ؟ وَمَا الْمُرَادُ بِاللُّغَةِ الْعَرَبِيَّةِ؟</div></div>
+<div class="item"><span class="no">২</span><div class="ar">مَا هِيَ اللُّغَةُ الْعَرَبِيَّةُ؟ وَمَا أَهَمِّيَّتُهَا؟ بَيِّنْ.</div></div>
+<div class="item"><span class="no">৩</span><div class="ar">الشِّعْرُ الْجَاهِلِيُّ مَا هُوَ؟ وَمَا أَغْرَاضُهُ؟ بَيِّنْ.</div></div>
+<div class="item"><span class="no">৪</span><div class="ar">مَا هُوَ الْحَدِيثُ الشَّرِيفُ؟ وَمَا أُسْلُوبُهُ؟</div></div>
+<div class="item"><span class="no">৫</span><div class="ar">مَا هِيَ الْخَطَابَةُ؟ اُكْتُبْ أَنْوَاعَهَا.</div></div>
+<div class="item"><span class="no">৬</span><div class="ar">الْمَقَامَاتُ مَا هِيَ؟ بَيِّنْ خَصَائِصَهَا.</div></div>
+<div class="item"><span class="no">৭</span><div class="ar">مَتَى بَدَأَ الْعَصْرُ الْعَبَّاسِيُّ؟ وَكَمْ دَوْرًا لَهُ؟ بَيِّنْ مُخْتَصَرًا.</div></div>
+<div class="footer">ARABIC 1ST PAPER · CODE 333 · PAGE 05</div></div>`,
+`<div class="sheet"><div class="mtitle">OUR INSPIRATION &amp; MENTORS</div>
+<div class="mentor featured"><strong>A.K.M. Abu Bakar Siddique</strong><span>الشيخ العميد المحترم</span></div>
+<div class="mentor featured"><strong>Mohammad Farid</strong><span>الشيخ الفريدغنجي المحترم</span><div class="bntext" style="color:#e8d8b7">Vice Principal, Darunnazat Madrasah Kitab Bivag</div></div>
+<div class="mgrid">
+<div class="mentor"><strong>Mohammad Bahauddin Rifat</strong><span>الشيخ الشريفبوري المحترم</span></div>
+<div class="mentor"><strong>Mohammad Mahbubur Rahman</strong><span>الأستاذ محبوب (تكنولوجيا المعلومات)</span></div>
+<div class="mentor"><strong>Mohammad Obaidul Hasan</strong><span>الشيخ البروري المحترم</span></div>
+<div class="mentor"><strong>Mohammad Niamat Ullah</strong><span>الشيخ الكوميلائي المحترم</span></div>
+<div class="mentor"><strong>Mohammad Ashiqur Rahman Hamidi</strong><span>الشيخ المنشيغنجي المحترم</span></div>
+<div class="mentor"><strong>Mohammad Zubair Ahmed</strong><span>الشيخ الغازيبوري المحترم</span></div>
+<div class="mentor"><strong>Mohammad Abdullah Al Mamun</strong><span>الشيخ الماتيرانغوي المحترم</span></div>
+<div class="mentor"><strong>Mohammad Noman Ahmed</strong><span>الشيخ السلهتي المحترم</span></div>
+<div class="mentor"><strong>Mohammad Habibur Rahman</strong><span>الشيخ الأوليبوري المحترم</span></div>
+<div class="mentor"><strong>Mohammad Nazmul Islam</strong><span>الشيخ السخيبوري المحترم</span></div>
+<div class="mentor"><strong>Mohammad Faridul Islam</strong><span>الشيخ البدربوري المحترم</span></div>
+<div class="mentor"><strong>Mohammad Wali Ullah</strong><span>أستاذ الإنجليزية</span></div>
+<div class="mentor"><strong>Mohammad Elias Mahmud</strong><span>أستاذ العلوم</span></div>
+<div class="mentor"><strong>Mohammad Morad Hossain</strong><span>أستاذ البنغالية</span></div>
+</div><div class="prepared">PREPARED BY</div><div class="pgrid"><div>Abidur Rahman</div><div>Hujaifa As-Sabuni</div><div>Nafiz Shahriar</div><div>Sayem Chowdhury</div><div>Mahdi Bin Mobarak</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING</div></div>`,
+`<div class="cover"><div class="small">END OF BOOK</div><div class="rule"></div><h2 style="font-size:38px">শুভকামনা</h2><div class="main-name">KEEP LEARNING · KEEP GROWING</div><div class="rule"></div><div class="small">DAKHIL ALIM SMART LEARNING</div></div>`
+];
+// Paginate question sheets conservatively: one question card per page.
+// This prevents Arabic text from being clipped by the fixed-size 3D book pages.
+const paginatedPages=[];
+for(const markup of pages){
+  const probe=document.createElement('div'); probe.innerHTML=markup.trim();
+  const sheet=probe.querySelector('.sheet');
+  if(!sheet){paginatedPages.push(markup);continue;}
+  const items=[...sheet.querySelectorAll(':scope > .item')];
+  if(items.length===0){paginatedPages.push(markup);continue;}
+  const head=sheet.querySelector(':scope > .head')?.outerHTML||'';
+  const exam=sheet.querySelector(':scope > .exam')?.outerHTML||'';
+  const footer=sheet.querySelector(':scope > .footer')?.outerHTML||'';
+  let activeSection='';
+  let sectionForItem=[];
+  const children=[...sheet.children];
+  for(const child of children){
+    if(child.classList.contains('section')) activeSection=child.outerHTML;
+    if(child.classList.contains('item')) sectionForItem.push({item:child.outerHTML,section:activeSection});
+  }
+  sectionForItem.forEach((entry,index)=>{
+    const pageNo=String(paginatedPages.length).padStart(2,'0');
+    paginatedPages.push(`<div class="sheet">${head}${exam}${entry.section}${entry.item}<div class="footer">ARABIC 1ST PAPER · CODE 333 · PAGE ${pageNo}</div></div>`);
+  });
+}
+pages.length=0; pages.push(...paginatedPages);
+const book=document.getElementById('book');
+pages.forEach(markup=>{const el=document.createElement('div');el.className='page';el.innerHTML=markup;book.appendChild(el)});
+const flip=new St.PageFlip(book,{width:520,height:735,size:'stretch',minWidth:280,maxWidth:520,minHeight:395,maxHeight:735,drawShadow:true,maxShadowOpacity:.32,showCover:true,mobileScrollSupport:false,flippingTime:850,usePortrait:true,startPage:0,autoSize:true});
+flip.loadFromHTML(document.querySelectorAll('#book .page'));
+const status=document.getElementById('status'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function update(i){status.textContent=`পৃষ্ঠা ${i+1} / ${flip.getPageCount()}`;prev.disabled=i<=0;next.disabled=i>=flip.getPageCount()-1}
+flip.on('flip',e=>update(e.data));update(0);
+prev.onclick=()=>flip.flipPrev();next.onclick=()=>flip.flipNext();
+</script>
+</body></html>
