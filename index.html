@@ -2516,57 +2516,67 @@
 
    
 
-            // ==========================================
-        // চূড়ান্ত ক্লিন নেভিগেশন ও সুপার-ফাস্ট লোডিং সিস্টেম
+         // ==========================================
+        // ১০০% নির্ভুল নিজস্ব হিস্ট্রি স্ট্যাক ও ইনস্ট্যান্ট বিষয়/অধ্যায় সিস্টেম
         // ==========================================
         let isRestoringNav = false;
         let chapMcqVisibleLimit = 15;
+        let navStack = [{ type: 'tab', tab: 'home' }];
 
-        function saveNavRoute(routeObj, hashStr) {
+        function pushCustomRoute(routeObj, hashStr) {
             if (isRestoringNav) return;
+            const last = navStack[navStack.length - 1];
+            if (!last || JSON.stringify(last) !== JSON.stringify(routeObj)) {
+                navStack.push(routeObj);
+            }
             try {
-                sessionStorage.setItem('dasl_last_route', JSON.stringify(routeObj));
-                window.history.pushState(routeObj, '', hashStr);
+                sessionStorage.setItem('dasl_nav_stack', JSON.stringify(navStack));
+                window.history.pushState({ idx: navStack.length - 1 }, '', hashStr);
             } catch (e) {}
         }
 
-        // ১. মেইন ট্যাব পরিবর্তন
         const _cleanSwitchTab = switchTab;
         switchTab = function(tabName) {
             _cleanSwitchTab(tabName);
-            saveNavRoute({ type: 'tab', tab: tabName }, '#tab=' + tabName);
+            if (tabName === 'home') {
+                navStack = [{ type: 'tab', tab: 'home' }];
+            }
+            pushCustomRoute({ type: 'tab', tab: tabName }, '#tab=' + tabName);
         };
 
-        // ২. বিষয় পেজ ওপেন (Subject Hub)
         const _cleanOpenHub = openSubjectHub;
         openSubjectHub = function(subId) {
             currentHubSubjectId = subId;
+            const foundSub = subjects.find(s => s.id === subId);
+            const titleEl = document.getElementById('hubSubjectTitle');
+            if (titleEl && foundSub) titleEl.innerText = foundSub.name;
+
             _cleanOpenHub(subId);
-            saveNavRoute({ type: 'hub', subId: subId }, '#hub=' + subId);
+            pushCustomRoute({ type: 'hub', subId: subId }, '#hub=' + subId);
+            window.scrollTo(0, 0);
         };
 
-        // ৩. বোর্ড প্রশ্ন ব্যাংক (ব্যাক বাটনসহ)
         const _cleanOpenBoard = openBoardQuestionBank;
         openBoardQuestionBank = function() {
             _cleanOpenBoard();
-            saveNavRoute({ type: 'board', subId: currentHubSubjectId }, '#board=' + currentHubSubjectId);
+            pushCustomRoute({ type: 'board', subId: currentHubSubjectId }, '#board=' + currentHubSubjectId);
+            window.scrollTo(0, 0);
         };
 
-        // ৪. টেস্ট পেপার ব্যাংক (ব্যাক বাটনসহ)
         const _cleanOpenTestPaper = openTestPaperBank;
         openTestPaperBank = function() {
             _cleanOpenTestPaper();
-            saveNavRoute({ type: 'testpaper', subId: currentHubSubjectId }, '#testpaper=' + currentHubSubjectId);
+            pushCustomRoute({ type: 'testpaper', subId: currentHubSubjectId }, '#testpaper=' + currentHubSubjectId);
+            window.scrollTo(0, 0);
         };
 
-        // ৫. এডমিশন ব্যাংক
         const _cleanOpenAdm = openAdmissionHub;
         openAdmissionHub = function() {
             _cleanOpenAdm();
-            saveNavRoute({ type: 'admission' }, '#admission');
+            pushCustomRoute({ type: 'admission' }, '#admission');
+            window.scrollTo(0, 0);
         };
 
-           // ৬. অধ্যায় বিস্তারিত ওপেন (আসল ফাংশন ব্যবহার করে ০.০০১ সেকেন্ডে ইনস্ট্যান্ট ওপেন)
         openChapterDetail = function(subId, chapIdx) {
             currentHubSubjectId = subId;
             chapMcqVisibleLimit = 15;
@@ -2576,9 +2586,10 @@
                 { type: 'অধ্যায় ১', title: (foundSub ? foundSub.name : '') + ' - ১ম অধ্যায়' }
             ];
             const chap = chapters[chapIdx];
-            if (chap) currentOpenedChapterName = chap.title.trim();
+            if (!chap) return;
 
-            // আসল ফাংশনটি চালানোর সময় সাময়িকভাবে MCQ লুপ বন্ধ রাখা যাতে পেজ হ্যাং না হয়
+            currentOpenedChapterName = chap.title.trim();
+
             const _tempMcq = mcqData;
             mcqData = [];
             if (typeof origOpenChapterDetail === 'function') {
@@ -2586,10 +2597,10 @@
             }
             mcqData = _tempMcq;
 
-            saveNavRoute({ type: 'chapter', subId: subId, chapIdx: chapIdx }, `#chapter=${subId}:${chapIdx}`);
+            pushCustomRoute({ type: 'chapter', subId: subId, chapIdx: chapIdx }, `#chapter=${subId}:${chapIdx}`);
+            window.scrollTo(0, 0);
             renderChapterNoteOnly();
         };
-
 
         function renderChapterNoteOnly() {
             const chapName = currentOpenedChapterName;
@@ -2652,7 +2663,7 @@
             renderChapterNoteOnly();
         }
 
-        function restoreRouteState(st) {
+        function applyRouteView(st) {
             if (!st) return;
             isRestoringNav = true;
             try {
@@ -2679,47 +2690,35 @@
             }
         }
 
-            // পুরনো popstate লিসেনারকে ব্লক করে সঠিক ধাপে ব্যাক করানো
         window.addEventListener('popstate', function(event) {
             event.stopImmediatePropagation();
-            if (event.state) {
-                restoreRouteState(event.state);
-            } else if (currentHubSubjectId) {
-                isRestoringNav = true;
-                _cleanOpenHub(currentHubSubjectId);
-                isRestoringNav = false;
+            if (navStack.length > 1) {
+                navStack.pop();
+                const prevRoute = navStack[navStack.length - 1];
+                try { sessionStorage.setItem('dasl_nav_stack', JSON.stringify(navStack)); } catch (e) {}
+                applyRouteView(prevRoute);
             } else {
-                isRestoringNav = true;
-                _cleanSwitchTab('home');
-                isRestoringNav = false;
+                applyRouteView({ type: 'tab', tab: 'home' });
             }
         }, true);
 
-
         window.addEventListener('DOMContentLoaded', function() {
             setTimeout(() => {
-                const hash = window.location.hash;
-                let targetState = null;
-                if (hash.startsWith('#chapter=')) {
-                    const parts = hash.replace('#chapter=', '').split(':');
-                    targetState = { type: 'chapter', subId: parts[0], chapIdx: parseInt(parts[1], 10) || 0 };
-                } else if (hash.startsWith('#hub=')) {
-                    targetState = { type: 'hub', subId: hash.replace('#hub=', '') };
-                } else if (hash.startsWith('#board=')) {
-                    targetState = { type: 'board', subId: hash.replace('#board=', '') };
-                } else if (hash.startsWith('#testpaper=')) {
-                    targetState = { type: 'testpaper', subId: hash.replace('#testpaper=', '') };
-                } else if (hash === '#admission') {
-                    targetState = { type: 'admission' };
-                } else if (hash.startsWith('#tab=')) {
-                    targetState = { type: 'tab', tab: hash.replace('#tab=', '') };
-                }
-                if (targetState) {
-                    window.history.replaceState(targetState, '', hash);
-                    restoreRouteState(targetState);
-                }
-            }, 100);
+                try {
+                    const savedStack = sessionStorage.getItem('dasl_nav_stack');
+                    if (savedStack) {
+                        const parsed = JSON.parse(savedStack);
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            navStack = parsed;
+                            const current = navStack[navStack.length - 1];
+                            applyRouteView(current);
+                            return;
+                        }
+                    }
+                } catch (e) {}
+            }, 80);
         });
+
 
 
     </script>
