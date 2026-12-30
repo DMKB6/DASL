@@ -2504,46 +2504,7 @@ function loadAdminQuestionList() {
         document.documentElement.style.overflowX = 'hidden';
         document.body.style.overflowX = 'hidden';
 
-        // ==========================================
-        // ১. সুপার ফাস্ট লোডিং (LocalStorage ক্যাশিং সিস্টেম)
-        // ==========================================
-        (function initFastCache() {
-            try {
-                const cachedMcq = localStorage.getItem('dasl_cache_mcq');
-                const cachedNotes = localStorage.getItem('dasl_cache_notes');
-                const cachedCq = localStorage.getItem('dasl_cache_cq');
-
-                if (cachedMcq && typeof mcqData !== 'undefined' && mcqData.length === 0) {
-                    mcqData = JSON.parse(cachedMcq);
-                    if (typeof renderQuestions === 'function') renderQuestions();
-                    if (typeof updateAdminDashboard === 'function') updateAdminDashboard();
-                }
-                if (cachedNotes) chapterNotesData = JSON.parse(cachedNotes);
-                if (cachedCq) cqData = JSON.parse(cachedCq);
-            } catch (e) {}
-
-            if (typeof db !== 'undefined') {
-                db.ref('mcqs').on('value', snap => {
-                    const val = snap.val();
-                    if (val) {
-                        const list = Object.keys(val).map(k => ({ id: k, ...val[k] })).reverse();
-                        try { localStorage.setItem('dasl_cache_mcq', JSON.stringify(list)); } catch (e) {}
-                    }
-                });
-                db.ref('chapterNotes').on('value', snap => {
-                    if (snap.val()) {
-                        try { localStorage.setItem('dasl_cache_notes', JSON.stringify(snap.val())); } catch (e) {}
-                    }
-                });
-                db.ref('cqs').on('value', snap => {
-                    const val = snap.val();
-                    if (val) {
-                        const list = Object.keys(val).map(k => ({ id: k, ...val[k] })).reverse();
-                        try { localStorage.setItem('dasl_cache_cq', JSON.stringify(list)); } catch (e) {}
-                    }
-                });
-            }
-        })();
+       
 
    
 
@@ -2649,7 +2610,7 @@ function loadAdminQuestionList() {
         const _cleanSwitchChapTab = switchChapterTab;
         switchChapterTab = function(tab) {
             _cleanSwitchChapTab(tab);
-            if (tab === 'explanation') renderChapterNoteOnly();
+                       if (tab === 'note') renderChapterNoteOnly();
             if (tab === 'mcq') renderChapterMcqFast();
             if (tab === 'cq' && typeof renderAdvancedCqSection === 'function') renderAdvancedCqSection();
         };
