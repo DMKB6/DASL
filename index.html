@@ -331,7 +331,8 @@
 
                     <!-- Year Tabs (২০২৫, ২০২৪, ২০২৩, ২০২২, ২০১৯) -->
                     <div class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
-                        <button onclick="selectBoardYear('২০২৫', this)" class="byear-btn bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-bold shadow-sm shrink-0 transition">২০২৫</button>
+                                        <button onclick="selectBoardYear('২০২৬', this)" class="byear-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-full text-sm font-bold hover:border-blue-400 shrink-0 transition">২০২৬</button>
+                    <button onclick="selectBoardYear('২০২৫', this)" class="byear-btn bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-bold shadow-sm shrink-0 transition">২০২৫</button>
                         <button onclick="selectBoardYear('২০২৪', this)" class="byear-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-full text-sm font-semibold shrink-0 hover:bg-slate-50 transition">২০২৪</button>
                         <button onclick="selectBoardYear('২০২৩', this)" class="byear-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-full text-sm font-semibold shrink-0 hover:bg-slate-50 transition">২০২৩</button>
                         <button onclick="selectBoardYear('২০২২', this)" class="byear-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-full text-sm font-semibold shrink-0 hover:bg-slate-50 transition">২০২২</button>
@@ -1783,17 +1784,29 @@ function loadAdminQuestionList() {
             }
 
             const lines = rawText.split('\n');
-            const updates = {};
+                     const updates = {};
             let successCount = 0;
+            let skippedCount = 0;
 
             lines.forEach((line, index) => {
                 if (!line.trim()) return;
                 const parts = line.split('|').map(item => item.trim());
-                
+
                 if (parts.length >= 9) {
+                    const isDuplicate = mcqData.some(existing =>
+                        existing.subject === parts[0] &&
+                        existing.question && existing.question.trim() === parts[3] &&
+                        existing.tag && existing.tag.includes(parts[2])
+                    );
+
+                    if (isDuplicate) {
+                        skippedCount++;
+                        return;
+                    }
+
                     const newId = Date.now() + index;
                     const correctNum = parseInt(parts[8]) - 1;
-                    
+
                     updates['mcqs/' + newId] = {
                         id: newId,
                         subject: parts[0],
@@ -1808,10 +1821,15 @@ function loadAdminQuestionList() {
                 }
             });
 
+                      if (successCount === 0 && skippedCount > 0) {
+                alert(`সবগুলো (${skippedCount}টি) প্রশ্ন আগেই আপলোড করা আছে! নতুন কোনো প্রশ্ন পাওয়া যায়নি।`);
+                return;
+            }
             if (successCount === 0) {
                 alert('ফরম্যাট সঠিক হয়নি! প্রতিটি অংশের মাঝে | চিহ্ন ব্যবহার করুন।');
                 return;
             }
+
 
             db.ref().update(updates)
                 .then(() => {
@@ -1827,7 +1845,8 @@ function loadAdminQuestionList() {
         let selectedBoardYear = '২০২৫';
         let selectedBoardName = '';
 
-        const educationBoards = [
+        const educationBoards = [             
+            'Combined বোর্ড',
             'মাদরাসা বোর্ড (আলিম)',
             'ঢাকা বোর্ড',
             'রাজশাহী বোর্ড',
