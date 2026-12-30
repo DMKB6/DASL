@@ -2435,7 +2435,15 @@ function loadAdminQuestionList() {
             const cqArea = document.getElementById('chapCqContainer');
             if (!cqArea) return;
 
-            const chapName = currentOpenedChapterName;
+ 
+                        let chapName = currentOpenedChapterName;
+            if (!chapName) {
+                const titleEl = document.getElementById('chapDetailTitle');
+                if (titleEl) {
+                    chapName = titleEl.innerText.replace(' - সৃজনশীল (CQ) প্রশ্ন', '').replace(/[()]/g, '').trim();
+                    currentOpenedChapterName = chapName;
+                }
+            }
             const allChapCqs = cqData.filter(c => c.subject === currentHubSubjectId && c.chapter === chapName);
 
             if (allChapCqs.length === 0) {
