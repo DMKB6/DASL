@@ -1890,7 +1890,7 @@ function loadAdminQuestionList() {
                 : educationBoards;
 
                        if (selectedBoardYear === '২০২৬' && !madrasahOnlySubjects.includes(currentHubSubjectId)) {
-                boardsToShow = ['Combined বোর্ড'];
+                             boardsToShow = ['Combined বোর্ড', 'মাদরাসা বোর্ড (আলিম)'];
             } else if (selectedBoardYear !== '২০২৬') {
                 boardsToShow = boardsToShow.filter(b => b !== 'Combined বোর্ড');
             }
