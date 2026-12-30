@@ -2535,7 +2535,7 @@ function loadAdminQuestionList() {
         let chapMcqVisibleLimit = 15;
         let navStack = [{ type: 'tab', tab: 'home' }];
 
-        function pushCustomRoute(routeObj, hashStr) {
+              function pushCustomRoute(routeObj, hashStr) {
             if (isRestoringNav) return;
             const last = navStack[navStack.length - 1];
             if (!last || JSON.stringify(last) !== JSON.stringify(routeObj)) {
@@ -2543,8 +2543,10 @@ function loadAdminQuestionList() {
             }
             try {
                 sessionStorage.setItem('dasl_nav_stack', JSON.stringify(navStack));
-                window.history.pushState({ idx: navStack.length - 1 }, '', hashStr);
-            } catch (e) {}
+                isRestoringNav = true;
+                window.location.hash = hashStr;
+                setTimeout(() => { isRestoringNav = false; }, 30);
+            } catch (e) { isRestoringNav = false; }
         }
 
         const _cleanSwitchTab = switchTab;
@@ -2702,23 +2704,22 @@ function loadAdminQuestionList() {
             }
         }
 
-                   // ব্রাউজারের আসল Hash Navigation ব্যবহার করে ১০০% গ্যারান্টিযুক্ত Back বাটন সাপোর্ট
+                  // ইউজারের আসল Hash History ব্যবহার করে ১০০% গ্যারান্টিযুক্ত Back বাটন সাপোর্ট
         window.addEventListener('popstate', function(event) {
             event.stopImmediatePropagation();
+            if (isRestoringNav) return;
             if (navStack.length > 1) {
                 navStack.pop();
                 const prevRoute = navStack[navStack.length - 1];
                 try { sessionStorage.setItem('dasl_nav_stack', JSON.stringify(navStack)); } catch (e) {}
                 applyRouteView(prevRoute);
-                window.history.pushState({ safe: true }, '', '#view-' + navStack.length);
             } else {
                 applyRouteView({ type: 'tab', tab: 'home' });
             }
         }, true);
 
-        // পেজ ওপেন বা রিফ্রেশ দিলে বর্তমান পেজ ও ব্যাক বাফার তৈরি রাখা
+        // পেজ রিফ্রেশ দিলে বর্তমান পেজ ও ব্যাক হিস্ট্রি ফিরিয়ে আনা
         window.addEventListener('DOMContentLoaded', function() {
-            window.history.replaceState({ safe: true }, '', '#view-1');
             setTimeout(() => {
                 try {
                     const savedStack = sessionStorage.getItem('dasl_nav_stack');
@@ -2726,7 +2727,6 @@ function loadAdminQuestionList() {
                         const parsed = JSON.parse(savedStack);
                         if (Array.isArray(parsed) && parsed.length > 0) {
                             navStack = parsed;
-                            window.history.pushState({ safe: true }, '', '#view-' + navStack.length);
                             applyRouteView(navStack[navStack.length - 1]);
                             return;
                         }
@@ -2734,7 +2734,6 @@ function loadAdminQuestionList() {
                 } catch (e) {}
             }, 80);
         });
-
 
 
     </script>
