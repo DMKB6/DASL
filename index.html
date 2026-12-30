@@ -871,7 +871,7 @@
 
 
         // Sample MCQ Database
-        const mcqData = [
+       let mcqData = [
             {
                 id: 1,
                 subject: 'ICT',
@@ -2679,7 +2679,9 @@
             }
         }
 
-        window.onpopstate = function(event) {
+            // পুরনো popstate লিসেনারকে ব্লক করে সঠিক ধাপে ব্যাক করানো
+        window.addEventListener('popstate', function(event) {
+            event.stopImmediatePropagation();
             if (event.state) {
                 restoreRouteState(event.state);
             } else if (currentHubSubjectId) {
@@ -2691,7 +2693,8 @@
                 _cleanSwitchTab('home');
                 isRestoringNav = false;
             }
-        };
+        }, true);
+
 
         window.addEventListener('DOMContentLoaded', function() {
             setTimeout(() => {
