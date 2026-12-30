@@ -2702,17 +2702,21 @@ function loadAdminQuestionList() {
             }
         }
 
-        window.addEventListener('popstate', function(event) {
+             window.addEventListener('popstate', function(event) {
             event.stopImmediatePropagation();
             if (navStack.length > 1) {
                 navStack.pop();
                 const prevRoute = navStack[navStack.length - 1];
                 try { sessionStorage.setItem('dasl_nav_stack', JSON.stringify(navStack)); } catch (e) {}
                 applyRouteView(prevRoute);
+                if (navStack.length > 1) {
+                    window.history.pushState({ idx: navStack.length - 1 }, '', '#step-' + navStack.length);
+                }
             } else {
                 applyRouteView({ type: 'tab', tab: 'home' });
             }
         }, true);
+
 
         window.addEventListener('DOMContentLoaded', function() {
             setTimeout(() => {
