@@ -1933,68 +1933,30 @@ function loadAdminQuestionList() {
             modal.classList.remove('flex');
         }
 
-        function startBoardPractice(qType) {
+               function startBoardPractice(qType) {
             closeQuestionTypeModal();
             const foundSub = subjects.find(s => s.id === currentHubSubjectId);
             const subName = foundSub ? foundSub.name : currentHubSubjectId;
 
+            // বোর্ড প্রশ্নে 'অধ্যায়ের ব্যাখ্যা' ট্যাবটি লুকিয়ে রাখা
+            const noteTabBtn = document.getElementById('ctab-note');
+            if (noteTabBtn) noteTabBtn.classList.add('hidden');
+
+            currentOpenedChapterName = `${selectedBoardName} ${selectedBoardYear}`.trim();
+
+            document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById('sec-chapter-detail').classList.remove('hidden');
+            document.getElementById('chapSubjectBadge').innerText = `${subName} • ${selectedBoardName} ${selectedBoardYear}`;
+            document.getElementById('chapDetailTitle').innerText = `${selectedBoardName} (${selectedBoardYear})`;
+
             if (qType === 'cq') {
-                document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
-                document.getElementById('sec-chapter-detail').classList.remove('hidden');
-                document.getElementById('chapSubjectBadge').innerText = `${subName} • ${selectedBoardName} ${selectedBoardYear}`;
-                document.getElementById('chapDetailTitle').innerText = `${selectedBoardName} (${selectedBoardYear}) - সৃজনশীল (CQ) প্রশ্ন`;
-                document.getElementById('chapCqContainer').innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center space-y-2"><p class="font-bold text-slate-800">${selectedBoardName} (${selectedBoardYear})-এর সৃজনশীল প্রশ্ন</p><p class="text-sm text-slate-500">এই বোর্ডের সৃজনশীল (CQ) প্রশ্নসমূহ শীঘ্রই অ্যাডমিন প্যানেল থেকে যুক্ত করা হবে।</p></div>`;
                 switchChapterTab('cq');
-                return;
+            } else {
+                switchChapterTab('mcq');
             }
-
-            const tagKeyword = `${selectedBoardName} ${selectedBoardYear}`;
-            const filteredBoardMcqs = mcqData.filter(q => q.subject === currentHubSubjectId && q.tag && q.tag.includes(tagKeyword));
-
-            switchTab('practice');
-            document.getElementById('subjectSelectFilter').value = currentHubSubjectId;
-            document.getElementById('practiceSubjectTitle').innerText = `${subName} - ${selectedBoardName} (${selectedBoardYear})`;
-
-            const container = document.getElementById('questionsContainer');
-            if (filteredBoardMcqs.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white p-8 rounded-2xl border border-slate-200 text-center space-y-3">
-                        <p class="text-slate-600 font-semibold">${selectedBoardName} (${selectedBoardYear})-এর কোনো MCQ এখনো আপলোড করা হয়নি।</p>
-                        <button onclick="openBoardQuestionBank()" class="bg-blue-600 text-white px-4 py-2 rounded-xl text-xs font-bold">&larr; অন্য বোর্ড নির্বাচন করুন</button>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = '';
-            const optionLabels = ['ক', 'খ', 'গ', 'ঘ'];
-            filteredBoardMcqs.forEach((q, idx) => {
-                let optionsHTML = '';
-                q.options.forEach((opt, oIdx) => {
-                    optionsHTML += `
-                        <button onclick="checkAnswer(${q.id}, ${oIdx}, ${q.answer}, this)" class="opt-btn-${q.id} w-full text-left p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-center gap-3 text-sm">
-                            <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center text-xs shrink-0">${optionLabels[oIdx]}</span>
-                            <span class="flex-1">${escapeHTML(opt)}</span>
-                        </button>
-                    `;
-                });
-
-                container.innerHTML += `
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-semibold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-md">${escapeHTML(q.tag)}</span>
-                            <span class="text-xs text-slate-400">প্রশ্ন #${idx + 1}</span>
-                        </div>
-                                              <div><span class="inline-block bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded mb-2">প্রশ্ন ${idx + 1}</span>${formatQuestionHTML(q.question)}</div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optionsHTML}</div>
-                        <div id="exp-${q.id}" class="hidden bg-emerald-50/70 border-l-4 border-emerald-500 p-4 rounded-r-xl text-sm text-slate-700 space-y-1">
-                            <p class="font-bold text-emerald-800 text-xs"><i class="fas fa-lightbulb text-amber-500 mr-1"></i> সঠিক উত্তরের ব্যাখ্যা:</p>
-                            <p class="leading-relaxed">${escapeHTML(q.explanation)}</p>
-                        </div>
-                    </div>
-                `;
-            });
+            window.scrollTo(0, 0);
         }
+
         // এক ক্লিকে নির্দিষ্ট বিষয়ের সব প্রশ্ন Firebase থেকে মুছে ফেলার ফাংশন
         function deleteSubjectQuestions() {
             const subId = document.getElementById('deleteSubjectSelect').value;
@@ -2586,7 +2548,8 @@ function loadAdminQuestionList() {
         openChapterDetail = function(subId, chapIdx) {
             currentHubSubjectId = subId;
             chapMcqVisibleLimit = 15;
-
+            const noteTabBtn = document.getElementById('ctab-note');
+            if (noteTabBtn) noteTabBtn.classList.remove('hidden');
             const foundSub = subjects.find(s => s.id === subId);
             const chapters = chaptersDatabase[subId] || [
                 { type: 'অধ্যায় ১', title: (foundSub ? foundSub.name : '') + ' - ১ম অধ্যায়' }
