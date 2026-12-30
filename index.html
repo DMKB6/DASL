@@ -2535,7 +2535,7 @@ function loadAdminQuestionList() {
         let chapMcqVisibleLimit = 15;
         let navStack = [{ type: 'tab', tab: 'home' }];
 
-              function pushCustomRoute(routeObj, hashStr) {
+               function pushCustomRoute(routeObj, hashStr) {
             if (isRestoringNav) return;
             const last = navStack[navStack.length - 1];
             if (!last || JSON.stringify(last) !== JSON.stringify(routeObj)) {
@@ -2543,10 +2543,7 @@ function loadAdminQuestionList() {
             }
             try {
                 sessionStorage.setItem('dasl_nav_stack', JSON.stringify(navStack));
-                isRestoringNav = true;
-                window.location.hash = hashStr;
-                setTimeout(() => { isRestoringNav = false; }, 30);
-            } catch (e) { isRestoringNav = false; }
+            } catch (e) {}
         }
 
         const _cleanSwitchTab = switchTab;
