@@ -2927,7 +2927,21 @@ function startBoardPractice(qType) {
             }, 80);
         });
 
-// বাংলা ২য় পত্রের (Bangla2) জন্য স্পেশাল CQ ভিউ (উদ্দীপক, গ, ঘ ও সাব-ট্যাব ছাড়া)
+// বাংলা ২য় পত্রের (Bangla2) জন্য স্পেশাল CQ ভিউ (উদ্দীপক, গ, ঘ ও সাব-ট্যাব ছাড়া + সুন্দর লাইন ব্রেক)
+function formatBangla2Question(rawText) {
+    let safe = escapeHTML(rawText);
+    // কোলনের (:) পর নতুন লাইন তৈরি করা (যেমন: ...নির্ণয় করো: এর পর শব্দগুলো নিচে নামবে)
+    safe = safe.replace(/:\s*/g, ':<br><span class="font-normal text-slate-700 block mt-1">');
+    if (safe.includes(':<br>')) {
+        safe += '</span>';
+    }
+    // রোমান সংখ্যা (i), (ii), (iii)... গুলোকে আলাদা আলাদা লাইনে নামানো
+    safe = safe.replace(/\s*(\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x|ক|খ|গ|ঘ|ঙ)\))/gi, '<br><span class="inline-block mt-1">$1</span>');
+    // প্রথম রোমান সংখ্যার আগে অতিরিক্ত <br> থাকলে তা সরানো
+    safe = safe.replace(/<span class="font-normal text-slate-700 block mt-1"><br>/g, '<span class="font-normal text-slate-700 block mt-1">');
+    return safe;
+}
+
 const _origRenderAdvancedCqSection = renderAdvancedCqSection;
 renderAdvancedCqSection = function() {
     if (currentHubSubjectId !== 'Bangla2') {
@@ -2969,9 +2983,9 @@ renderAdvancedCqSection = function() {
             subQHtml += `
                 <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
                     <div onclick="document.getElementById('${ansId}').classList.toggle('hidden')" class="p-3.5 flex items-start justify-between gap-3 cursor-pointer hover:bg-slate-50 transition">
-                        <div class="flex items-start gap-2.5">
+                        <div class="flex items-start gap-2.5 flex-1">
                             <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-bold shrink-0 mt-0.5">${sq.key}</span>
-                            <p class="text-sm font-semibold text-slate-800 leading-relaxed">${escapeHTML(sq.q)}</p>
+                            <div class="text-sm font-semibold text-slate-800 leading-relaxed w-full">${formatBangla2Question(sq.q)}</div>
                         </div>
                         <i class="fas fa-chevron-down text-slate-400 text-xs mt-1.5"></i>
                     </div>
