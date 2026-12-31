@@ -2947,24 +2947,21 @@ function startBoardPractice(qType) {
             }, 80);
         });
 
-// বাংলা ২য় পত্রের (Bangla2) জন্য স্পেশাল CQ ভিউ (উদ্দীপক, গ, ঘ ও সাব-ট্যাব ছাড়া + সুন্দর লাইন ব্রেক)
+// বাংলা ২য় পত্র (Bangla2) ও হাদিসের (Hadith) জন্য স্পেশাল CQ ভিউ
 function formatBangla2Question(rawText) {
     let safe = escapeHTML(rawText);
-    // কোলনের (:) পর নতুন লাইন তৈরি করা (যেমন: ...নির্ণয় করো: এর পর শব্দগুলো নিচে নামবে)
     safe = safe.replace(/:\s*/g, ':<br><span class="font-normal text-slate-700 block mt-1">');
     if (safe.includes(':<br>')) {
         safe += '</span>';
     }
-    // রোমান সংখ্যা (i), (ii), (iii)... গুলোকে আলাদা আলাদা লাইনে নামানো
     safe = safe.replace(/\s*(\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x|ক|খ|গ|ঘ|ঙ)\))/gi, '<br><span class="inline-block mt-1">$1</span>');
-    // প্রথম রোমান সংখ্যার আগে অতিরিক্ত <br> থাকলে তা সরানো
     safe = safe.replace(/<span class="font-normal text-slate-700 block mt-1"><br>/g, '<span class="font-normal text-slate-700 block mt-1">');
     return safe;
 }
 
 const _origRenderAdvancedCqSection = renderAdvancedCqSection;
 renderAdvancedCqSection = function() {
-    if (currentHubSubjectId !== 'Bangla2') {
+    if (currentHubSubjectId !== 'Bangla2' && currentHubSubjectId !== 'Hadith') {
         _origRenderAdvancedCqSection();
         return;
     }
@@ -2981,7 +2978,7 @@ renderAdvancedCqSection = function() {
         }
     }
 
-    const allChapCqs = cqData.filter(c => c.subject === 'Bangla2' && c.chapter === chapName);
+    const allChapCqs = cqData.filter(c => c.subject === currentHubSubjectId && c.chapter === chapName);
     if (allChapCqs.length === 0) {
         cqArea.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">এই অধ্যায়ে এখনো কোনো প্রশ্ন আপলোড করা হয়নি।</div>`;
         return;
@@ -2991,21 +2988,29 @@ renderAdvancedCqSection = function() {
     html += `<div class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">মোট ${allChapCqs.length}টি প্রশ্ন</span></div>`;
 
     allChapCqs.forEach((c, idx) => {
-        const subQs = [
-            { key: 'ক', q: c.qA, a: c.aA },
-            { key: 'খ', q: c.qB, a: c.aB }
-        ];
+        // বাংলা ২য় পত্রে ক, খ এবং হাদিসে ক, খ, গ (ঘ বাদ)
+        const subQs = currentHubSubjectId === 'Hadith'
+            ? [
+                { key: 'ক', q: c.qA, a: c.aA },
+                { key: 'খ', q: c.qB, a: c.aB },
+                { key: 'গ', q: c.qC, a: c.aC }
+              ]
+            : [
+                { key: 'ক', q: c.qA, a: c.aA },
+                { key: 'খ', q: c.qB, a: c.aB }
+              ];
 
         let subQHtml = '';
         subQs.forEach((sq, sIdx) => {
             if (!sq.q || sq.q === '-') return;
-            const ansId = `b2-ans-${c.id}-${sIdx}`;
+            const ansId = `sp-ans-${c.id}-${sIdx}`;
+            const formattedQ = currentHubSubjectId === 'Bangla2' ? formatBangla2Question(sq.q) : escapeHTML(sq.q);
             subQHtml += `
                 <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
                     <div onclick="document.getElementById('${ansId}').classList.toggle('hidden')" class="p-3.5 flex items-start justify-between gap-3 cursor-pointer hover:bg-slate-50 transition">
                         <div class="flex items-start gap-2.5 flex-1">
                             <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-bold shrink-0 mt-0.5">${sq.key}</span>
-                            <div class="text-sm font-semibold text-slate-800 leading-relaxed w-full">${formatBangla2Question(sq.q)}</div>
+                            <div class="text-sm font-semibold text-slate-800 leading-relaxed w-full">${formattedQ}</div>
                         </div>
                         <i class="fas fa-chevron-down text-slate-400 text-xs mt-1.5"></i>
                     </div>
@@ -3017,12 +3022,21 @@ renderAdvancedCqSection = function() {
             `;
         });
 
+        // হাদিসের মূল আরবি ইবারত (উদ্দীপক) থাকলে দেখাবে, আর '-' থাকলে দেখাবে না
+        const stemHtml = (currentHubSubjectId === 'Hadith' && c.stem && c.stem !== '-')
+            ? `<div class="bg-slate-50 border-l-4 border-blue-500 p-4 rounded-r-xl text-sm text-slate-700 leading-relaxed">
+                   <span class="block text-xs font-bold text-blue-700 mb-1">উদ্দীপক</span>
+                   ${escapeHTML(c.stem).replace(/\n/g, '<br>')}
+               </div>`
+            : '';
+
         html += `
             <div class="bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
                 <div class="flex items-center gap-2 border-b border-slate-100 pb-2.5">
                     <span class="bg-blue-50 text-blue-600 text-xs font-bold px-2.5 py-1 rounded-md">প্রশ্ন ${idx + 1}</span>
                     <span class="text-xs font-semibold text-slate-500">${escapeHTML(c.source || '')}</span>
                 </div>
+                ${stemHtml}
                 <div class="space-y-2.5">
                     ${subQHtml}
                 </div>
@@ -3033,6 +3047,7 @@ renderAdvancedCqSection = function() {
     html += `</div>`;
     cqArea.innerHTML = html;
 };
+
 
 
 window.renderAdminCqList = function() {
@@ -3115,8 +3130,12 @@ window.deleteSelectedAdminCqs = async function() {
     }
 };
 
+let lastRenderedCqCount = -1;
 setInterval(() => {
-    if (document.getElementById('adminCqListContainer')?.innerHTML.includes('লোড হচ্ছে')) renderAdminCqList();
+    if (typeof cqData !== 'undefined' && cqData.length !== lastRenderedCqCount) {
+        lastRenderedCqCount = cqData.length;
+        renderAdminCqList();
+    }
 }, 1000);
 
     </script>
