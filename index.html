@@ -3013,6 +3013,49 @@ renderAdvancedCqSection = function() {
     html += `</div>`;
     cqArea.innerHTML = html;
 };
+// শুধুমাত্র অ্যাডমিন লগইন থাকলেই প্রতিটি CQ কার্ডের ডান পাশে ডিলিট বাটন দেখাবে
+setInterval(() => {
+    const adminMenu = document.getElementById('nav-admin');
+    const isAdminLoggedIn = adminMenu && !adminMenu.classList.contains('hidden');
+    const cqArea = document.getElementById('chapCqContainer');
+    if (!cqArea) return;
+
+    const cards = cqArea.querySelectorAll('.bg-white.rounded-2xl');
+    cards.forEach((card) => {
+        const existingBtn = card.querySelector('.cq-del-btn');
+        if (!isAdminLoggedIn) {
+            if (existingBtn) existingBtn.remove();
+            return;
+        }
+        if (existingBtn) return;
+
+        const header = card.querySelector('.flex.items-center');
+        if (!header) return;
+
+        const textContent = card.innerText;
+        const matchedCq = cqData.find(c => c.qA && textContent.includes(c.qA.slice(0, 25)));
+        if (!matchedCq) return;
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'cq-del-btn ml-auto bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold px-2.5 py-1 rounded-md border border-rose-200 transition';
+        delBtn.innerHTML = '<i class="fas fa-trash-alt mr-1"></i> ডিলিট';
+        delBtn.onclick = async () => {
+            if (!confirm('আপনি কি নিশ্চিত এই সৃজনশীল প্রশ্নটি ডিলিট করতে চান?')) return;
+            try {
+                if (typeof db !== 'undefined') {
+                    await db.ref('cqs/' + matchedCq.id).remove();
+                }
+                const idx = cqData.findIndex(item => item.id === matchedCq.id);
+                if (idx > -1) cqData.splice(idx, 1);
+                card.remove();
+                alert('প্রশ্নটি সফলভাবে ডিলিট হয়েছে!');
+            } catch (err) {
+                alert('ডিলিট করতে সমস্যা হয়েছে: ' + err.message);
+            }
+        };
+        header.appendChild(delBtn);
+    });
+}, 1000);
 
     </script>
         <!-- Mobile App-Style Bottom Navigation Bar -->
