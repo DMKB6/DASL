@@ -3015,8 +3015,15 @@ renderAdvancedCqSection = function() {
 };
 // অ্যাডমিন প্যানেলের ভেতরে সৃজনশীল (CQ) প্রশ্ন ম্যানেজ ও ডিলিট করার সেকশন যুক্ত করা
 function initAdminCqManager() {
-    const adminView = document.getElementById('adminPanelView') || document.getElementById('admin');
-    if (!adminView || document.getElementById('adminCqManagerBox')) return;
+    if (document.getElementById('adminCqManagerBox')) return;
+
+    // পেজের ভেতরে থাকা 'আপলোড করা প্রশ্নসমূহ ম্যানেজ করুন' লেখাটি খুঁজে বের করা
+    const headings = Array.from(document.querySelectorAll('h2, h3, h4, div'));
+    const mcqHeader = headings.find(el => el.children.length === 0 && el.textContent.includes('আপলোড করা প্রশ্নসমূহ ম্যানেজ করুন'));
+    if (!mcqHeader) return;
+
+    const mcqCard = mcqHeader.closest('.bg-white') || mcqHeader.parentElement?.parentElement;
+    if (!mcqCard) return;
 
     const managerBox = document.createElement('div');
     managerBox.id = 'adminCqManagerBox';
@@ -3039,13 +3046,7 @@ function initAdminCqManager() {
         <div id="adminCqListContainer" class="space-y-2.5 max-h-[450px] overflow-y-auto pr-1"></div>
     `;
 
-    // MCQ ম্যানেজ বক্সের ঠিক নিচে বসানো
-    const allCards = adminView.querySelectorAll('.bg-white');
-    if (allCards.length > 0) {
-        allCards[allCards.length - 1].after(managerBox);
-    } else {
-        adminView.appendChild(managerBox);
-    }
+    mcqCard.after(managerBox);
     renderAdminCqList();
 }
 
