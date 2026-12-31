@@ -755,36 +755,36 @@
                                 <i class="fas fa-cloud-upload-alt mr-1"></i> সবগুলো প্রশ্ন একসাথে সেভ করুন
                             </button>
                         </div>
-                        <!-- ১ ক্লিকে নির্দিষ্ট বিষয়ের সব প্রশ্ন ডিলিট করার অপশন -->
-                        <div class="mt-6 pt-5 border-t border-slate-200 bg-rose-50/50 p-4 rounded-xl">
-                            <h4 class="text-sm font-bold text-rose-700 mb-2">
-                                <i class="fas fa-trash-alt mr-1"></i> এক ক্লিকে নির্দিষ্ট বিষয়ের সব প্রশ্ন মুছুন
-                            </h4>
-                            <div class="flex flex-col sm:flex-row gap-2">
-                                <select id="deleteSubjectSelect" class="border border-rose-200 rounded-lg px-3 py-2 text-sm bg-white">
-                                    <option value="Quran">কুরআন মাজিদ (সব মুছুন)</option>
-                                    <option value="Hadith">হাদীস ও উসূলুল হাদীস (সব মুছুন)</option>
-                                    <option value="Fiqh1">আল ফিকহ ১ম পত্র (সব মুছুন)</option>
-                                    <option value="Fiqh2">আল ফিকহ ২য় পত্র (সব মুছুন)</option>
-                                    <option value="Arabic1">আরবি ১ম পত্র (সব মুছুন)</option>
-                                    <option value="Arabic2">আরবি ২য় পত্র (সব মুছুন)</option>
-                                    <option value="Bangla1">বাংলা ১ম পত্র (সব মুছুন)</option>
-                                    <option value="Bangla2">বাংলা ২য় পত্র (সব মুছুন)</option>
-                                    <option value="English1">ইংরেজি ১ম পত্র (সব মুছুন)</option>
-                                    <option value="English2">ইংরেজি ২য় পত্র (সব মুছুন)</option>
-                                    <option value="IslamicHistory">ইসলামের ইতিহাস (সব মুছুন)</option>
-                                    <option value="Balagat">বালাগাত ও মানতিক (সব মুছুন)</option>
-                                    <option value="ICT">তথ্য ও যোগাযোগ প্রযুক্তি (সব মুছুন)</option>
-                                    <option value="Civics1">পৌরনীতি ১ম পত্র (সব মুছুন)</option>
-                                    <option value="Civics2">পৌরনীতি ২য় পত্র (সব মুছুন)</option>
-                                    <option value="GK">সাধারণ জ্ঞান (এডমিশন) (সব মুছুন)</option>
-                                </select>
-
-                                <button type="button" onclick="deleteSubjectQuestions()" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold px-4 py-2 rounded-lg text-sm transition">
-                                    এক ক্লিকে সব ডিলিট করুন
-                                </button>
-                            </div>
-                        </div>
+    <!-- ১ ক্লিকে নির্দিষ্ট বিষয়ের সব প্রশ্ন ডিলিট করার অপশন (Danger Zone - ভাঁজ করা থাকবে) -->
+<details class="mt-6 bg-rose-50/40 border border-rose-200 rounded-xl p-3">
+    <summary class="text-xs font-bold text-rose-700 cursor-pointer select-none flex items-center justify-between">
+        <span><i class="fas fa-exclamation-triangle mr-1"></i> Danger Zone: এক ক্লিকে পুরো বিষয়ের প্রশ্ন ডিলিট (সতর্কতা)</span>
+        <span class="text-[11px] bg-rose-100 px-2 py-0.5 rounded">ক্লিক করে খুলুন</span>
+    </summary>
+    <div class="mt-3 pt-3 border-t border-rose-200/70 flex flex-col sm:flex-row gap-2">
+        <select id="deleteSubjectSelect" class="border border-rose-200 rounded-lg px-3 py-2 text-xs bg-white text-slate-700 flex-1">
+            <option value="Quran">কুরআন মাজিদ (সব মুছুন)</option>
+            <option value="Hadith">হাদীস ও উসূলুল হাদীস (সব মুছুন)</option>
+            <option value="Fiqh1">আল ফিকহ ১ম পত্র (সব মুছুন)</option>
+            <option value="Fiqh2">আল ফিকহ ২য় পত্র (সব মুছুন)</option>
+            <option value="Arabic1">আরবি ১ম পত্র (সব মুছুন)</option>
+            <option value="Arabic2">আরবি ২য় পত্র (সব মুছুন)</option>
+            <option value="Bangla1">বাংলা ১ম পত্র (সব মুছুন)</option>
+            <option value="Bangla2">বাংলা ২য় পত্র (সব মুছুন)</option>
+            <option value="English1">ইংরেজি ১ম পত্র (সব মুছুন)</option>
+            <option value="English2">ইংরেজি ২য় পত্র (সব মুছুন)</option>
+            <option value="IslamicHistory">ইসলামের ইতিহাস (সব মুছুন)</option>
+            <option value="Balagat">বালাগাত ও মানতিক (সব মুছুন)</option>
+            <option value="ICT">তথ্য ও যোগাযোগ প্রযুক্তি (সব মুছুন)</option>
+            <option value="Civics1">পৌরনীতি ১ম পত্র (সব মুছুন)</option>
+            <option value="Civics2">পৌরনীতি ২য় পত্র (সব মুছুন)</option>
+            <option value="GK">সাধারণ জ্ঞান (এডমিশন) (সব মুছুন)</option>
+        </select>
+        <button type="button" onclick="deleteSubjectQuestions()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
+            এক ক্লিকে সব ডিলিট করুন
+        </button>
+    </div>
+</details>
                         <!-- অধ্যায়ের ব্যাখ্যা ও সৃজনশীল (CQ) প্রশ্ন আপলোড সেকশন -->
                         <div class="mt-6 pt-5 border-t border-slate-200 space-y-4">
                             <h4 class="text-sm font-bold text-indigo-700">
@@ -829,19 +829,28 @@
                         </div>
 
                     </div>
-                                        <!-- Manage / Delete Uploaded Questions -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mt-6">
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
-                            <div>
-                                <h3 class="text-lg font-bold text-slate-800">আপলোড করা প্রশ্নসমূহ ম্যানেজ করুন</h3>
-                                <p class="text-xs text-slate-500">যেকোনো প্রশ্ন স্থায়ীভাবে মুছে ফেলতে ডিলিট বাটনে ক্লিক করুন</p>
-                            </div>
-                            <span class="bg-rose-50 text-rose-600 text-xs font-semibold px-3 py-1 rounded-full">Live Database</span>
-                        </div>
-                        <div id="adminQuestionList" class="divide-y divide-slate-100 max-h-96 overflow-y-auto">
-                            <p class="text-sm text-slate-400 py-4 text-center">কোনো প্রশ্ন পাওয়া যায়নি...</p>
-                        </div>
-                    </div>
+                                       <!-- Manage / Delete Uploaded Questions -->
+<div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mt-6">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3">
+        <div>
+            <h3 class="text-lg font-bold text-slate-800">আপলোড করা প্রশ্নসমূহ ম্যানেজ করুন</h3>
+            <p class="text-xs text-slate-500">টিক চিহ্ন দিয়ে একসাথে অনেকগুলো প্রশ্ন মুছে ফেলুন</p>
+        </div>
+        <div class="flex items-center gap-2">
+            <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-lg cursor-pointer">
+                <input type="checkbox" id="selectAllAdminMcq" onchange="toggleAllAdminMcqs(this.checked)" class="w-4 h-4 accent-rose-600">
+                সব সিলেক্ট
+            </label>
+            <button type="button" onclick="deleteSelectedQuestions()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                <i class="fas fa-trash-alt mr-1"></i> সিলেক্ট করা ডিলিট (<span id="selectedMcqCount">0</span>)
+            </button>
+        </div>
+    </div>
+    <div id="adminQuestionList" class="divide-y divide-slate-100 max-h-[500px] overflow-y-auto">
+        <p class="text-sm text-slate-400 py-4 text-center">কোনো প্রশ্ন পাওয়া যায়নি।</p>
+    </div>
+</div>
+
 
                 </section>
 
@@ -1503,42 +1512,85 @@
             originalSubmitMock();
             saveScoreToFirebase();
         };
-// অ্যাডমিন প্যানেলে অনলাইন প্রশ্নগুলোর তালিকা ও ডিলিট বাটন দেখানো (শুধু অ্যাডমিন খুললে লোড হবে)
+// অ্যাডমিন প্যানেলে অনলাইন প্রশ্নগুলোর তালিকা (Checkbox সহ সর্বশেষ ১৫০টি)
 function loadAdminQuestionList() {
     const adminList = document.getElementById('adminQuestionList');
     if (!adminList) return;
     adminList.innerHTML = '<p class="text-sm text-slate-400 py-4 text-center">লোড হচ্ছে...</p>';
-    db.ref('mcqs').limitToLast(50).once('value').then((snapshot) => {
+    db.ref('mcqs').limitToLast(150).once('value').then((snapshot) => {
         const data = snapshot.val();
         if (!data) {
-            adminList.innerHTML = '<p class="text-sm text-slate-400 py-4 text-center">অনলাইন ডেটাবেসে এখনো কোনো প্রশ্ন নেই।</p>';
+            adminList.innerHTML = '<p class="text-sm text-slate-400 py-4 text-center">অনলাইন ডেটাবেজে কোনো প্রশ্ন নেই।</p>';
             return;
         }
         adminList.innerHTML = '';
+        const selectAllBox = document.getElementById('selectAllAdminMcq');
+        if (selectAllBox) selectAllBox.checked = false;
+        updateSelectedMcqCount();
+
         Object.entries(data).reverse().forEach(([key, q]) => {
-            adminList.innerHTML += `<div class="py-3.5 flex items-center justify-between gap-4"><div><span class="text-[11px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${q.subject} • ${q.tag}</span><p class="text-sm font-bold text-slate-800 mt-1">${escapeHTML(q.question)}</p></div><button onclick="deleteQuestion('${key}')" class="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-semibold transition shrink-0"><i class="fas fa-trash-alt mr-1"></i> ডিলিট</button></div>`;
+            adminList.innerHTML += `
+                <div class="py-3 flex items-start justify-between gap-3 hover:bg-slate-50 px-2 rounded-lg">
+                    <label class="flex items-start gap-3 cursor-pointer flex-1">
+                        <input type="checkbox" value="${key}" onchange="updateSelectedMcqCount()" class="admin-mcq-chk mt-1 w-4 h-4 accent-rose-600 rounded">
+                        <div>
+                            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${escapeHTML(q.subject)} • ${escapeHTML(q.tag || '')}</span>
+                            <p class="text-sm font-medium text-slate-800 mt-1">${escapeHTML(q.question)}</p>
+                        </div>
+                    </label>
+                    <button onclick="deleteQuestion('${key}')" class="text-rose-500 hover:text-rose-700 text-xs font-bold px-2.5 py-1.5 rounded border border-rose-200 hover:bg-rose-50 shrink-0">
+                        <i class="fas fa-trash"></i> ডিলিট
+                    </button>
+                </div>`;
         });
     });
 }
 
+function updateSelectedMcqCount() {
+    const checked = document.querySelectorAll('.admin-mcq-chk:checked').length;
+    const countEl = document.getElementById('selectedMcqCount');
+    if (countEl) countEl.innerText = checked;
+}
 
-        // Firebase থেকে প্রশ্ন ডিলিট করার ফাংশন
-        function deleteQuestion(qKey) {
-            if (confirm('আপনি কি নিশ্চিতভাবে এই প্রশ্নটি ডিলিট করতে চান?')) {
-                db.ref('mcqs/' + qKey).remove()
-                    .then(() => {
-                        alert('প্রশ্নটি সফলভাবে ডিলিট হয়েছে!');
-                        // যদি সব প্রশ্ন ডিলিট হয়ে যায় তবে ডিফল্ট ৬টি প্রশ্ন ফিরিয়ে আনা
-                        db.ref('mcqs').once('value', (snap) => {
-                            if (!snap.exists()) {
-                                mcqData.splice(0, mcqData.length - 6);
-                                renderQuestions();
-                            }
-                        });
-                    })
-                    .catch((err) => alert('ডিলিট করতে সমস্যা হয়েছে: ' + err.message));
-            }
-        }
+function toggleAllAdminMcqs(isChecked) {
+    document.querySelectorAll('.admin-mcq-chk').forEach(chk => {
+        chk.checked = isChecked;
+    });
+    updateSelectedMcqCount();
+}
+
+function deleteSelectedQuestions() {
+    const checkedBoxes = Array.from(document.querySelectorAll('.admin-mcq-chk:checked'));
+    if (checkedBoxes.length === 0) {
+        alert('ডিলিট করার জন্য অন্তত একটি প্রশ্ন সিলেক্ট করুন!');
+        return;
+    }
+    if (!confirm(`আপনি কি নিশ্চিতভাবে সিলেক্ট করা ${checkedBoxes.length}টি প্রশ্ন স্থায়ীভাবে ডিলিট করতে চান?`)) {
+        return;
+    }
+    const updates = {};
+    checkedBoxes.forEach(chk => {
+        updates['mcqs/' + chk.value] = null;
+    });
+    db.ref().update(updates)
+        .then(() => {
+            alert(`সফলভাবে ${checkedBoxes.length}টি প্রশ্ন ডিলিট হয়েছে!`);
+            loadAdminQuestionList();
+        })
+        .catch((err) => alert('ডিলিট করতে সমস্যা হয়েছে: ' + err.message));
+}
+
+// Firebase থেকে একক প্রশ্ন ডিলিট করার ফাংশন
+function deleteQuestion(qKey) {
+    if (confirm('আপনি কি নিশ্চিতভাবে এই প্রশ্নটি ডিলিট করতে চান?')) {
+        db.ref('mcqs/' + qKey).remove()
+            .then(() => {
+                loadAdminQuestionList();
+            })
+            .catch((err) => alert('ডিলিট করতে সমস্যা হয়েছে: ' + err.message));
+    }
+}
+
         // ==========================================
         // স্থায়ী লগইন ও Firebase স্কোর সিঙ্ক সিস্টেম
         // ==========================================
