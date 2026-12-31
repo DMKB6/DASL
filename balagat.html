@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="bn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06251f">
+<title>DAKHIL ALIM SMART LEARNING | Balaghat & Mantiq 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d8b45f;--gold2:#f4dc91;--paper:#f6f0e4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 25%,#245447 0%,#102d26 48%,#050d0b 100%);color:#f8f0df;font-family:'Hind Siliguri',sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+header{text-align:center;padding:22px 12px 8px;position:relative;z-index:2}.eyebrow{font:600 10px 'Playfair Display';letter-spacing:4px;color:var(--gold)}
+h1{font:700 clamp(22px,4vw,36px) 'Playfair Display';margin:8px 0;color:#fff4dc}.subtitle{font-size:13px;color:#d4c4a6}
+.stage{min-height:72vh;display:flex;align-items:center;justify-content:center;padding:12px 8px;position:relative;z-index:1}
+#book-wrap{width:min(100%,1080px);display:flex;justify-content:center;perspective:1800px}#book{margin:auto}
+.page{background:var(--paper);color:#29231b;overflow:hidden}
+.sheet{height:100%;width:100%;padding:20px 22px 38px;position:relative;overflow:hidden;background:linear-gradient(145deg,#fffaf0 0%,#f6eddd 58%,#eee1ca 100%)}
+.sheet:before{content:"";position:absolute;inset:9px;border:1px solid #b99a55;pointer-events:none}.sheet:after{content:"";position:absolute;inset:14px;border:1px solid #dfcda9;pointer-events:none}
+.cover{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;color:#f8e9c9;background:radial-gradient(circle at 28% 22%,#145446 0%,#062b24 50%,#03120f 100%);border:9px double #c5a56b;outline:1px solid #c5a56b;outline-offset:-17px;position:relative}
+.cover:before,.cover:after{content:"✦";position:absolute;color:var(--gold);font-size:26px}.cover:before{top:22px}.cover:after{bottom:22px}
+.year{font:800 25px 'Playfair Display';letter-spacing:4px;color:var(--gold2);border:1px solid var(--gold);border-radius:28px;padding:7px 28px}
+.cover h2{font:800 clamp(28px,5vw,45px) 'Playfair Display';color:var(--gold2);line-height:1.12;margin:22px 0 5px}.cover .main-name{font:700 clamp(17px,3vw,24px) 'Playfair Display';letter-spacing:2px;color:#fff0ce}
+.cover .bn{font-size:21px;color:#f4d99e;font-weight:700;margin-top:20px}.rule{width:115px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:15px auto}
+.cover .small{font:11px 'Playfair Display';letter-spacing:3px;color:#d8bd8b}.cover .bottom{position:absolute;bottom:32px;font:11px 'Playfair Display';letter-spacing:3px;color:#d8bd8b}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;color:#fff3d8;border:1px solid #b99a55;border-radius:9px;background:linear-gradient(115deg,#06251f,#145344 52%,#06251f)}
+.head .bnhead{font-weight:700;font-size:13px}.head .arhead{font:700 23px Amiri;direction:rtl;text-align:right}
+.exam{text-align:center;color:#94713b;font:italic 16px 'Playfair Display';margin:12px 0}
+.section{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(110deg,#07352c,#155344 58%,#07352c);color:#fff4dd;border:1px solid #b99a55;border-radius:7px;padding:9px 12px;margin:15px 0 12px;font-weight:700;font-size:13px}
+.section .ar{font:700 19px Amiri;direction:rtl}
+.question-number{text-align:center;color:#98743b;font-weight:700;font-size:17px;margin:30px 0 14px}
+.question-card{display:flex;align-items:flex-start;gap:14px;padding:24px 20px;margin:0 auto;width:94%;min-height:170px;background:linear-gradient(135deg,#fffefa,#f1e9da);border:1px solid #cdb783;border-radius:10px;box-shadow:0 3px 12px #55401b12}
+.no{flex:0 0 30px;height:30px;display:grid;place-items:center;border:1.5px solid #b9985e;border-radius:50%;color:#86652e;font-weight:700;font-size:13px}
+.ar{font:22px/2 Amiri,serif;direction:rtl;text-align:right;color:#29241d;flex:1;min-width:0;overflow-wrap:anywhere}
+.footer{position:absolute;bottom:17px;left:25px;right:25px;text-align:center;color:#967747;font:9px 'Playfair Display';letter-spacing:2px}
+.mtitle{text-align:center;font:800 23px 'Playfair Display';color:#8b682f;margin:5px 0 12px}
+.mentor{background:linear-gradient(120deg,#06251f,#145344 70%,#06251f);color:#fff2d5;border:1px solid #b99a55;border-radius:7px;text-align:center;padding:6px 5px;margin:5px 0}
+.mentor strong{display:block;font:700 12px 'Playfair Display'}.mentor span{display:block;font:14px Amiri;color:#e7cb8e;margin-top:1px}
+.mentor.featured{padding:8px;margin:6px 0}.mentor.featured strong{font-size:15px}.mentor-sub{color:#e8d8b7;font-size:11px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 7px}
+.prepared{text-align:center;font:800 20px 'Playfair Display';color:#8b682f;margin:11px 0 7px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.pgrid div{border:1px solid #b99a61;border-radius:20px;padding:5px 3px;text-align:center;color:#30271d;font-size:10px;font-weight:700;background:#fffaf0}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px 25px;position:relative;z-index:2}
+button{border:1px solid #c5a56b;background:linear-gradient(135deg,#145344,#06251f);color:#f8e9c9;border-radius:25px;padding:10px 17px;font:600 13px 'Hind Siliguri';cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}.status{min-width:115px;text-align:center;color:#d8c6a5;font-size:12px}
+@media(max-width:600px){header{padding-top:15px}.stage{min-height:62vh;padding:8px 2px}.sheet{padding:16px 14px 34px}.ar{font-size:18px;line-height:1.8}.question-card{padding:18px 12px;min-height:150px;width:96%}.section{font-size:10px;padding:7px 8px}.section .ar{font-size:16px}.head{padding:8px 9px}.head .arhead{font-size:19px}.head .bnhead{font-size:10px}.mentor strong{font-size:10px}.mentor span{font-size:12px}.pgrid div{font-size:8px;padding:4px 2px}button{padding:9px 12px;font-size:12px}}
+</style></head>
+<body>
+<header><div class="eyebrow">DAKHIL ALIM · SMART LEARNING</div><h1>DAKHIL ALIM SMART LEARNING</h1><div class="subtitle">BALAGHAT &amp; MANTIQ · CODE 336 · ALIM 2027</div></header>
+<main class="stage"><div id="book-wrap"><div id="book"></div></div></main>
+<nav class="controls"><button id="prev">← আগের পৃষ্ঠা</button><span class="status" id="status">বই তৈরি হচ্ছে...</span><button id="next">পরের পৃষ্ঠা →</button></nav>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+<script>
+const pages = [
+`<div class="cover"><div class="year">2027</div><div class="small" style="margin-top:24px">ALIM EXAM BULLET SUGGESTION</div><h2>ALIM<br>BULLET</h2><div class="main-name">SUGGESTION</div><div class="rule"></div><div class="bn">বালাগাত ও মানতিক</div><div class="small">الْبَلَاغَةُ وَالْمَنْطِقُ</div><div class="rule"></div><div class="main-name">DAKHIL ALIM SMART LEARNING</div><div class="bn" style="font-size:15px">মুহতারাম ফরিদগন্জী হুজুর</div><div class="small">উপাধ্যক্ষ · দারুন্নাজাত মাদরাসা · কিতাব বিভাগ</div><div class="bottom">SUBJECT CODE : 336</div></div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>বালাগাত বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْبَلَاغَةِ</span></div>
+<div class="question-number">প্রশ্ন 1</div>
+<div class="question-card"><span class="no">1</span><div class="ar">مَا مَعْنَى الْبَلَاغَةِ لُغَةً وَاصْطِلَاحًا؟ وَكَمْ قِسْمًا لَهَا؟ بَيِّنْ كُلَّ قِسْمٍ بِالتَّمْثِيلِ.</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 02</div>
+</div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>বালাগাত বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْبَلَاغَةِ</span></div>
+<div class="question-number">প্রশ্ন 2</div>
+<div class="question-card"><span class="no">2</span><div class="ar">عَرِّفْ بَلَاغَةَ الْكَلَامِ مَعَ بَيَانِ مَعْنَى الْمُقْتَضَى وَالْحَالِ بِالْأَمْثِلَةِ.</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 03</div>
+</div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>বালাগাত বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْبَلَاغَةِ</span></div>
+<div class="question-number">প্রশ্ন 3</div>
+<div class="question-card"><span class="no">3</span><div class="ar">مَا هِيَ تَنَافُرُ الْحُرُوفِ وَمُخَالَفَةُ الْقِيَاسِ وَالْغَرَابَةُ؟ بَيِّنْ مُفَصَّلًا وَمُمَثَّلًا.</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 04</div>
+</div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>বালাগাত বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْبَلَاغَةِ</span></div>
+<div class="question-number">প্রশ্ন 4</div>
+<div class="question-card"><span class="no">4</span><div class="ar">مَا مَعْنَى النَّهْيِ وَكَمْ صِيغَةً لَهُ؟ وَمَا هِيَ الْمَعَانِي الَّتِي قَدْ تَخْرُجُ إِلَيْهَا صِيغَةُ النَّهْيِ؟ بَيِّنْ بِالْأَمْثِلَةِ.</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 05</div>
+</div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>বালাগাত বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْبَلَاغَةِ</span></div>
+<div class="question-number">প্রশ্ন 5</div>
+<div class="question-card"><span class="no">5</span><div class="ar">عَرِّفِ اسْمَ الْإِشَارَةِ. ثُمَّ بَيِّنْ مَا هِيَ أَسْبَابُ التَّعْرِيفِ بِاسْمِ الْإِشَارَةِ مَعَ الْوَضَاحَةِ.</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 06</div>
+</div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>বালাগাত বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْبَلَاغَةِ</span></div>
+<div class="question-number">প্রশ্ন 6</div>
+<div class="question-card"><span class="no">6</span><div class="ar">عَرِّفِ اسْمَ الْمَوْصُولِ. ثُمَّ بَيِّنْ مَا هِيَ أَسْبَابُ التَّعْرِيفِ بِاسْمِ الْمَوْصُولِ بِالتَّفْصِيلِ.</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 07</div>
+</div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>বালাগাত বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْبَلَاغَةِ</span></div>
+<div class="question-number">প্রশ্ন 7</div>
+<div class="question-card"><span class="no">7</span><div class="ar">عَرِّفِ الْقَصْرَ. ثُمَّ بَيِّنْ أَقْسَامَهُ بِالْأَمْثِلَةِ.</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 08</div>
+</div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>বালাগাত বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْبَلَاغَةِ</span></div>
+<div class="question-number">প্রশ্ন 8</div>
+<div class="question-card"><span class="no">8</span><div class="ar">عَرِّفِ الْإِطْنَابَ، وَمَا هِيَ دَوَاعِي الْإِطْنَابِ؟ بَيِّنْ بِالتَّفْصِيلِ وَالتَّمْثِيلِ.</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 09</div>
+</div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>মানতিক বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْمَنْطِقِ</span></div>
+<div class="question-number">প্রশ্ন 1</div>
+<div class="question-card"><span class="no">1</span><div class="ar">مَا مَعْنَى الْمَنْطِقِ لُغَةً وَاصْطِلَاحًا؟ وَمَا هُوَ مَوْضُوعُهُ وَغَرَضُهُ؟ وَمَا وَجْهُ التَّسْمِيَةِ بِهَذَا الِاسْمِ؟</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 10</div>
+</div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>মানতিক বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْمَنْطِقِ</span></div>
+<div class="question-number">প্রশ্ন 2</div>
+<div class="question-card"><span class="no">2</span><div class="ar">مَا هُوَ الْعِلْمُ لُغَةً وَاصْطِلَاحًا؟ ثُمَّ بَيِّنْ أَقْسَامَهُ بِالتَّفْصِيلِ وَالتَّمْثِيلِ.</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 11</div>
+</div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>মানতিক বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْمَنْطِقِ</span></div>
+<div class="question-number">প্রশ্ন 3</div>
+<div class="question-card"><span class="no">3</span><div class="ar">مَا مَعْنَى الْمُفْرَدِ؟ ثُمَّ اذْكُرْ أَقْسَامَ الْمُفْرَدِ مِنْ حَيْثُ الْمَعْنَى الْمُتَكَثِّرِ مُفَصَّلًا وَمُمَثَّلًا.</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 12</div>
+</div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>মানতিক বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْمَنْطِقِ</span></div>
+<div class="question-number">প্রশ্ন 4</div>
+<div class="question-card"><span class="no">4</span><div class="ar">مَا مَعْنَى الْكُلِّيِّ؟ ثُمَّ بَيِّنْ أَقْسَامَ الْكُلِّيِّ مُمَثَّلًا.</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 13</div>
+</div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>মানতিক বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْمَنْطِقِ</span></div>
+<div class="question-number">প্রশ্ন 5</div>
+<div class="question-card"><span class="no">5</span><div class="ar">مَا هِيَ الشَّرْطِيَّةُ الْمُتَّصِلَةُ؟ وَكَمْ قِسْمًا لَهَا؟ بَيِّنْ بِالتَّفْصِيلِ وَالتَّمْثِيلِ.</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 14</div>
+</div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>মানতিক বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْمَنْطِقِ</span></div>
+<div class="question-number">প্রশ্ন 6</div>
+<div class="question-card"><span class="no">6</span><div class="ar">مَا مَعْنَى الْقِيَاسِ؟ وَكَمْ قِسْمًا لَهُ؟ بَيِّنْ بِالْوَضَاحَةِ.</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 15</div>
+</div>`,
+`<div class="sheet question-sheet">
+<div class="head"><div class="bnhead">বিষয় কোড: ৩৩৬<br>বালাগাত ও মানতিক</div><div class="arhead">الْبَلَاغَةُ وَالْمَنْطِقُ</div></div>
+<div class="exam">Alim Exam – 2027</div>
+<div class="section"><span>মানতিক বিভাগ · ৭টি প্রশ্ন থেকে ৫টির উত্তর (১০×৫=৫০)</span><span class="ar">قِسْمُ الْمَنْطِقِ</span></div>
+<div class="question-number">প্রশ্ন 7</div>
+<div class="question-card"><span class="no">7</span><div class="ar">مَا هُوَ النَّوْعُ؟ ثُمَّ بَيِّنْ مَرَاتِبَهُ بِالْأَمْثِلَةِ.</div></div>
+<div class="footer">DAKHIL ALIM SMART LEARNING · CODE 336 · PAGE 16</div>
+</div>`,
+`<div class="sheet mentor-sheet"><div class="mtitle">OUR INSPIRATION &amp; MENTORS</div>
+<div class="mentor featured"><strong>A.K.M. Abu Bakar Siddique</strong><span>الشيخ العميد المحترم</span></div>
+<div class="mentor featured"><strong>Mohammad Farid</strong><span>الشيخ الفريدغنجي المحترم</span><div class="mentor-sub">Vice Principal, Darunnazat Madrasah Kitab Bivag</div></div>
+<div class="mgrid">
+<div class="mentor"><strong>Mohammad Bahauddin Rifat</strong><span>الشيخ الشريفبوري المحترم</span></div><div class="mentor"><strong>Mohammad Mahbubur Rahman</strong><span>الأستاذ محبوب (تكنولوجيا المعلومات)</span></div>
+<div class="mentor"><strong>Mohammad Obaidul Hasan</strong><span>الشيخ البروري المحترم</span></div><div class="mentor"><strong>Mohammad Niamat Ullah</strong><span>الشيخ الكوميلائي المحترم</span></div>
+<div class="mentor"><strong>Mohammad Ashiqur Rahman Hamidi</strong><span>الشيخ المنشيغنجي المحترم</span></div><div class="mentor"><strong>Mohammad Zubair Ahmed</strong><span>الشيخ الغازيبوري المحترم</span></div>
+<div class="mentor"><strong>Mohammad Abdullah Al Mamun</strong><span>الشيخ الماتيرانغوي المحترم</span></div><div class="mentor"><strong>Mohammad Noman Ahmed</strong><span>الشيخ السلهتي المحترم</span></div>
+<div class="mentor"><strong>Mohammad Habibur Rahman</strong><span>الشيخ الأوليبوري المحترم</span></div><div class="mentor"><strong>Mohammad Nazmul Islam</strong><span>الشيخ السخيبوري المحترم</span></div>
+<div class="mentor"><strong>Mohammad Faridul Islam</strong><span>الشيخ البدربوري المحترم</span></div><div class="mentor"><strong>Mohammad Wali Ullah</strong><span>أستاذ الإنجليزية</span></div>
+<div class="mentor"><strong>Mohammad Elias Mahmud</strong><span>أستاذ العلوم</span></div><div class="mentor"><strong>Mohammad Morad Hossain</strong><span>أستاذ البنغالية</span></div>
+</div><div class="prepared">PREPARED BY</div><div class="pgrid"><div>Abidur Rahman</div><div>Hujaifa As-Sabuni</div><div>Nafiz Shahriar</div><div>Sayem Chowdhury</div><div>Mahdi Bin Mobarak</div></div><div class="footer">DAKHIL ALIM SMART LEARNING</div></div>`,
+`<div class="cover"><div class="small">END OF BOOK</div><div class="rule"></div><h2 style="font-size:38px">শুভকামনা</h2><div class="main-name">KEEP LEARNING · KEEP GROWING</div><div class="rule"></div><div class="small">DAKHIL ALIM SMART LEARNING</div></div>`
+];
+const book=document.getElementById('book');
+pages.forEach(markup=>{const el=document.createElement('div');el.className='page';el.innerHTML=markup;book.appendChild(el)});
+const flip=new St.PageFlip(book,{width:520,height:735,size:'stretch',minWidth:280,maxWidth:520,minHeight:395,maxHeight:735,drawShadow:true,maxShadowOpacity:.32,showCover:true,mobileScrollSupport:false,flippingTime:1250,usePortrait:true,startPage:0,autoSize:true});
+flip.loadFromHTML(document.querySelectorAll('#book .page'));
+const status=document.getElementById('status'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function update(i){status.textContent=`পৃষ্ঠা ${i+1} / ${flip.getPageCount()}`;prev.disabled=i<=0;next.disabled=i>=flip.getPageCount()-1}
+flip.on('flip',e=>update(e.data));update(0);
+prev.onclick=()=>flip.flipPrev();next.onclick=()=>flip.flipNext();
+</script></body></html>
