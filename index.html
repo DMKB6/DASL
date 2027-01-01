@@ -2521,7 +2521,7 @@ function startBoardPractice(qType) {
             });
             db.ref('cqs').on('value', snap => {
                 const val = snap.val();
-                cqData = val ? Object.keys(val).map(k => ({ id: k, ...val[k] })).reverse() : [];
+                cqData = val ? Object.keys(val).map(k => ({ id: k, ...val[k] })): [];
                 if (currentOpenedChapterName) renderChapterDetailsContent();
             });
         }
