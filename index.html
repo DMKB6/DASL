@@ -2992,7 +2992,7 @@ function formatBangla2Question(rawText) {
 
 const _origRenderAdvancedCqSection = renderAdvancedCqSection;
 renderAdvancedCqSection = function() {
-    const specialSubjects = ['Bangla2', 'Hadith', 'Quran', 'Fiqh1', 'Fiqh2'];
+const specialSubjects = ['Bangla2', 'Hadith', 'Quran', 'Fiqh1', 'Fiqh2', 'Arabic1', 'Arabic2'];
     if (!specialSubjects.includes(currentHubSubjectId)) {
         _origRenderAdvancedCqSection();
         return;
@@ -3021,7 +3021,7 @@ renderAdvancedCqSection = function() {
 
     allChapCqs.forEach((c, idx) => {
         let subQs = [];
-        if (currentHubSubjectId === 'Fiqh1' || currentHubSubjectId === 'Fiqh2') {
+        if (currentHubSubjectId === 'Fiqh1' || currentHubSubjectId === 'Fiqh2' || currentHubSubjectId === 'Arabic1' || currentHubSubjectId === 'Arabic2') {
             subQs = [{ key: 'প্রশ্ন', q: c.qA, a: c.aA }];
         } else if (currentHubSubjectId === 'Hadith' || currentHubSubjectId === 'Quran') {
             subQs = [
@@ -3058,7 +3058,7 @@ renderAdvancedCqSection = function() {
             `;
         });
 
-        const stemHtml = ((currentHubSubjectId === 'Hadith' || currentHubSubjectId === 'Quran') && c.stem && c.stem !== '-')
+               const stemHtml = ((currentHubSubjectId === 'Hadith' || currentHubSubjectId === 'Quran' || currentHubSubjectId === 'Arabic1' || currentHubSubjectId === 'Arabic2') && c.stem && c.stem !== '-')
             ? `<div class="bg-slate-50 border-l-4 border-blue-500 p-4 rounded-r-xl text-sm text-slate-700 leading-relaxed">
                    <span class="block text-xs font-bold text-blue-700 mb-1">উদ্দীপক</span>
                    ${escapeHTML(c.stem).replace(/\n/g, '<br>')}
