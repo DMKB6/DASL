@@ -2989,6 +2989,12 @@ function formatBangla2Question(rawText) {
     safe = safe.replace(/<span class="font-normal text-slate-700 block mt-1"><br>/g, '<span class="font-normal text-slate-700 block mt-1">');
     return safe;
 }
+function formatArabicText(rawText) {
+    let safe = escapeHTML(rawText);
+    safe = safe.replace(/\s*(\([أبجدهوزح]\)|[١٢٣٤٥٦٧٨٩٠]+\.|[1-9]\.)/g, '<br><span class="inline-block mt-1.5">$1</span>');
+    safe = safe.replace(/^(<br>)+/, '');
+    return `<div dir="rtl" class="text-right leading-loose font-sans">${safe}</div>`;
+}
 
 const _origRenderAdvancedCqSection = renderAdvancedCqSection;
 renderAdvancedCqSection = function() {
@@ -3036,11 +3042,12 @@ const specialSubjects = ['Bangla2', 'Hadith', 'Quran', 'Fiqh1', 'Fiqh2', 'Arabic
             ];
         }
 
-        let subQHtml = '';
-        subQs.forEach((sq, sIdx) => {
-            if (!sq.q || sq.q === '-') return;
-            const ansId = `sp-ans-${c.id}-${sIdx}`;
-            const formattedQ = currentHubSubjectId === 'Bangla2' ? formatBangla2Question(sq.q) : escapeHTML(sq.q);
+                  const isArabicSub = (currentHubSubjectId === 'Arabic1' || currentHubSubjectId === 'Arabic2');
+            let subQHtml = '';
+            subQs.forEach((sq, sIdx) => {
+                if (!sq.q || sq.q === '-') return;
+                const ansId = `sp-ans-${c.id}-${sIdx}`;
+                const formattedQ = currentHubSubjectId === 'Bangla2' ? formatBangla2Question(sq.q) : (isArabicSub ? formatArabicText(sq.q) : escapeHTML(sq.q));
             subQHtml += `
                 <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
                     <div onclick="document.getElementById('${ansId}').classList.toggle('hidden')" class="p-3.5 flex items-start justify-between gap-3 cursor-pointer hover:bg-slate-50 transition">
@@ -3052,7 +3059,7 @@ const specialSubjects = ['Bangla2', 'Hadith', 'Quran', 'Fiqh1', 'Fiqh2', 'Arabic
                     </div>
                     <div id="${ansId}" class="hidden p-3.5 bg-emerald-50/50 border-t border-emerald-100 text-sm text-slate-700 leading-relaxed">
                         <span class="font-bold text-emerald-700 block mb-1">✓ উত্তর:</span>
-                        ${escapeHTML(sq.a).replace(/\n/g, '<br>')}
+                                             ${isArabicSub ? formatArabicText(sq.a) : escapeHTML(sq.a).replace(/\n/g, '<br>')}
                     </div>
                 </div>
             `;
@@ -3061,7 +3068,7 @@ const specialSubjects = ['Bangla2', 'Hadith', 'Quran', 'Fiqh1', 'Fiqh2', 'Arabic
                const stemHtml = ((currentHubSubjectId === 'Hadith' || currentHubSubjectId === 'Quran' || currentHubSubjectId === 'Arabic1' || currentHubSubjectId === 'Arabic2') && c.stem && c.stem !== '-')
             ? `<div class="bg-slate-50 border-l-4 border-blue-500 p-4 rounded-r-xl text-sm text-slate-700 leading-relaxed">
                    <span class="block text-xs font-bold text-blue-700 mb-1">উদ্দীপক</span>
-                   ${escapeHTML(c.stem).replace(/\n/g, '<br>')}
+                                     ${isArabicSub ? `<div dir="rtl" class="text-right leading-loose">${escapeHTML(c.stem).replace(/\n/g, '<br>')}</div>` : escapeHTML(c.stem).replace(/\n/g, '<br>')}
                </div>`
             : '';
 
